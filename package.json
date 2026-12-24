@@ -1,0 +1,12 @@
+{
+  "name": "bible-visualization",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The whole Bible as an interactive 3D galaxy: every verse is a star, every word is searchable.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs data dist/index.html https://bible-visualization.yuric.workers.dev",
+    "test": "node tests/all.mjs",
+    "deploy": "npm run build && cf deploy ./dist"
+  }
+}
