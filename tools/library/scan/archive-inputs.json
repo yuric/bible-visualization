@@ -287,5 +287,19 @@
       "bytes": 36564261,
       "sha256": "67b86ac2738cbde9c9da08668133ddbeb70f789ee5a664b09d3e4d5459a5d3df"
     }
+  },
+  "T4": {
+    "EllenG.WhiteTestimoniesForTheChurch.-V4N26-301885": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimoniesForTheChurch.-V4N26-301885/1885_testimoniesForTheChurch_v4_n26-30.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimoniesForTheChurch.-V4N26-301885/1885_testimoniesForTheChurch_v4_n26-30_djvu.xml",
+      "bytes": 14587097,
+      "sha256": "f2ea6b2794d513574d01440c607328da2a48fef965bb1817f7364c843ed84ea3"
+    },
+    "testimoniesforch341whit": {
+      "pdf": "https://archive.org/download/testimoniesforch341whit/testimoniesforch341whit.pdf",
+      "xml": "https://archive.org/download/testimoniesforch341whit/testimoniesforch341whit_djvu.xml",
+      "bytes": 36564261,
+      "sha256": "67b86ac2738cbde9c9da08668133ddbeb70f789ee5a664b09d3e4d5459a5d3df"
+    }
   }
 }

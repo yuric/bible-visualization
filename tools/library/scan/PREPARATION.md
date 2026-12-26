@@ -33,3 +33,24 @@ The archive and Tesseract boxes locate the type column. The local helper splits 
 The complete JSON for each repaired reading must match its reviewed SHA-256 before installation. The original recognition file stays available. Valid replacement readings live under `../sources/ID/work/column-readings/ITEM/`. Interrupted runs resume from completed pages, including older workspaces whose original recognition file already holds the reviewed result. A Vision version or image that produces a different signature stops the reread. Its page must be checked against the print before changing the reviewed record. The published inventory contains only item IDs, leaf numbers and hashes.
 
 The T3 and T4 settings place anonymous name blanks using decisions already checked against the print. The layout retains the automatic stroke measurements for inspection and uses the reviewed placements. For T3 p. 383, either of two observed OCR readings resolves to the same printed quotation. A correction with a list of alternate body readings requires at most one alternative on that page. Two different matches produce a review warning. The p. 451 correction removes an isolated slash only when it occurs between the recorded words.
+
+## Print-faithful T4 text replay
+
+After column reread and comparison, the frozen, already-reviewed T4 scanner JSON
+is the input to a separate guarded text preparation. For the exact reviewed input
+whose SHA-256 is `bf4166576a094aa9e25da0ec9f6a21ab6be04949cd0db641e94776db4af85774`,
+save that JSON under a separate name, then run from this directory:
+
+```sh
+python3 -B prepare_t4_print.py /path/to/reviewed-T4-original.json ../cache_scan/T4.json
+python3 -I accept.py T4
+```
+
+The helper verifies each chapter, paragraph, page and old spelling before
+restoring the eight witnessed spellings or capitalizations, then verifies the
+exact prepared SHA-256
+`1a44055145915c501c72603ab1d74bbbcd0eb3a2b72734ab2e44b94745465b92`.
+A different scanner result is not approved by this recipe. Inspect it against
+the photographed printing rather than changing the expected digest. The
+following acceptance step applies the separately recorded contributor, dateline
+and edition-note boundaries.

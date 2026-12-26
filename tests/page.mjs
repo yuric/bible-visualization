@@ -214,6 +214,45 @@ const parts = {
       ok('T3 Black Hawk dateline remains a reader note', /Black Hawk, Colorado, Aug\. 12, 1873/.test(await q.text('.fns')));
     } finally { await q.done(); }
   },
+  async offExactWord() {
+    const k = head('whet'), holders = HERS.filter(s => k >= 0 && uses(k, [s]));
+    if (!holders.length || uses(k, both)) return;
+    const q = await open('#' + ids([...both, ...holders]) + '-');
+    try {
+      await q.idle();
+      await q.p.fill('#q', 'whet');
+      await q.p.waitForFunction(() => /whet/i.test(document.querySelector('#sug')?.innerText || ''));
+      ok('a selected exact whet result appears', /whet/i.test(await q.text('#sug')));
+      await q.p.fill('#q', ''); await q.set(both); await q.idle();
+      await q.p.fill('#q', 'whet');
+      await q.p.waitForFunction(() => /Not in the books you have turned on/.test(document.querySelector('#sugmsg')?.textContent || ''), null, { timeout: 5000 });
+      ok('unselected exact whet reports the disabled books', /Not in the books you have turned on/.test(await q.text('#sugmsg')));
+      await q.p.fill('#q', 'whether');
+      await q.p.waitForFunction(() => /Small linking words/.test(document.querySelector('#sugmsg')?.textContent || ''), null, { timeout: 5000 });
+      ok('exact whether remains an omitted linking word', /whether/.test(await q.text('#sugmsg')));
+    } finally { await q.done(); }
+  },
+  async t4words() {
+    if (!LIB.vols.some(v => v.id === 'T4')) return;
+    const q = await open('#t4.27.10');
+    try {
+      for (const [url, spelling, family] of [
+        ['#t4.27.10', 'standard', 'standard (banner)'],
+        ['#t4.36.35', 'tenderer', 'tender'],
+        ['#t4.76.9', 'lay', 'lay'],
+        ['#t4.33.5', 'will', 'will (purpose)']
+      ]) {
+        if (await q.hash() !== url) await q.go(url);
+        await q.idle();
+        const word = q.p.locator(`.read.ew [data-fam="${head(family)}"]`).filter({ hasText: new RegExp(`^${spelling}$`, 'i') });
+        ok(`${url}: printed ${spelling} links to ${family}`, await word.first().isVisible());
+      }
+      await q.go('#t4.73.15'); await q.idle();
+      ok('T4 retains the witnessed reading of Psalm 128', /thou shalt meet the labor/i.test(await q.text('.read.ew')));
+      await q.go('#t4.52.24'); await q.idle();
+      ok('T4 preserves the separately printed stanza attribution as a reader note', /Thomas Kelly/i.test(await q.text('.fns')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

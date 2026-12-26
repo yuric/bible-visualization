@@ -71,7 +71,7 @@
   {"forms": "order", "to": "", "re": "(?i)\\bin <order> (for|not|still|fully|successfully|entirely|effectively|properly|rightly|most|the more|the better)\\b", "not": "(?i)\\b(set|put|sets|setting|placed|laid|wood|things|house|houses|household|affairs|all|everything|himself|room|sacrifice|kept|arranged|arrange|come|came|them|it) in <order> (to|that|for|not|the)|\\bin <order>[^ ]"},
   {"forms": "order", "to": "", "re": "(?i)\\bin <order> (to|that)\\b", "not": "(?i)\\bin <order>[^ ]"},
   {"forms": "organ", "to": "organ (music)", "re": "(?i)\\b(harp|toned|pipe|piano|church|music|and|the|play|playing|harps?) (and |of the |on the |the |deep toned )?<organ> (?!of the (body|soul|human))|\\bharp and <organ>", "not": "(?i)\\b(every|no|any|each|vital|that|one) <organ>"},
-  {"forms": "outside", "to": "outside (outer side)", "re": "\\bthe <outside>( (of|and|only|is|was|may|as|with|appears)\\b| *$)|\\bfrom the <outside>"},
+  {"forms": "outside", "to": "outside (outer side)", "re": "\\bthe <outside>( (of|and|only|is|was|may|as|with|appears)\\b| *$)|\\bfrom the <outside>", "not": "(?i)conceal from the <outside> world"},
   {"forms": "pale", "to": "pale (boundary)", "re": "(?i)\\b(the|her|its|beyond the|within the) <pale> of\\b"},
   {"forms": "palm palms", "to": "palm (of the hand)", "re": "(?i)<palms?> of (my|his|her|the|their|our|thy|your|both|one|each|whose|god’s|christ’s) (own )?(hands?|crucified|right|left)\\b"},
   {"forms": "palm palms", "to": "palm (pass off)", "re": "(?i)<palms?> (off|upon)\\b"},

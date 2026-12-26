@@ -188,6 +188,19 @@ const rndStep = random(77); for (const on of [ALL, [0, 1, first], [0, last]]) { 
     const want = [...M]; if (want.length) some++; else if (k % 20) return; const got = IX.word(k).apart; if (JSON.stringify([...got].sort((a, b) => b[1] - a[1] || a[0] - b[0])) !== JSON.stringify(want.sort((a, b) => b[1] - a[1] || a[0] - b[0]))) { if (++wrong < 6) same(`${f.h}: not counted here`, got.map(([j, c]) => `${FAM[j].h} ${c}`), want.map(([j, c]) => `${FAM[j].h} ${c}`)); } }); ok('“not counted here” for every word', !wrong, wrong); ok('words with something to tell apart', some > 500, some); }
 for (const s of ALL) if (S[s].kind === 2) ok(`${called(s)} has a title without a dash`, !/—/.test(called(s)));
 
+{
+  const k = head('whet'), holders = HERS.filter(s => k >= 0 && uses(k, [s]));
+  if (holders.length && !uses(k, [0, 1])) {
+    IX.use([0, 1]);
+    const off = ask('whet');
+    same('whet identifies its exact, loaded but unselected books', off.off, holders);
+    ok('whet is not misidentified as whether', /^Not in the books you have turned on/.test(off.msg));
+    ok('an exact omitted linking word still gets its own message', /^Small linking words such as “whether”/.test(ask('whether').msg));
+    ok('an unrelated prefix still gets a linking-word hint', /^Small linking words/.test(ask('wheth').msg));
+    IX.use([0, 1, ...holders]);
+    ok('a real hit in selected books still appears normally', ask('whet').L.includes(`whet ${uses(k, holders)}`) && !ask('whet').msg);
+  }
+}
 // ---------- 8. a book that is off shows nowhere, and is named only when it alone has what was typed
 for (const on of [[0, 1, first], [first], [1], [0, last]]) { IX.use(on); const vols = on.filter(s => s > 1), off = HERS.filter(s => !on.includes(s)), here = k => uses(k, on);
   for (const q of ['grace', 'pa', 'the c', 'sanct', 'pro', 'king', ...LIB.vols.map(v => v.t), ...LIB.vols.map(v => v.id), ...Array.from({ length: 60 }, () => FAM[any(mine)].h.slice(0, 4))]) for (const o of IX.suggest(q).out) { ok(`${q} with ${on}: ${line(o)}`, o.type === 'word' ? o.n === here(o.k) && o.n > 0 : o.type === 'phrase' ? o.n === sum(count(o.q, on).map(x => x[1])) : on.includes(o.type === 'verse' ? D.srcOf[o.v] : D.bookOf[D.verseStart[D.chapStart[o.b]]] < 39 ? 0 : o.b < 66 ? 1 : o.b - 64), 'from a book that is off'); }

@@ -280,3 +280,7 @@ T2 uses the collected 1885 edition of testimony nos. 15–20. Follow the [T2 pre
 ### Testimonies for the Church, Volume 3
 
 T3 uses the consulted 1887 collected printing of testimony nos. 21–25. The [T3 preparation recipe](PREPARATION.md) specifies the comparison PDF leaves and guarded Vision column reread. After review, run `python3 -I accept.py T3` from this directory. This keeps pp. 9–575 and moves the separately set Black Hawk dateline to a reader note without changing the adjacent text. [T3 settings](../scans/T3.json).
+
+### Testimonies for the Church, Volume 4
+
+T4 follows the collected 1885 printing of testimony nos. 26–30. Use the [T4 preparation recipe](PREPARATION.md), including the guarded column reread and the precise text-replay step after comparing the print. Run `python3 -I accept.py T4` to apply the separate contribution, dateline and edition-note boundaries. The final selection is pp. 9–657 and has five note records outside the word map. [T4 settings](../scans/T4.json).
