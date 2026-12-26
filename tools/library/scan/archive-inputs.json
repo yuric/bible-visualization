@@ -249,5 +249,13 @@
       "bytes": 5065356,
       "sha256": "4a5832c8c5a01469540345f5292e93679b2607ce5fd4e8013134d3fd3192e120"
     }
+  },
+  "CET": {
+    "christianexperie00whit": {
+      "pdf": "https://archive.org/download/christianexperie00whit/christianexperie00whit.pdf",
+      "xml": "https://archive.org/download/christianexperie00whit/christianexperie00whit_djvu.xml",
+      "bytes": 5743999,
+      "sha256": "7f2652e47e6c874b16397c28477089b2cbd044d55ecae3f128133c913b9416e0"
+    }
   }
 }

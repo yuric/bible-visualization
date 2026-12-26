@@ -1,0 +1,1387 @@
+{
+  "about": "Local 1922 CET spellings and context-proved parallel decisions. Printed words and six contributor notes unchanged.",
+  "new": {
+    "advantageous": "advantageous",
+    "besetment": "besetment",
+    "inkhorn": "inkhorn",
+    "St. Kilda Road": "",
+    "George’s Terrace": "",
+    "rivulet": "rivulets",
+    "self-dignity": "self-dignity",
+    "reformative": "reformative"
+  },
+  "names": [
+    "St. Kilda Road",
+    "George’s Terrace"
+  ],
+  "note": {
+    "inkhorn": "a small container for ink",
+    "besetment": "a recurring trial or temptation",
+    "reformative": "intended to reform",
+    "self-dignity": "a sense of personal dignity; here quick to take offense"
+  },
+  "move": {
+    "confederacies": "confederacy",
+    "coöperate": "cooperate",
+    "coöperated": "cooperate",
+    "coöperation": "cooperation",
+    "legacies": "legacy",
+    "radiating": "radiate"
+  },
+  "token": [
+    [
+      "34",
+      1,
+      "Kilda",
+      1,
+      "St. Kilda Road",
+      "George’s Terrace St <Kilda> Road Melbourne December"
+    ],
+    [
+      "34",
+      1,
+      "Terrace",
+      1,
+      "George’s Terrace",
+      "George’s <Terrace> St Kilda Road Melbourne"
+    ],
+    [
+      "34",
+      1,
+      "Road",
+      1,
+      "",
+      "George’s Terrace St Kilda <Road> Melbourne December"
+    ],
+    [
+      "12",
+      9,
+      "sentence",
+      1,
+      "sentence (words)",
+      "people, He spoke one <sentence>, and then paused, while"
+    ],
+    [
+      "15",
+      5,
+      "risings",
+      1,
+      "rising",
+      "give way to the <risings> of self. We must"
+    ],
+    [
+      "29",
+      2,
+      "means",
+      3,
+      "means (money)",
+      "to those who have <means>, lest they hand it"
+    ],
+    [
+      "29",
+      8,
+      "want",
+      1,
+      "want",
+      "God’s people. Those who <want> heaven must, with all"
+    ],
+    [
+      "1",
+      3,
+      "store",
+      1,
+      "store (shop)",
+      "myself in a merchant’s <store>. A kind stranger offered"
+    ],
+    [
+      "1",
+      5,
+      "lay",
+      1,
+      "lie",
+      "and in it I <lay> for many weeks. I"
+    ],
+    [
+      "1",
+      8,
+      "monitor",
+      1,
+      "monitor (school helper)",
+      "my misfortune, was appointed <monitor> by our teacher, and"
+    ],
+    [
+      "1",
+      9,
+      "hand",
+      2,
+      "hand (handwriting)",
+      "simple copies in coarse <hand>. As I endeavored to"
+    ],
+    [
+      "2",
+      1,
+      "March",
+      1,
+      "March (month)",
+      "In <March>, 1840, William Miller visited Portland"
+    ],
+    [
+      "2",
+      4,
+      "rest",
+      1,
+      "rest (remainder)",
+      "and I, among the <rest>, pressed through the crowd"
+    ],
+    [
+      "2",
+      5,
+      "reserve",
+      1,
+      "reserve (restraint)",
+      "they, not penetrating my <reserve>, were entirely ignorant of"
+    ],
+    [
+      "2",
+      8,
+      "only",
+      1,
+      "only (sole)",
+      "cleanses from sin; He <only> can forgive our transgressions"
+    ],
+    [
+      "2",
+      12,
+      "light",
+      1,
+      "light (not heavy)",
+      "and my heart was <light>. At first a feeling"
+    ],
+    [
+      "2",
+      12,
+      "one",
+      1,
+      "",
+      "tenderness of Jesus toward <one> so unworthy of His"
+    ],
+    [
+      "3",
+      23,
+      "one",
+      1,
+      "",
+      "most singular experience for <one> of your tender age"
+    ],
+    [
+      "4",
+      5,
+      "marked",
+      1,
+      "marked (noticeable)",
+      "of being treated with <marked> coldness by those who"
+    ],
+    [
+      "4",
+      13,
+      "meeting",
+      1,
+      "meet",
+      "the glad expectation of <meeting> my Redeemer soon. The"
+    ],
+    [
+      "4",
+      16,
+      "touching",
+      1,
+      "touching (moving)",
+      "in so clear and <touching> a manner that some"
+    ],
+    [
+      "4",
+      21,
+      "plain",
+      1,
+      "plain (simple)",
+      "gratification. My dress was <plain>; nothing was spent for"
+    ],
+    [
+      "4",
+      21,
+      "ever",
+      1,
+      "ever (always)",
+      "eyes. So I had <ever> a little fund in"
+    ],
+    [
+      "4",
+      23,
+      "only",
+      1,
+      "only (sole)",
+      "is the blessed and <only> Potentate, the King of"
+    ],
+    [
+      "4",
+      24,
+      "foregoing",
+      1,
+      "foregoing",
+      "mother, after quoting the <foregoing> passage, “should they seek"
+    ],
+    [
+      "4",
+      29,
+      "sound",
+      1,
+      "sound (healthy)",
+      "If this is <sound> Bible truth,” she replied"
+    ],
+    [
+      "5",
+      9,
+      "quarter",
+      1,
+      "quarter (direction)",
+      "another and still another <quarter> shouted, “Glory to God"
+    ],
+    [
+      "5",
+      15,
+      "fall",
+      1,
+      "fall (season)",
+      "must reach to the <fall> of the year 1844. Therefore"
+    ],
+    [
+      "5",
+      29,
+      "still",
+      1,
+      "still (quiet)",
+      "elders besought Jesus to <still> the multitude, He declared"
+    ],
+    [
+      "6",
+      6,
+      "lighter",
+      1,
+      "light",
+      "drew nearer, and became <lighter>, glorious, and still more"
+    ],
+    [
+      "6",
+      6,
+      "left",
+      1,
+      "left (direction)",
+      "sharp sickle; in His <left>, a silver trumpet. His"
+    ],
+    [
+      "6",
+      6,
+      "note",
+      1,
+      "note (sound)",
+      "the angels struck a <note> higher and sung again"
+    ],
+    [
+      "6",
+      11,
+      "spoiled",
+      1,
+      "spoil (ruin)",
+      "world, and it had <spoiled> this for me"
+    ],
+    [
+      "8",
+      2,
+      "retiring",
+      1,
+      "retiring (shy)",
+      "naturally so timid and <retiring> that it was painful"
+    ],
+    [
+      "8",
+      12,
+      "one",
+      2,
+      "",
+      "declaring myself to be <one> favored of the Most"
+    ],
+    [
+      "8",
+      15,
+      "marked",
+      1,
+      "marked (noticeable)",
+      "of God, and saw <marked> results attending my efforts"
+    ],
+    [
+      "8",
+      16,
+      "Jordan",
+      1,
+      "Jordan (surname)",
+      "of Maine. Brother William <Jordan> was going on business"
+    ],
+    [
+      "8",
+      21,
+      "doctor",
+      1,
+      "doctor",
+      "fever, and under the <doctor’s> care. Her hands were"
+    ],
+    [
+      "8",
+      23,
+      "whole",
+      1,
+      "whole (healthy)",
+      "Lord arise, and be <whole>.” New life shot through"
+    ],
+    [
+      "8",
+      24,
+      "doctor",
+      1,
+      "doctor",
+      "for family worship, the <doctor> came into the hall"
+    ],
+    [
+      "8",
+      25,
+      "doctor",
+      1,
+      "doctor",
+      "pray over him.” The <doctor> listened with a curious"
+    ],
+    [
+      "9",
+      7,
+      "Paris",
+      1,
+      "Paris (Maine)",
+      "There were some in <Paris>, Maine, who believed that"
+    ],
+    [
+      "9",
+      12,
+      "meeting",
+      1,
+      "meet",
+      "of my experiences in <meeting> fanaticism, I was subjected"
+    ],
+    [
+      "9",
+      12,
+      "meeting",
+      3,
+      "meeting",
+      "me a vision in <meeting>, some would say that"
+    ],
+    [
+      "9",
+      13,
+      "intimate",
+      1,
+      "intimate (hint)",
+      "astonished to hear some <intimate> that those who lived"
+    ],
+    [
+      "9",
+      15,
+      "arrest",
+      1,
+      "arrest (stop)",
+      "was laboring constantly to <arrest>"
+    ],
+    [
+      "9",
+      22,
+      "thought",
+      1,
+      "think",
+      "to care for, and <thought> if I were in"
+    ],
+    [
+      "10",
+      5,
+      "one",
+      1,
+      "one",
+      "It is the only <one> of the ten which"
+    ],
+    [
+      "11",
+      8,
+      "March",
+      2,
+      "March (month)",
+      "wrote from Gorham, Maine, <March> 14, 1847, shortly after our return"
+    ],
+    [
+      "12",
+      4,
+      "table",
+      1,
+      "tablet",
+      "of God. On one <table> were four, and on"
+    ],
+    [
+      "12",
+      4,
+      "table",
+      2,
+      "tablet",
+      "four on the first <table> shone brighter than the"
+    ],
+    [
+      "12",
+      6,
+      "stayed",
+      1,
+      "stay (stop)",
+      "the evil would be <stayed>"
+    ],
+    [
+      "14",
+      3,
+      "stayed",
+      1,
+      "stay (stop)",
+      "plagues would then be <stayed>. A decree went forth"
+    ],
+    [
+      "14",
+      4,
+      "characters",
+      1,
+      "character (sign)",
+      "was written in large <characters>, “Thou art weighed in"
+    ],
+    [
+      "14",
+      5,
+      "just",
+      1,
+      "",
+      "the city. They were <just> presenting the golden card"
+    ],
+    [
+      "14",
+      8,
+      "blow",
+      1,
+      "blow",
+      "winds were about to <blow>, the merciful eye of"
+    ],
+    [
+      "19",
+      4,
+      "means",
+      1,
+      "means (money)",
+      "but we had no <means> to take us out"
+    ],
+    [
+      "19",
+      4,
+      "means",
+      2,
+      "means (money)",
+      "to live within our <means>. We were resolved to"
+    ],
+    [
+      "19",
+      5,
+      "fast",
+      1,
+      "fast (quick)",
+      "and grew worse so <fast> that we were much"
+    ],
+    [
+      "19",
+      7,
+      "Chamberlain",
+      1,
+      "Chamberlain",
+      "Brother E. L. H. <Chamberlain>, of Middletown, Connecticut, urging"
+    ],
+    [
+      "19",
+      7,
+      "means",
+      1,
+      "means (money)",
+      "if we could obtain <means>. My husband settled with"
+    ],
+    [
+      "19",
+      9,
+      "trunk",
+      1,
+      "trunk (luggage)",
+      "so he threw our <trunk> upon a high pile"
+    ],
+    [
+      "19",
+      9,
+      "Chamberlain",
+      1,
+      "Chamberlain",
+      "We soon found Brother <Chamberlain>, who took us to"
+    ],
+    [
+      "19",
+      11,
+      "means",
+      1,
+      "means (money)",
+      "could. We had no <means> with which to travel"
+    ],
+    [
+      "19",
+      12,
+      "means",
+      1,
+      "means (money)",
+      "with which to earn <means> to spread the truth"
+    ],
+    [
+      "19",
+      15,
+      "beginning",
+      1,
+      "begin",
+      "in western New York, <beginning> August 18, was held at"
+    ],
+    [
+      "20",
+      4,
+      "present",
+      1,
+      "present (gift)",
+      "his clothing, except a <present> that I brought him"
+    ],
+    [
+      "20",
+      5,
+      "post",
+      1,
+      "post (mail)",
+      "husband went to the <post> office, and brought a"
+    ],
+    [
+      "20",
+      5,
+      "office",
+      1,
+      "office (place of business)",
+      "went to the post <office>, and brought a letter"
+    ],
+    [
+      "20",
+      7,
+      "pounds",
+      1,
+      "pound (weight)",
+      "He had gained four <pounds> in weight. We found"
+    ],
+    [
+      "20",
+      8,
+      "sore",
+      1,
+      "sore",
+      "arm she had a <sore>, which caused her much"
+    ],
+    [
+      "20",
+      13,
+      "subject",
+      1,
+      "subject",
+      "would be an easy <subject> for the cholera. Said"
+    ],
+    [
+      "22",
+      2,
+      "paper",
+      1,
+      "paper (periodical)",
+      "to print a little <paper> and send it out"
+    ],
+    [
+      "22",
+      2,
+      "means",
+      1,
+      "means (money)",
+      "they will send you <means> with which to print"
+    ],
+    [
+      "22",
+      3,
+      "means",
+      1,
+      "means (money)",
+      "were those who had <means>, but they chose to"
+    ],
+    [
+      "22",
+      4,
+      "disposition",
+      1,
+      "disposition (arrangement)",
+      "had made a right <disposition> of the means he"
+    ],
+    [
+      "22",
+      4,
+      "means",
+      1,
+      "means (money)",
+      "right disposition of the <means> he there earned; and"
+    ],
+    [
+      "22",
+      5,
+      "paper",
+      1,
+      "paper (periodical)",
+      "first number of his <paper>. Several times, while the"
+    ],
+    [
+      "22",
+      5,
+      "papers",
+      1,
+      "paper (periodical)",
+      "to bring home the <papers>"
+    ],
+    [
+      "22",
+      6,
+      "papers",
+      1,
+      "paper (periodical)",
+      "we knelt around the <papers>, and with humble hearts"
+    ],
+    [
+      "22",
+      7,
+      "papers",
+      1,
+      "paper (periodical)",
+      "we had folded the <papers>, and my husband had"
+    ],
+    [
+      "22",
+      7,
+      "post",
+      1,
+      "post (mail)",
+      "foot to the Middletown <post> office"
+    ],
+    [
+      "22",
+      7,
+      "office",
+      1,
+      "office (place of business)",
+      "to the Middletown post <office>"
+    ],
+    [
+      "22",
+      8,
+      "paper",
+      1,
+      "paper (periodical)",
+      "four numbers of the <paper> were printed at Middletown"
+    ],
+    [
+      "22",
+      8,
+      "papers",
+      1,
+      "paper (periodical)",
+      "pages. Always before the <papers> were mailed, they were"
+    ],
+    [
+      "22",
+      8,
+      "means",
+      1,
+      "means (money)",
+      "we received letters bringing <means> with which to continue"
+    ],
+    [
+      "22",
+      8,
+      "paper",
+      2,
+      "paper (periodical)",
+      "to continue publishing the <paper>, and also the good"
+    ],
+    [
+      "22",
+      9,
+      "paper",
+      1,
+      "paper (periodical)",
+      "of the field, the <paper> was from time to"
+    ],
+    [
+      "22",
+      10,
+      "Paris",
+      1,
+      "Paris (Maine)",
+      "attended a meeting at <Paris>. Brethren Bates, Chamberlain, and"
+    ],
+    [
+      "22",
+      10,
+      "Paris",
+      2,
+      "Paris (Maine)",
+      "children of God in <Paris>, was to them a"
+    ],
+    [
+      "22",
+      13,
+      "paper",
+      1,
+      "paper (periodical)",
+      "we were traveling, the <paper> had been suspended; but"
+    ],
+    [
+      "22",
+      13,
+      "suspended",
+      1,
+      "suspend (stop)",
+      "the paper had been <suspended>; but my husband still"
+    ],
+    [
+      "23",
+      13,
+      "Melbourne",
+      1,
+      "Melbourne (Canada East)",
+      "until we arrived at <Melbourne>. We expected to meet"
+    ],
+    [
+      "23",
+      20,
+      "back",
+      1,
+      "back (rear side)",
+      "Samuel Rhodes seized the <back> of the chair in"
+    ],
+    [
+      "24",
+      1,
+      "Advent",
+      1,
+      "",
+      "monthly magazine called the <Advent> Review"
+    ],
+    [
+      "24",
+      1,
+      "Review",
+      1,
+      "Advent Review",
+      "magazine called the Advent <Review>"
+    ],
+    [
+      "24",
+      2,
+      "paper",
+      1,
+      "paper (periodical)",
+      "In November, 1850, the <paper> was issued at Paris"
+    ],
+    [
+      "24",
+      2,
+      "Paris",
+      1,
+      "Paris (Maine)",
+      "paper was issued at <Paris>, Maine. Here it was"
+    ],
+    [
+      "24",
+      2,
+      "Advent",
+      1,
+      "",
+      "it now bears, the <Advent> Review and Sabbath Herald"
+    ],
+    [
+      "24",
+      2,
+      "Review",
+      1,
+      "Review and Herald",
+      "now bears, the Advent <Review> and Sabbath Herald. We"
+    ],
+    [
+      "24",
+      2,
+      "Sabbath",
+      1,
+      "",
+      "the Advent Review and <Sabbath> Herald. We boarded in"
+    ],
+    [
+      "24",
+      2,
+      "Herald",
+      1,
+      "",
+      "Advent Review and Sabbath <Herald>. We boarded in Brother"
+    ],
+    [
+      "24",
+      2,
+      "boarded",
+      1,
+      "board (lodging)",
+      "and Sabbath Herald. We <boarded> in Brother A.’s"
+    ],
+    [
+      "24",
+      2,
+      "paper",
+      2,
+      "paper (periodical)",
+      "live cheaply, that the <paper> might be sustained. The"
+    ],
+    [
+      "24",
+      2,
+      "proof",
+      1,
+      "proof (printing)",
+      "the morning, to read <proof> sheets"
+    ],
+    [
+      "24",
+      3,
+      "office",
+      1,
+      "office (place of business)",
+      "walk to the printing <office>. Our faith was tried"
+    ],
+    [
+      "24",
+      4,
+      "paper",
+      1,
+      "paper (periodical)",
+      "a note for the <paper>, stating that I shall"
+    ],
+    [
+      "24",
+      4,
+      "office",
+      1,
+      "office (place of business)",
+      "note to the printing <office>, I fainted. He came"
+    ],
+    [
+      "24",
+      5,
+      "paper",
+      1,
+      "paper (periodical)",
+      "not give up the <paper>, for Satan was trying"
+    ],
+    [
+      "24",
+      7,
+      "Advent",
+      1,
+      "",
+      "second volume of the <Advent> Review and Sabbath Herald"
+    ],
+    [
+      "24",
+      7,
+      "Review",
+      1,
+      "Review and Herald",
+      "volume of the Advent <Review> and Sabbath Herald"
+    ],
+    [
+      "24",
+      7,
+      "Sabbath",
+      1,
+      "",
+      "the Advent Review and <Sabbath> Herald"
+    ],
+    [
+      "24",
+      7,
+      "Herald",
+      1,
+      "",
+      "Advent Review and Sabbath <Herald>"
+    ],
+    [
+      "24",
+      10,
+      "just",
+      1,
+      "",
+      "We are <just> getting settled in Rochester"
+    ],
+    [
+      "24",
+      10,
+      "press",
+      1,
+      "press (printing)",
+      "year. We have the <press> in the house. Were"
+    ],
+    [
+      "24",
+      10,
+      "office",
+      1,
+      "office (place of business)",
+      "dollars a year for <office> room. You would smile"
+    ],
+    [
+      "24",
+      10,
+      "afford",
+      1,
+      "afford",
+      "it, neither can we <afford> potatoes. We use sauce"
+    ],
+    [
+      "24",
+      11,
+      "plain",
+      1,
+      "plain (simple)",
+      "would meet wagons with <plain> pine coffins in which"
+    ],
+    [
+      "24",
+      11,
+      "pine",
+      1,
+      "pine (tree)",
+      "meet wagons with plain <pine> coffins in which to"
+    ],
+    [
+      "24",
+      13,
+      "critical",
+      1,
+      "critical (decisive)",
+      "the child in so <critical> a state, but decided"
+    ],
+    [
+      "24",
+      17,
+      "paper",
+      1,
+      "paper (periodical)",
+      "the circulation of the <paper>. When one conference was"
+    ],
+    [
+      "24",
+      17,
+      "articles",
+      1,
+      "article (writing)",
+      "his hat, would write <articles> for the Review and"
+    ],
+    [
+      "24",
+      17,
+      "Review",
+      1,
+      "Review and Herald",
+      "write articles for the <Review> and Instructor"
+    ],
+    [
+      "24",
+      17,
+      "Instructor",
+      1,
+      "Youth’s Instructor",
+      "for the Review and <Instructor>"
+    ],
+    [
+      "24",
+      18,
+      "Signs",
+      1,
+      "Signs of the Times",
+      "in writing the book “<Signs> of the Times.” He"
+    ],
+    [
+      "24",
+      18,
+      "Times",
+      1,
+      "",
+      "book “Signs of the <Times>.” He was still feeble"
+    ],
+    [
+      "24",
+      19,
+      "log",
+      1,
+      "log",
+      "obliged to ride over <log> ways and through mud"
+    ],
+    [
+      "24",
+      20,
+      "train",
+      1,
+      "train (railway)",
+      "preparing to take the <train>, we felt very solemn"
+    ],
+    [
+      "24",
+      20,
+      "boarding",
+      1,
+      "board (a ship)",
+      "of deep solemnity. On <boarding> the train, we went"
+    ],
+    [
+      "24",
+      20,
+      "train",
+      2,
+      "train (railway)",
+      "solemnity. On boarding the <train>, we went into a"
+    ],
+    [
+      "24",
+      20,
+      "backs",
+      1,
+      "back (rear side)",
+      "had seats with high <backs>, hoping that we might"
+    ],
+    [
+      "24",
+      21,
+      "train",
+      1,
+      "train (railway)",
+      "The <train> had run about three"
+    ],
+    [
+      "24",
+      21,
+      "track",
+      1,
+      "track (railway)",
+      "been thrown from the <track>, but the car we"
+    ],
+    [
+      "24",
+      21,
+      "track",
+      2,
+      "track (railway)",
+      "in was on the <track>, and was separated about"
+    ],
+    [
+      "24",
+      21,
+      "track",
+      3,
+      "track (railway)",
+      "both sides of the <track>. The car in which"
+    ],
+    [
+      "24",
+      22,
+      "train",
+      1,
+      "train (railway)",
+      "next day took the <train> for Wisconsin. Our visit"
+    ],
+    [
+      "24",
+      23,
+      "office",
+      1,
+      "office (place of business)",
+      "had much care. The <office> hands boarded with us"
+    ],
+    [
+      "24",
+      23,
+      "boarded",
+      1,
+      "board (lodging)",
+      "care. The office hands <boarded> with us, and our"
+    ],
+    [
+      "24",
+      23,
+      "office",
+      2,
+      "office (place of business)",
+      "after another of the <office> hands would come home"
+    ],
+    [
+      "24",
+      24,
+      "paper",
+      1,
+      "paper (periodical)",
+      "first number of the <paper> falsely called the Messenger"
+    ],
+    [
+      "24",
+      24,
+      "Messenger",
+      1,
+      "Messenger of Truth",
+      "paper falsely called the <Messenger> of Truth was received"
+    ],
+    [
+      "24",
+      24,
+      "Truth",
+      1,
+      "",
+      "called the Messenger of <Truth> was received. Those who"
+    ],
+    [
+      "24",
+      24,
+      "paper",
+      2,
+      "paper (periodical)",
+      "slandered us through that <paper> had been reproved for"
+    ],
+    [
+      "24",
+      25,
+      "paper",
+      1,
+      "paper (periodical)",
+      "those connected with that <paper>, and His hand was"
+    ],
+    [
+      "25",
+      2,
+      "light",
+      1,
+      "light",
+      "declare and bring to <light> things that are not"
+    ],
+    [
+      "25",
+      3,
+      "state",
+      1,
+      "state",
+      "recover. I cannot better <state> my feelings at this"
+    ],
+    [
+      "25",
+      7,
+      "Messenger",
+      1,
+      "Messenger of Truth",
+      "the cause demanded. The <Messenger> of Truth soon went"
+    ],
+    [
+      "25",
+      7,
+      "Truth",
+      1,
+      "",
+      "demanded. The Messenger of <Truth> soon went down, and"
+    ],
+    [
+      "31",
+      9,
+      "temples",
+      1,
+      "temple (of the head)",
+      "in his neck and <temples> were increased to double"
+    ],
+    [
+      "33",
+      21,
+      "standing",
+      1,
+      "standing (reputation)",
+      "advance to our present <standing>, I can say, Praise"
+    ],
+    [
+      "35",
+      2,
+      "printing",
+      1,
+      "print (mark)",
+      "of His law, by <printing> it in their minds"
+    ],
+    [
+      "35",
+      4,
+      "mediums",
+      1,
+      "medium (means)",
+      "may use them as <mediums> to communicate His saving"
+    ],
+    [
+      "35",
+      7,
+      "office",
+      1,
+      "office (place of business)",
+      "within reach of the <office> of publication, that its"
+    ],
+    [
+      "35",
+      8,
+      "proving",
+      1,
+      "prove (test)",
+      "of warning, testing, and <proving> the world. The publications"
+    ],
+    [
+      "35",
+      8,
+      "office",
+      1,
+      "office (place of business)",
+      "go forth from the <office> bear the signet of"
+    ],
+    [
+      "35",
+      9,
+      "Means",
+      1,
+      "means (money)",
+      "performance of this work. <Means> are of value only"
+    ],
+    [
+      "35",
+      9,
+      "means",
+      2,
+      "means (money)",
+      "Lord has lent men <means> for this very purpose"
+    ],
+    [
+      "35",
+      10,
+      "means",
+      1,
+      "means (money)",
+      "the time to use <means> for God. Now is"
+    ],
+    [
+      "36",
+      1,
+      "press",
+      1,
+      "press (printing)",
+      "the instrumentality of the <press> in the work of"
+    ],
+    [
+      "36",
+      2,
+      "thought",
+      1,
+      "think",
+      "the coming season. Some <thought> it wise to shun"
+    ],
+    [
+      "36",
+      7,
+      "prove",
+      1,
+      "prove (test)",
+      "is to test and <prove> the world"
+    ],
+    [
+      "36",
+      9,
+      "paper",
+      1,
+      "paper (periodical)",
+      "there would be a <paper> published upon the Pacific"
+    ],
+    [
+      "36",
+      11,
+      "paper",
+      1,
+      "paper (periodical)",
+      "A <paper> published on the Pacific"
+    ],
+    [
+      "38",
+      4,
+      "papers",
+      1,
+      "paper (periodical)",
+      "circulate books, tracts, and <papers> of a corrupting nature"
+    ],
+    [
+      "38",
+      5,
+      "papers",
+      1,
+      "paper (periodical)",
+      "of the truth. Tracts, <papers>, and books, as the"
+    ],
+    [
+      "38",
+      7,
+      "papers",
+      1,
+      "paper (periodical)",
+      "with the circulation of <papers> and tracts than by"
+    ],
+    [
+      "38",
+      8,
+      "means",
+      1,
+      "means (money)",
+      "in which labor and <means> can be invested with"
+    ],
+    [
+      "38",
+      8,
+      "invested",
+      1,
+      "invest",
+      "and means can be <invested> with the best results"
+    ]
+  ],
+  "related": [
+    [
+      "reformative",
+      "reform"
+    ],
+    [
+      "cooperation",
+      "cooperate"
+    ]
+  ]
+}

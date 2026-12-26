@@ -264,3 +264,7 @@ python3 -I scan.py build LP
 ```
 
 The merge verifies the prepared rereadings. Follow the [preparation guide](PREPARATION.md) if an engine produces a different result. Review `check`, `whole` and a fresh `sample`, then run `python3 -I accept.py LP`. Keep the 1883 text on pp. 9–334. The comparison lacks pp. 144–145, but the primary contains them. [LP settings](../scans/LP.json).
+
+### Christian Experience and Teachings of Ellen G. White
+
+CET has one configured 1922 scan. Use the ordinary scanner commands for CET, then run `python3 -I accept.py CET` after review. Acceptance keeps the forty chapters on pp. 13–236 and adds six contributor notes while removing the corresponding outside passages. The appendix starts on p. 237 and is not selected. Check the subheading “Pressing On” on p. 145 and the cropped text on pp. 172–173 against the earlier *Early Writings* parallel on third-part pp. 129–130. [CET settings](../scans/CET.json), [1922 source](https://archive.org/details/christianexperie00whit), [1893 parallel](https://archive.org/details/earlywritingsofm00whit).
