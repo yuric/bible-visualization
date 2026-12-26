@@ -185,5 +185,13 @@
       "bytes": 445048,
       "sha256": "6998e4ad943d99d020cb2e21604f53d0bfc2bc759cee4a9aea1379fddff7fc3e"
     }
+  },
+  "BCC": {
+    "EllenG.WhiteTestimonyForTheBattleCreekChurch1882": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimonyForTheBattleCreekChurch1882/White_testimonyForTheBattleCreekChurch_1882.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimonyForTheBattleCreekChurch1882/White_testimonyForTheBattleCreekChurch_1882_djvu.xml",
+      "bytes": 483099,
+      "sha256": "df79cae4bd37656d56cb1b5880fce75ed1140655bd6752aea80e1378ce85acba"
+    }
   }
 }

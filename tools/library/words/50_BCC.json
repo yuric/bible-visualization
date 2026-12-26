@@ -1,0 +1,48 @@
+{
+  "about": "Word-family decisions for the verified 1882 BCC letter and signed supplement. Printed text unchanged.",
+  "add": {
+    "ambassador": "embassadors"
+  },
+  "new": {
+    "chaffy": "chaffy",
+    "demarcation": "demarkation",
+    "dissect": "dissect",
+    "Fairfield": "Fairfield",
+    "ferret": "ferret",
+    "Gage": "Gage",
+    "glibly": "glibly",
+    "McLearn": "McLearn",
+    "poll-parrot": "poll-parrot",
+    "reporter": "reporters",
+    "rising": "",
+    "self-flatterer": "self-flatterers",
+    "self-inflated": "self-inflated",
+    "tattle": "tattle",
+    "tattler": "tattlers",
+    "unregenerate": "unregenerated"
+  },
+  "names": [
+    "Fairfield",
+    "Gage",
+    "McLearn"
+  ],
+  "note": {
+    "poll-parrot": "a parrot, here an image of mimicry",
+    "demarcation": "a dividing line or boundary",
+    "chaffy": "frivolous or insubstantial",
+    "ferret": "to search out",
+    "reporter": "a person who conveys reports",
+    "rising": "an emergence or stirring",
+    "wit": "humor or clever speech in this volume"
+  },
+  "related": [
+    [
+      "tattle",
+      "tattler"
+    ],
+    [
+      "rising",
+      "rise"
+    ]
+  ]
+}

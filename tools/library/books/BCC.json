@@ -1,0 +1,15 @@
+{
+  "about": "Contextual decisions scoped to the BCC letter and signed supplement.",
+  "split": [
+    {
+      "forms": "risings",
+      "to": "rising",
+      "re": "(?i)first <risings> of desire"
+    },
+    {
+      "forms": "one",
+      "to": "",
+      "raw": "(?i)affections toward <one>,"
+    }
+  ]
+}
