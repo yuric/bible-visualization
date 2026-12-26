@@ -169,5 +169,13 @@
       "bytes": 1926934,
       "sha256": "bebab622454d290e41447d313ada71be5d3583e0b2ed08bb0db12c5f92635f1b"
     }
+  },
+  "CTBH": {
+    "christiantempera00whit": {
+      "pdf": "https://archive.org/download/christiantempera00whit/christiantempera00whit.pdf",
+      "xml": "https://archive.org/download/christiantempera00whit/christiantempera00whit_djvu.xml",
+      "bytes": 7504869,
+      "sha256": "d0fbd2d260cf47cea67105e09674c81cf41c78df4eb1510c88af8705800fb11f"
+    }
   }
 }

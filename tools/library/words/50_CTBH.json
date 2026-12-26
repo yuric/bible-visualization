@@ -1,0 +1,431 @@
+{
+  "about": "Decisions made while reading Christian Temperance and Bible Hygiene, including older spellings and senses.",
+  "stop": [
+    "can’t"
+  ],
+  "add": {
+    "accustom": "accustoms",
+    "appear": "appearest",
+    "deform": "deform",
+    "dinner": "dinners",
+    "dull": "dulls",
+    "exhaust": "exhausts",
+    "extinguish": "extinguishing",
+    "gossip": "gossiping",
+    "hearken": "hearkens",
+    "hindrance": "hinderance",
+    "motion": "motions",
+    "name": "nameth",
+    "Nazarene": "Nazarine",
+    "register": "registers",
+    "regulate": "regulates",
+    "sauce": "sauces",
+    "shorten": "shortening",
+    "woodwork": "wood-work",
+    "wreck": "wrecking"
+  },
+  "new": {
+    "adage": "adage",
+    "antagonize": "antagonizing",
+    "ape (imitate)": "ape",
+    "aristocratic": "aristocratic",
+    "auspices": "auspices",
+    "average": "average",
+    "backache": "backache",
+    "ball (dance)": "",
+    "bureau": "bureau",
+    "caprice": "caprices",
+    "cemetery": "cemeteries",
+    "chow-chow": "chow-chow",
+    "clog": "clog",
+    "complexion": "complexions",
+    "compress": "compressing",
+    "congestion": "congestions",
+    "cough": "coughs",
+    "deplorably": "deplorably",
+    "depression (loss of vigor)": "",
+    "desirability": "desirability",
+    "devotee": "devotee",
+    "doll": "dolls",
+    "eject": "eject",
+    "emanation": "emanations",
+    "engraft": "engraft",
+    "excitant": "excitants",
+    "fancy": "fancied",
+    "fluent": "fluent",
+    "fluid": "fluid",
+    "gem (bread)": "",
+    "gossiper": "gossipers",
+    "graham": "graham",
+    "grand": "grander",
+    "grease": "grease",
+    "hard (alcoholic)": "",
+    "hog": "hogs",
+    "housekeeper": "housekeepers",
+    "humor": "humor",
+    "ice (dessert)": "ices",
+    "indoors": "in-doors",
+    "inexcusably": "inexcusably",
+    "inflammatory": "inflammatory",
+    "inhale": "inhaled",
+    "intemperately": "intemperately",
+    "invalidism": "invalidism",
+    "inventor": "inventor",
+    "irksome": "irksome",
+    "irrationally": "irrationally",
+    "irresistibly": "irresistibly",
+    "irritate": "irritates",
+    "lamentably": "lamentably",
+    "legalize": "legalize",
+    "lemonade": "lemonade",
+    "lifeforce": "life-forces",
+    "longevity": "longevity",
+    "loser": "losers",
+    "maidenly": "maidenly",
+    "mantua-maker": "mantua-makers",
+    "masticate": "masticate",
+    "membrane": "membrane",
+    "militate": "militates",
+    "mismatch": "mismatched",
+    "misspend": "misspent",
+    "mush": "mushes",
+    "neat": "neatest",
+    "nicely": "nicely",
+    "nicety": "nicety",
+    "nickel": "nickle",
+    "nude": "nude",
+    "obituary": "obituary",
+    "overladen": "overladen",
+    "overstrain": "overstraining",
+    "patronize": "patronizing",
+    "puff (blow)": "puff",
+    "rattlesnake": "rattlesnakes",
+    "rut": "ruts",
+    "saleratus": "saleratus",
+    "sallowness": "sallowness",
+    "sap (weaken)": "saps",
+    "schoolroom": "school-room school-rooms",
+    "Scotch": "Scottish",
+    "scrimp": "scrimp",
+    "scrofulous": "scrofulous",
+    "seamstress": "seamstresses",
+    "seduction": "seductions",
+    "self-adornment": "self-adornment",
+    "self-development": "self-development",
+    "sensation": "sensations",
+    "sequel": "sequel",
+    "sex": "sexes",
+    "shelf": "shelves",
+    "sodden": "",
+    "stated (fixed)": "",
+    "steamboat": "steamboats",
+    "stylishly": "stylishly",
+    "superfluity": "superfluity",
+    "teens": "teens",
+    "thankless": "thankless",
+    "tidbit": "tidbits",
+    "tidy": "tidy",
+    "tone (vigor)": "toning",
+    "trimming": "trimming",
+    "typesetter": "typesetters",
+    "tyrannize": "tyrannizing",
+    "undigested": "undigested",
+    "unhealthfully": "unhealthfully",
+    "unsuspectingly": "unsuspectingly",
+    "untasked": "untasked",
+    "villainy": "villainy",
+    "votary": "votaries votary",
+    "waymark": "way-marks",
+    "winebibber": "wine-bibber",
+    "wit": "wit",
+    "woeful": "woeful",
+    "outdoors": "out-doors",
+    "taste (discernment)": ""
+  },
+  "related": [
+    [
+      "gem (bread)",
+      "bread"
+    ],
+    [
+      "gem (bread)",
+      "gem"
+    ],
+    [
+      "ape (imitate)",
+      "imitate"
+    ],
+    [
+      "ape (imitate)",
+      "ape"
+    ],
+    [
+      "ape (imitate)",
+      "mimic"
+    ],
+    [
+      "ice (dessert)",
+      "ice"
+    ],
+    [
+      "ice (dessert)",
+      "confectionery"
+    ],
+    [
+      "puff (blow)",
+      "puff"
+    ],
+    [
+      "puff (blow)",
+      "blow"
+    ],
+    [
+      "adage",
+      "proverb"
+    ],
+    [
+      "adage",
+      "maxim"
+    ],
+    [
+      "backache",
+      "ache"
+    ],
+    [
+      "backache",
+      "back (of the body)"
+    ],
+    [
+      "bureau",
+      "chest"
+    ],
+    [
+      "bureau",
+      "furniture"
+    ],
+    [
+      "chow-chow",
+      "pickle"
+    ],
+    [
+      "emanation",
+      "emanate"
+    ],
+    [
+      "excitant",
+      "excite"
+    ],
+    [
+      "excitant",
+      "stimulant"
+    ],
+    [
+      "gossiper",
+      "gossip"
+    ],
+    [
+      "graham",
+      "flour"
+    ],
+    [
+      "graham",
+      "wheat"
+    ],
+    [
+      "hog",
+      "pig"
+    ],
+    [
+      "hog",
+      "swine"
+    ],
+    [
+      "irksome",
+      "wearisome"
+    ],
+    [
+      "longevity",
+      "life"
+    ],
+    [
+      "loser",
+      "lose"
+    ],
+    [
+      "mantua-maker",
+      "dressmaker"
+    ],
+    [
+      "misspend",
+      "spend"
+    ],
+    [
+      "misspend",
+      "waste"
+    ],
+    [
+      "nicely",
+      "nice (pleasant)"
+    ],
+    [
+      "nicety",
+      "nice"
+    ],
+    [
+      "nickel",
+      "cent"
+    ],
+    [
+      "nickel",
+      "dime"
+    ],
+    [
+      "nickel",
+      "coin"
+    ],
+    [
+      "nude",
+      "naked"
+    ],
+    [
+      "overladen",
+      "overload"
+    ],
+    [
+      "rattlesnake",
+      "snake"
+    ],
+    [
+      "saleratus",
+      "soda"
+    ],
+    [
+      "scrofulous",
+      "scrofula"
+    ],
+    [
+      "seduction",
+      "seduce"
+    ],
+    [
+      "seduction",
+      "seductive"
+    ],
+    [
+      "sequel",
+      "result"
+    ],
+    [
+      "tidbit",
+      "morsel"
+    ],
+    [
+      "tidy",
+      "neat"
+    ],
+    [
+      "typesetter",
+      "type (printing)"
+    ],
+    [
+      "typesetter",
+      "printer"
+    ],
+    [
+      "tyrannize",
+      "tyrant"
+    ],
+    [
+      "tyrannize",
+      "tyranny"
+    ],
+    [
+      "undigested",
+      "digest"
+    ],
+    [
+      "untasked",
+      "task"
+    ],
+    [
+      "votary",
+      "devotee"
+    ],
+    [
+      "woeful",
+      "woe"
+    ],
+    [
+      "stated (fixed)",
+      "state"
+    ],
+    [
+      "stated (fixed)",
+      "regular"
+    ],
+    [
+      "ball (dance)",
+      "ball"
+    ],
+    [
+      "ball (dance)",
+      "dance"
+    ],
+    [
+      "ball (dance)",
+      "ballroom"
+    ],
+    [
+      "ball (dance)",
+      "party (gathering)"
+    ],
+    [
+      "hard (alcoholic)",
+      "hard"
+    ],
+    [
+      "hard (alcoholic)",
+      "alcoholic"
+    ],
+    [
+      "hard (alcoholic)",
+      "cider"
+    ],
+    [
+      "sodden",
+      "wet"
+    ],
+    [
+      "sodden",
+      "seethe"
+    ],
+    [
+      "depression (loss of vigor)",
+      "depression"
+    ],
+    [
+      "depression (loss of vigor)",
+      "weakness"
+    ],
+    [
+      "taste (discernment)",
+      "taste",
+      "tasteful"
+    ]
+  ],
+  "note": {
+    "auspices": "favorable circumstances at the start of an undertaking",
+    "bureau": "a chest of drawers",
+    "chow-chow": "a spicy pickle relish",
+    "excitant": "a stimulant",
+    "gem (bread)": "a small bread baked in a mold",
+    "graham": "made of whole wheat, as in graham flour",
+    "mantua-maker": "a dressmaker",
+    "nickel": "a five-cent coin",
+    "saleratus": "an alkaline powder used to raise bread",
+    "sodden": "heavy and wet, as poorly baked bread",
+    "stated (fixed)": "set in advance, as hours or a sum of money",
+    "votary": "a devoted follower",
+    "taste (discernment)": "a sense of what is aesthetically fitting or pleasing"
+  }
+}

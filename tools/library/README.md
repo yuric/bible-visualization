@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains twenty-one books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains twenty-two books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -27,9 +27,12 @@
 | SP4 | The Spirit of Prophecy, Volume 4 | 127,498 | 347 |
 | LS | Life Sketches of Ellen G. White (author section) | 64,459 | 44 |
 | BS | Bible Sanctification | 21,545 | 1 |
-| Total | | 2,545,040 | 6,878 |
+| CTBH | Christian Temperance (Ellen G. White’s section) | 51,741 | 66 |
+| Total | | 2,596,781 | 6,944 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 973 chapters and 23,649 paragraphs. The word mapper splits some hyphenated words. Of the 2,548,583 tokens it identifies, 1,092,177 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 992 chapters and 24,100 paragraphs. The word mapper splits some hyphenated words. Of the 2,600,446 tokens it identifies, 1,114,997 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+
+Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
 ## Rebuild an electronic text
 

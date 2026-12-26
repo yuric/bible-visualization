@@ -1,0 +1,685 @@
+{
+  "about": "Readings specific to Christian Temperance and Bible Hygiene.",
+  "split": [
+    {
+      "forms": "stated",
+      "to": "stated (fixed)",
+      "re": "(?i)<stated> (hours|intervals|times|festivals|sum|length of time)"
+    },
+    {
+      "forms": "prove",
+      "to": "prove (test)",
+      "re": "(?i)that ye may <prove> what is that"
+    },
+    {
+      "forms": "meats",
+      "to": "meat",
+      "re": "(?i)highly seasoned <meats> with rich sauces"
+    },
+    {
+      "forms": "lower",
+      "to": "lower",
+      "re": "(?i)<lower> his standard of spirituality"
+    },
+    {
+      "forms": "sound",
+      "to": "sound (healthy)",
+      "re": "(?i)<sound> (minds|bodies|philosophy|sensible mind)"
+    },
+    {
+      "forms": "thought",
+      "to": "thought",
+      "re": "(?i)requires <thought> and care|take ye <thought> for raiment"
+    },
+    {
+      "forms": "means",
+      "to": "means (money)",
+      "re": "(?i)live within their <means>|beyond your <means>"
+    },
+    {
+      "forms": "means",
+      "to": "mean",
+      "re": "(?i)health reform <means> something"
+    },
+    {
+      "forms": "taxed",
+      "to": "tax (strain)",
+      "re": "(?i)<taxed> with lessons"
+    },
+    {
+      "forms": "outside",
+      "to": "outside (external)",
+      "re": "(?i)the <outside> appearance"
+    },
+    {
+      "forms": "becometh",
+      "to": "befit",
+      "re": "(?i)which <becometh> women professing"
+    },
+    {
+      "forms": "will",
+      "to": "will (purpose)",
+      "re": "(?i)ways and <will> of christ|a powerful <will> which|summon <will> -power"
+    },
+    {
+      "forms": "will",
+      "to": "",
+      "re": "(?i)taken care of <will> prove no injury"
+    },
+    {
+      "forms": "lord",
+      "to": "lord (master)",
+      "re": "(?i)<lord> Palmerston"
+    },
+    {
+      "forms": "fast",
+      "to": "fast (go without food)",
+      "re": "(?i)to <fast> and pray"
+    },
+    {
+      "forms": "yard",
+      "to": "yard (enclosure)",
+      "re": "(?i)a <yard> beautified with"
+    },
+    {
+      "forms": "ever",
+      "to": "ever (always)",
+      "re": "(?i)let it <ever> be kept|reasoning has <ever> sought|result has <ever> been"
+    },
+    {
+      "forms": "ever",
+      "to": "",
+      "re": "(?i)pursue <ever> so consistent"
+    },
+    {
+      "forms": "subjects",
+      "to": "subject (topic)",
+      "re": "(?i)trivial sensational <subjects>"
+    },
+    {
+      "forms": "repose",
+      "to": "repose (trust)",
+      "re": "(?i)<repose> unlimited confidence"
+    },
+    {
+      "forms": "plain",
+      "to": "plain (simple)",
+      "re": "(?i)<plain> and simple without"
+    },
+    {
+      "forms": "lay",
+      "to": "lay",
+      "re": "(?i)and <lay> by them in"
+    },
+    {
+      "forms": "shafts",
+      "to": "shaft (arrow)",
+      "re": "(?i)<shafts> of truth"
+    },
+    {
+      "forms": "well",
+      "to": "well",
+      "re": "(?i)tell them as <well> as i could|do as <well> as food prepared|its place as <well> as sugar"
+    },
+    {
+      "forms": "gems",
+      "to": "gem (bread)",
+      "re": "(?i)so- -called <gems> heavy and sodden"
+    },
+    {
+      "forms": "draft",
+      "to": "draught (air)",
+      "re": "(?i)sit in a <draft>"
+    },
+    {
+      "forms": "proof",
+      "to": "proof (printing)",
+      "re": "(?i)<proof> -readers"
+    },
+    {
+      "forms": "trim",
+      "to": "trim (adorn)",
+      "re": "(?i)<trim> and embroider"
+    },
+    {
+      "forms": "trimming",
+      "to": "trim (adorn)",
+      "re": "(?i)<trimming> goods of an"
+    },
+    {
+      "forms": "tone",
+      "to": "tone (vigor)",
+      "re": "(?i)imparting to it <tone> and clearness"
+    },
+    {
+      "forms": "nice",
+      "to": "nice (pleasant)",
+      "re": "(?i)neat and <nice>"
+    },
+    {
+      "forms": "hard",
+      "to": "hard (alcoholic)",
+      "re": "(?i)becomes <hard> and sour"
+    },
+    {
+      "forms": "sodden",
+      "to": "sodden",
+      "re": "(?i)heavy and <sodden>"
+    },
+    {
+      "forms": "depression",
+      "to": "depression (loss of vigor)",
+      "re": "(?i)by a corresponding <depression>"
+    },
+    {
+      "forms": "council",
+      "to": "counsel",
+      "re": "(?i)<council> of his wife|seeking <council> from them"
+    },
+    {
+      "forms": "being",
+      "to": "being (creature)",
+      "re": "(?i)rest of the <being> will|function of our <being>"
+    },
+    {
+      "forms": "right",
+      "to": "right",
+      "re": "(?i)your will on the <right> side"
+    },
+    {
+      "forms": "will",
+      "to": "will (purpose)",
+      "re": "(?i)that <will> has settled|i can i <will> and God|understand it if they <will>|do much if they <will>"
+    },
+    {
+      "forms": "would",
+      "to": "will (purpose)",
+      "re": "(?i)and live if they <would> but their"
+    },
+    {
+      "forms": "strait",
+      "to": "straight",
+      "re": "(?i)when <strait> truths are presented"
+    },
+    {
+      "forms": "constitution",
+      "to": "constitution (of the body)",
+      "re": "(?i)physical and moral <constitution>|undermining their <constitution>|broken down their <constitution>|undermine the <constitution>"
+    },
+    {
+      "forms": "constitutions",
+      "to": "constitution (of the body)",
+      "re": "(?i)broken <constitutions>"
+    },
+    {
+      "forms": "trial",
+      "to": "trial (attempt)",
+      "re": "(?i)dread another <trial>|fair <trial> by actual"
+    },
+    {
+      "forms": "like",
+      "to": "like (enjoy)",
+      "re": "(?i)i do not <like> the looks"
+    },
+    {
+      "forms": "likes",
+      "to": "like (enjoy)",
+      "re": "(?i)his <likes> and dislikes"
+    },
+    {
+      "forms": "meat",
+      "to": "meat",
+      "re": "(?i)that <meat> is not essential|largely upon <meat>|<meat> was plentifully served|meal without <meat>|platter of <meat>|to use some <meat>|never to eat <meat>|eaten a little <meat>|left off <meat>"
+    },
+    {
+      "forms": "meats",
+      "to": "meat",
+      "re": "(?i)<meats> pronounced unclean"
+    },
+    {
+      "forms": "plain",
+      "to": "plain (simple)",
+      "re": "(?i)<plain> neat modest|diet is <plain> and simple"
+    },
+    {
+      "forms": "bearing",
+      "to": "bearing (relevance)",
+      "re": "(?i)the <bearing> of important questions"
+    },
+    {
+      "forms": "party",
+      "to": "party (gathering)",
+      "re": "(?i)the next <party> or ball"
+    },
+    {
+      "forms": "parties",
+      "to": "party (gathering)",
+      "re": "(?i)attractive <parties> and amusements"
+    },
+    {
+      "forms": "ball",
+      "to": "ball (dance)",
+      "re": "(?i)party or <ball>"
+    },
+    {
+      "forms": "taxed",
+      "to": "tax (strain)",
+      "re": "(?i)emotion are <taxed>|unnecessarily <taxed> by this passion"
+    },
+    {
+      "forms": "tax",
+      "to": "tax (strain)",
+      "re": "(?i)a weary <tax> upon"
+    },
+    {
+      "forms": "taxing",
+      "to": "tax (strain)",
+      "re": "(?i)<taxing> labor"
+    },
+    {
+      "forms": "might",
+      "to": "might (strength)",
+      "re": "(?i)heart <might> mind and strength"
+    },
+    {
+      "forms": "conversation",
+      "to": "conversation (conduct)",
+      "re": "(?i)his <conversation> in heaven"
+    },
+    {
+      "forms": "only",
+      "to": "only (sole)",
+      "re": "(?i)their children that <only> which they know"
+    },
+    {
+      "forms": "pains",
+      "to": "pains (effort)",
+      "re": "(?i)great <pains> should be taken"
+    },
+    {
+      "forms": "repose",
+      "to": "repose (trust)",
+      "re": "(?i)<repose> in satanic agencies"
+    },
+    {
+      "forms": "reserve",
+      "to": "reserve (restraint)",
+      "re": "(?i)(maidenly|becoming) <reserve>"
+    },
+    {
+      "forms": "sore",
+      "to": "sore (grievous)",
+      "re": "(?i)<sore> throat"
+    },
+    {
+      "forms": "stay",
+      "to": "stay (stop)",
+      "re": "(?i)<stay> this giant evil"
+    },
+    {
+      "forms": "stayed",
+      "to": "stay (stop)",
+      "re": "(?i)<stayed> its progress"
+    },
+    {
+      "forms": "study",
+      "to": "study (strive)",
+      "re": "(?i)<study> to (set a simple|supply the table)|a <study> of our life"
+    },
+    {
+      "forms": "suffer",
+      "to": "suffer",
+      "re": "(?i)do we <suffer> ourselves but the"
+    },
+    {
+      "forms": "suffered",
+      "to": "suffer (allow)",
+      "re": "(?i)<suffered> to learn good"
+    },
+    {
+      "forms": "suffering",
+      "to": "suffer (allow)",
+      "re": "(?i)<suffering> yourselves to be controlled"
+    },
+    {
+      "forms": "suspend",
+      "to": "suspend (stop)",
+      "re": "(?i)<suspend> activity"
+    },
+    {
+      "forms": "tells",
+      "to": "telling (effective)",
+      "re": "(?i)<tells> on the future"
+    },
+    {
+      "forms": "term",
+      "to": "term (word)",
+      "re": "(?i)<term> experience"
+    },
+    {
+      "forms": "trying",
+      "to": "trying (hard)",
+      "re": "(?i)positions so <trying>|<trying> duties of every-day life"
+    },
+    {
+      "forms": "vanity",
+      "to": "vanity (conceit)",
+      "re": "(?i)<vanity> fashion and matters|gratification of <vanity>|cultivating <vanity> selfishness"
+    },
+    {
+      "forms": "improved",
+      "to": "improve (use well)",
+      "re": "(?i)day are well <improved>|<improved> in educating"
+    },
+    {
+      "forms": "sometime",
+      "to": "",
+      "re": "(?i)(must|shall) <sometime> be"
+    },
+    {
+      "forms": "abandoned",
+      "to": "abandoned (dissolute)",
+      "re": "(?i)character is <abandoned>"
+    },
+    {
+      "forms": "admitted",
+      "to": "admit (let in)",
+      "re": "(?i)<admitted> into heaven|<admitted> to our legislative"
+    },
+    {
+      "forms": "afford",
+      "to": "afford",
+      "re": "(?i)cannot <afford> (even a cheap|it)"
+    },
+    {
+      "forms": "apprehension",
+      "to": "apprehension (understanding)",
+      "re": "(?i)their keen <apprehension>"
+    },
+    {
+      "forms": "arrest",
+      "to": "arrest (stop)",
+      "re": "(?i)<arrest> (digestion|their wrong course)"
+    },
+    {
+      "forms": "art",
+      "to": "art",
+      "re": "(?i)nude <art> displayed|in <art> galleries"
+    },
+    {
+      "forms": "article",
+      "to": "article (writing)",
+      "re": "(?i)spoken in this <article>"
+    },
+    {
+      "forms": "audience",
+      "to": "audience (hearing)",
+      "re": "(?i)<audience> -chamber"
+    },
+    {
+      "forms": "bands",
+      "to": "band",
+      "re": "(?i)<bands> of slavery|iron <bands>"
+    },
+    {
+      "forms": "bank",
+      "to": "bank (for money)",
+      "re": "(?i)a <bank> of deposit"
+    },
+    {
+      "forms": "becoming",
+      "to": "befit",
+      "re": "(?i)<becoming> reserve"
+    },
+    {
+      "forms": "being",
+      "to": "being (existence)",
+      "re": "(?i)govern (his|their own) <being>|in our very <being>"
+    },
+    {
+      "forms": "capital",
+      "to": "capital (money)",
+      "re": "(?i)borrowed <capital>"
+    },
+    {
+      "forms": "characters",
+      "to": "character (sign)",
+      "re": "(?i)mystic <characters>"
+    },
+    {
+      "forms": "clothing",
+      "to": "clothing",
+      "re": "(?i)embroider <clothing>"
+    },
+    {
+      "forms": "consequence",
+      "to": "consequence (importance)",
+      "re": "(?i)higher <consequence> than birds|is of no <consequence> in what dress"
+    },
+    {
+      "forms": "convert",
+      "to": "convert (change into)",
+      "re": "(?i)<convert> such things into"
+    },
+    {
+      "forms": "converting",
+      "to": "convert (change into)",
+      "re": "(?i)<converting> them again into"
+    },
+    {
+      "forms": "courses",
+      "to": "course (of a meal)",
+      "re": "(?i)dozen <courses> at a meal"
+    },
+    {
+      "forms": "crossed",
+      "to": "cross (thwart)",
+      "re": "(?i)its will was <crossed>"
+    },
+    {
+      "forms": "deal",
+      "to": "deal (amount)",
+      "re": "(?i)do a great <deal>"
+    },
+    {
+      "forms": "decided",
+      "to": "decided (definite)",
+      "re": "(?i)every <decided> effort"
+    },
+    {
+      "forms": "diverted",
+      "to": "divert (amuse)",
+      "re": "(?i)<diverted> by some exciting"
+    },
+    {
+      "forms": "doctors",
+      "to": "doctor",
+      "re": "(?i)drugs and <doctors>"
+    },
+    {
+      "forms": "drunk",
+      "to": "drink",
+      "re": "(?i)freely <drunk> from the sacred"
+    },
+    {
+      "forms": "erect",
+      "to": "erect (upright)",
+      "re": "(?i)he stood <erect>"
+    },
+    {
+      "forms": "fare",
+      "to": "fare (food)",
+      "re": "(?i)bill of <fare>"
+    },
+    {
+      "forms": "fold",
+      "to": "fold",
+      "re": "(?i)<fold> every article"
+    },
+    {
+      "forms": "forward",
+      "to": "forward (bold)",
+      "re": "(?i)<forward> talkative and bold"
+    },
+    {
+      "forms": "glass",
+      "to": "glass (drinking vessel)",
+      "re": "(?i)<glass> of wine or beer"
+    },
+    {
+      "forms": "inviting",
+      "to": "inviting (attractive)",
+      "re": "(?i)home sweet and <inviting>|wholesome and <inviting> manner"
+    },
+    {
+      "forms": "light",
+      "to": "light (not heavy)",
+      "re": "(?i)should be very <light>"
+    },
+    {
+      "forms": "marked",
+      "to": "marked (noticeable)",
+      "re": "(?i)<marked> sins of the last"
+    },
+    {
+      "forms": "measure",
+      "to": "measure (step)",
+      "re": "(?i)sanitary <measure>"
+    },
+    {
+      "forms": "medium",
+      "to": "medium (means)",
+      "re": "(?i)select as the <medium>"
+    },
+    {
+      "forms": "mind",
+      "to": "mind (heed)",
+      "re": "(?i)never <mind> the mistakes"
+    },
+    {
+      "forms": "notices",
+      "to": "notice (announcement)",
+      "re": "(?i)obituary <notices>"
+    },
+    {
+      "forms": "invest",
+      "to": "invest",
+      "re": "(?i)<invest> my powers"
+    },
+    {
+      "forms": "iron",
+      "to": "iron (press clothes)",
+      "re": "(?i)wash and <iron> it"
+    },
+    {
+      "forms": "lay",
+      "to": "lay",
+      "re": "(?i)congestions which <lay> the foundation"
+    },
+    {
+      "forms": "leaves",
+      "to": "leaf",
+      "re": "(?i)in whose very <leaves>"
+    },
+    {
+      "forms": "lives",
+      "to": "live",
+      "re": "(?i)<lives> in violation"
+    },
+    {
+      "forms": "lower",
+      "to": "lower",
+      "re": "(?i)you <lower> the standard"
+    },
+    {
+      "forms": "matter",
+      "to": "matter (material)",
+      "re": "(?i)impure <matter> would be"
+    },
+    {
+      "forms": "mean",
+      "to": "mean (low)",
+      "re": "(?i)niggardly and <mean>"
+    },
+    {
+      "forms": "novel",
+      "to": "novel (book)",
+      "re": "(?i)new <novel> or story-"
+    },
+    {
+      "forms": "one",
+      "to": "",
+      "re": "(?i)<one> which (we owe|we would do|places her)|in life <one> contracts|position of <one> equal|upon <one> in such|system of <one> suffering|from <one> in high"
+    },
+    {
+      "forms": "outside",
+      "to": "outside (external)",
+      "re": "(?i)<outside> air"
+    },
+    {
+      "forms": "paper",
+      "to": "paper (periodical)",
+      "re": "(?i)story- <paper>"
+    },
+    {
+      "forms": "pens",
+      "to": "pen (for writing)",
+      "re": "(?i)able <pens> have"
+    },
+    {
+      "forms": "prime",
+      "to": "prime (chief)",
+      "re": "(?i)<prime> mover"
+    },
+    {
+      "forms": "refuse",
+      "to": "refuse (rubbish)",
+      "re": "(?i)carry all their <refuse> to"
+    },
+    {
+      "forms": "reins",
+      "to": "rein",
+      "re": "(?i)taken the <reins> and high moral"
+    },
+    {
+      "forms": "save",
+      "to": "",
+      "re": "(?i)converse <save> upon"
+    },
+    {
+      "forms": "strain",
+      "to": "strain (tension)",
+      "re": "(?i)the <strain> will not come"
+    },
+    {
+      "forms": "strained",
+      "to": "strain (tension)",
+      "re": "(?i)<strained> upon business"
+    },
+    {
+      "forms": "subject",
+      "to": "subject",
+      "re": "(?i)they <subject> themselves as"
+    },
+    {
+      "forms": "subjects",
+      "to": "subject (topic)",
+      "re": "(?i)(common-place|trivial|elevating) <subjects>|<subjects> treated upon"
+    },
+    {
+      "forms": "want",
+      "to": "want",
+      "re": "(?i)(we|i) <want> (a share|a place|temperance|houses|a cheerful|my children)"
+    },
+    {
+      "forms": "wants",
+      "to": "want",
+      "re": "(?i)he <wants> relief"
+    },
+    {
+      "forms": "taste",
+      "to": "taste (discernment)",
+      "re": "(?i)nice <taste> in this respect|exercise of correct <taste>|without order or <taste>|with order and <taste>"
+    }
+  ]
+}
