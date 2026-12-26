@@ -250,3 +250,17 @@ python3 -I accept.py EW
 ```
 
 Acceptance joins the parts and numbers their chapters from 1 to 72. The part labels preserve their separate page sequences. Keep White’s final dream through “my benighted soul” on first-part p. 70. The following William Miller dream is outside the selection. [Joined settings](../scans/EW.json), [first part](../scans/EWA.json), [supplement](../scans/EWB.json), [third part](../scans/EWC.json).
+
+### Sketches from the Life of Paul
+
+LP requires preparation and an additional local reread. Its two digital files reproduce the same photographed copy. Run the following commands before the normal review steps.
+
+```sh
+python3 -I scan.py fetch LP
+python3 -I scan.py read LP
+python3 -I scan.py reread LP
+python3 -I scan.py merge LP
+python3 -I scan.py build LP
+```
+
+The merge verifies the prepared rereadings. Follow the [preparation guide](PREPARATION.md) if an engine produces a different result. Review `check`, `whole` and a fresh `sample`, then run `python3 -I accept.py LP`. Keep the 1883 text on pp. 9–334. The comparison lacks pp. 144–145, but the primary contains them. [LP settings](../scans/LP.json).

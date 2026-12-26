@@ -31,6 +31,7 @@
 | WES | Words of Encouragement to Self-Supporting Workers (verified selections) | 6,513 | 0 |
 | BCC | Testimony for the Battle Creek Church | 8,282 | 0 |
 | EW | Early Writings | 83,546 | 61 |
+| LP | Sketches from the Life of Paul | 91,602 | 4 |
 | Total | | 2,695,122 | 7,005 |
 
 These are the catalogue’s word totals before common words are left out of the search index. There are 1,069 chapters and 24,805 paragraphs. The word mapper splits some hyphenated words. Of the 2,698,884 tokens it identifies, 1,156,217 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
@@ -141,3 +142,5 @@ On SG4 part II p. 63 the instruction “Read verse 25” refers back to Isaiah 3
 GW follows the 1915 revised and enlarged compilation, not the 1892 volume. Its printed p. 398 attributes the Acts 10:34 quotation to Paul, although Peter speaks that verse. The printed attribution and reference label remain, and the link continues to Acts 10:34. This source inconsistency does not add another corrected link record. The [source credits](../../THIRD-PARTY.md) describe its editorial punctuation readings and corrected misprints.
 
 The source credits describe remaining OCR uncertainties and the limits of each witness. Spelling and punctuation are normalized in places, and a few documented plain misprints are corrected. Historical citations in GC and source notes in CT and GW are displayed separately from the word map. The project’s bracketed expansions of repeated GC citations are editorial additions.
+
+LP retains 32 chapters and 791 paragraphs. Its two configured files show the same photographed copy. Rebuilding requires the extra `reread LP` step before the guarded merge, as described in the [preparation guide](scan/PREPARATION.md). The primary contains pp. 144–145, which are missing only from the comparison file.

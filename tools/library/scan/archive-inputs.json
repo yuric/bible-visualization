@@ -235,5 +235,19 @@
       "bytes": 7237596,
       "sha256": "8529cf7ee463f190796938ae2dd117a2787fe0f3760b0d49f53077f4280132b4"
     }
+  },
+  "LP": {
+    "WhiteE.SketchesFromTheLifeOfPaul1883": {
+      "pdf": "https://archive.org/download/WhiteE.SketchesFromTheLifeOfPaul1883/White_sketchesFromTheLifeOfPaul_1883.pdf",
+      "xml": "https://archive.org/download/WhiteE.SketchesFromTheLifeOfPaul1883/White_sketchesFromTheLifeOfPaul_1883_djvu.xml",
+      "bytes": 7765647,
+      "sha256": "3a4d1c3ee43ce4677b14c902cbf5c26b03c233ffef931468d5a85cacb1c84c15"
+    },
+    "sketchesfromlif00whitgoog": {
+      "pdf": "https://archive.org/download/sketchesfromlif00whitgoog/sketchesfromlif00whitgoog.pdf",
+      "xml": "https://archive.org/download/sketchesfromlif00whitgoog/sketchesfromlif00whitgoog_djvu.xml",
+      "bytes": 5065356,
+      "sha256": "4a5832c8c5a01469540345f5292e93679b2607ce5fd4e8013134d3fd3192e120"
+    }
   }
 }

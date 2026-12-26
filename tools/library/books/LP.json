@@ -1,0 +1,45 @@
+{
+  "about": "Local assignments in the 1883 Sketches from the Life of Paul. Shared-title spellings remain independent.",
+  "split": [
+    {
+      "forms": "only",
+      "to": "only (sole)",
+      "re": "(?i)the one <only> source of life"
+    },
+    {
+      "forms": "reflections",
+      "to": "reflection (thought)",
+      "re": "(?i)dismiss these disagreeable <reflections>"
+    },
+    {
+      "forms": "stated",
+      "to": "stated (fixed)",
+      "re": "(?i)during the <stated> festivals"
+    },
+    {
+      "forms": "meats",
+      "to": "meat (food)",
+      "re": "(?i)abstain from <meats> offered to idols"
+    },
+    {
+      "forms": "strong",
+      "to": "",
+      "re": "(?i)the pulling down of <strong> holds"
+    },
+    {
+      "forms": "cross",
+      "to": "cross (execution)",
+      "re": "(?i)nailed to the <cross> with his head downward"
+    }
+  ],
+  "token": [
+    [
+      "27",
+      4,
+      "holds",
+      1,
+      "stronghold",
+      "the pulling down of strong <holds>"
+    ]
+  ]
+}
