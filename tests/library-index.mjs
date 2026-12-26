@@ -70,6 +70,13 @@ for (const q of ['John 3:16', 'jn 3 16', 'Romans 8', '1 cor 13:4', 'Genesis']) {
 // ---------- 3. words: hers alone, spellings of the King James Bible, accents, slips
 const mine = FAM.map((f, k) => k).filter(k => k >= nBible && uses(k, HERS) > 0), bare = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/gi, 'ae').replace(/œ/gi, 'oe');
 for (let i = 0; i < 150; i++) { const k = any(mine), w = `${FAM[k].h} ${uses(k, ALL)}`; ok(`${FAM[k].h}: a word of hers is found`, ask(plainHead(FAM[k].h)).L.includes(w), JSON.stringify(ask(plainHead(FAM[k].h)).L)); const row = ask(FAM[k].h).out.find(o => o.k === k); ok(`${FAM[k].h}: all of it in her books`, row?.her === uses(k, HERS) && IX.her[k] === row.her); }
+{
+  const k = head('St. Kilda Road');
+  if (k >= 0) for (const q of ['St. Kilda Road', 'St Kilda Road']) {
+    ok(`${q}: matches the existing published name family`, ask(q).out.some(o => o.k === k && o.her === 1));
+    same(`${q}: resolves to the unchanged family id`, IX.look(q), k);
+  }
+}
 for (const k in MORE.add) for (const s of MORE.add[k]) if (rnd() < .08 && !LOOSE[2].has(s.toLowerCase())) { const here = HERS.filter(v => VOLS[v - 2].t.some(t => new RegExp(`(?<![A-Za-z’-])${s}(?![A-Za-z’-])`).test(t))); if (here.length) ok(`${s} finds ${FAM[k].h}`, ask(s).out.some(o => o.k === +k && o.n === uses(+k, ALL)), JSON.stringify(ask(s).L)); }
 for (const f of FAM) if (/[À-ɏ]/.test(f.h)) for (const q of [f.h, bare(f.h), bare(f.h).toLowerCase()]) ok(`${q} finds ${f.h}`, ask(q).L.some(x => x.startsWith(f.h + ' ')) && IX.look(q) >= 0, JSON.stringify(ask(q)));
 { let n = 0; while (n < 25) { const k = any(mine), h = FAM[k].h; if (h.length < 9 || /[^a-z]/.test(h) || !HERS.some(s => SPELT[s][k]?.has(h))) continue; n++; const slip = h.slice(0, 5) + (h[5] === 'q' ? 'z' : 'q') + h.slice(6), r = ask(slip); ok(`${slip}: ${h} is offered`, r.msg === `“${slip}” is not in the books you have turned on. Did you mean:` && r.out.some(o => o.k === k) || r.out.length >= 4, JSON.stringify(r)); } }

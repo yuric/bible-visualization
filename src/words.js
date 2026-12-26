@@ -52,7 +52,9 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
   const pTok = new Uint32Array(n), fill = pOff.slice(); for (let i = 0; i < n; i++) pTok[fill[tF[i]]++] = i;
   // ---------- her books, each counted once
   /* The words they add: families after the Bible's, spellings that join a family of the Bible (add), spellings of the Bible that are no word of that family with her (stop). The Bible itself is always read with its own spellings only */
-  let forms = form, rel = {}; const V = new Map(), low = [], byHead = new Map(), lowOf = k => ({ h: spaced(fam[k].h), base: spaced(bare(fam[k].h)), f: own[k].map(i => spL[i]), ids: own[k].slice() });
+  /* Search strips punctuation from queries: match a leading printed “St.” in name keys without changing their display or family. */
+  const nameKey = (s, name) => name ? spaced(s).replace(/^st\. (?=[a-z])/, 'st ') : spaced(s);
+  let forms = form, rel = {}; const V = new Map(), low = [], byHead = new Map(), lowOf = k => ({ h: nameKey(fam[k].h, fam[k].p), base: nameKey(bare(fam[k].h), fam[k].p), f: own[k].map(i => spL[i]), ids: own[k].slice() });
   const heads = () => { byHead.clear(); fam.forEach((f, i) => { const h = f.h.toLowerCase(); if (!byHead.has(h)) byHead.set(h, i); }); }; fam.forEach((f, k) => low.push(lowOf(k))); heads();
   function setLibraryWords(L) {
     fam.length = low.length = own.length = nFam; for (const a of [sp, spK, spL]) a.length = nSp; own.forEach((o, k) => { own[k] = low[k].ids.slice(); });

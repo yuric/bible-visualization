@@ -170,6 +170,37 @@ const parts = {
     await at('#twin-all--love'); same('a link to the current word returns to its word page', [(await q.st()).view, (await q.st()).word], ['word', 'Love']);
     await q.done(); site.close();
   },
+  async saintHead() {
+    if (!LIB.vols.some(v => v.id === 'CET')) return;
+    const q = await open('#cet-');
+    try {
+      await q.idle();
+      for (const term of ['St. Kilda Road', 'St Kilda Road']) {
+        await q.p.fill('#q', term);
+        await q.p.waitForFunction(() => (document.querySelector('#sug')?.innerText || '').includes('St. Kilda Road'), null, { timeout: 5000 });
+        ok(`${term}: existing printed name is visible in search suggestions`, (await q.text('#sug')).includes('St. Kilda Road'));
+      }
+    } finally { await q.done(); }
+  },
+  /* Use published-style paragraph URLs and the actual visible word controls. */
+  async t2words() {
+    if (!LIB.vols.some(v => v.id === 'T2')) return;
+    const q = await open('#t2.38.4');
+    try {
+      const read = '.read.ew';
+      for (const [url, spelling, family] of [['#t2.38.4', 'spare', 'spare (scanty)'], ['#t2.52.10', 'line', 'line']]) {
+        if (await q.hash() !== url) await q.go(url);
+        await q.idle();
+        const word = q.p.locator(`${read} [data-fam="${head(family)}"]`).filter({ hasText: new RegExp(`^${spelling}$`, 'i') });
+        ok(`${url}: printed ${spelling} is a visible ${family} control`, await word.first().isVisible());
+      }
+      await q.go('#t2.53.12'); await q.idle();
+      const body = q.p.locator(read);
+      ok('T2 omitted regard stays visible without a family control', /in regard to health reform/i.test(await body.innerText()) && await body.locator('[data-fam]').filter({ hasText: /^regard$/i }).count() === 0);
+      await q.go('#t2.2.19'); await q.idle();
+      ok('T2 incoming reply is excluded while the surviving text and source note are visible', /dated at Denmark, April 11, 1868/i.test(await body.innerText()) && !/Yours of the 23d ult/i.test(await body.innerText()) && /separately authored incoming letter/i.test(await q.text('.fns')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

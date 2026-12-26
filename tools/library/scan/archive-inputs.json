@@ -265,5 +265,13 @@
       "bytes": 14286074,
       "sha256": "ff07558a3cd13a9a4913a2e6dfed60f6015409f5a7d0bbbbf4efe3b891e01c65"
     }
+  },
+  "T2": {
+    "EllenG.WhiteTestimoniesForTheChurch.-V2N15-201885": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimoniesForTheChurch.-V2N15-201885/1885_testimoniesForTheChurch_v2_n15-20.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimoniesForTheChurch.-V2N15-201885/1885_testimoniesForTheChurch_v2_n15-20_djvu.xml",
+      "bytes": 20139477,
+      "sha256": "3e3c764b548ad03538a780b9c5ca9faff96f27f81c8a1194cd4013b040aa1be9"
+    }
   }
 }

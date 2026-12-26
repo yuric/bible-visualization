@@ -272,3 +272,7 @@ CET has one configured 1922 scan. Use the ordinary scanner commands for CET, the
 ### Testimonies for the Church, Volume 1
 
 T1 uses the 1885 third edition: biographical sketch and testimony nos. 1–14. Use the [T1 preparation recipe](PREPARATION.md), with two OCR passes of the same photographed copy, then review `check`, `whole`, and a fresh `sample`. Run `python3 -I accept.py T1` from this directory to apply the guarded author exclusions. The ordinary scanner output is not ready for the catalogue until this step is complete. Acceptance is limited to pp. 9–712 and preserves 11 notes outside the indexed text. [T1 settings](../scans/T1.json).
+
+### Testimonies for the Church, Volume 2
+
+T2 uses the collected 1885 edition of testimony nos. 15–20. Follow the [T2 preparation recipe](PREPARATION.md) for the two crop and OCR passes of the same physical witness. Review `check`, `whole`, and a fresh `sample`; then run `python3 -I accept.py T2` from this directory. Acceptance limits the indexed text to pp. 9–711 and guards the incoming-letter exclusion at T2 2.19. The text before the quoted reply and the separate source note remain. [T2 settings](../scans/T2.json).
