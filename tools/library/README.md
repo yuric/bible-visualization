@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains twenty-four books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains twenty-five books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -30,11 +30,14 @@
 | CTBH | Christian Temperance (Ellen G. White’s section) | 51,741 | 66 |
 | WES | Words of Encouragement to Self-Supporting Workers (verified selections) | 6,513 | 0 |
 | BCC | Testimony for the Battle Creek Church | 8,282 | 0 |
-| Total | | 2,611,576 | 6,944 |
+| EW | Early Writings | 83,546 | 61 |
+| Total | | 2,695,122 | 7,005 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 997 chapters and 24,215 paragraphs. The word mapper splits some hyphenated words. Of the 2,615,275 tokens it identifies, 1,121,055 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 1,069 chapters and 24,805 paragraphs. The word mapper splits some hyphenated words. Of the 2,698,884 tokens it identifies, 1,156,217 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
+
+EW joins EWA, EWB and EWC into one catalogue volume. Their 72 chapters are numbered consecutively, and the three original page sequences remain identified by part. Accept the reviewed parts with `python3 -I scan/accept.py EW`. Do not accept the component IDs as separate catalogue books.
 
 ## Rebuild an electronic text
 

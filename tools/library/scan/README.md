@@ -239,3 +239,14 @@ Both books were also built from their first scan alone and compared with the fin
 about 200 to 300 places. Not asked about, and wrong: in MH 13 places with wrong or missing words (most of them printed like that in this
 copy: `occuring`, `he` for `He`, a whole line set twice on p. 484), in COL 5; and about 50 and 40 marks (0.4 for 1,000 words). `check` shows some of these (double words, words twice, words known only by their endings).
 So: words about 1 wrong in 10,000, marks clearly weaker than with two scans.
+
+
+### Early Writings: three scan parts, one catalogue volume
+
+EW has three scan IDs and one catalogue ID. Review EWA, EWB and EWC separately with the ordinary `fetch`, `read`, `merge`, `build`, `check`, `whole` and `sample` commands. The primary is the 1893 fifth edition and the comparison is the 1899 eighth edition. After reviewing all three parts, run the following command from this directory.
+
+```sh
+python3 -I accept.py EW
+```
+
+Acceptance joins the parts and numbers their chapters from 1 to 72. The part labels preserve their separate page sequences. Keep White’s final dream through “my benighted soul” on first-part p. 70. The following William Miller dream is outside the selection. [Joined settings](../scans/EW.json), [first part](../scans/EWA.json), [supplement](../scans/EWB.json), [third part](../scans/EWC.json).

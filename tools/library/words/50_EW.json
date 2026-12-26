@@ -1,0 +1,69 @@
+{
+  "about": "Word-family decisions for the verified 1893 Early Writings, all three booklets. Preserve historical surface forms.",
+  "add": {
+    "alter": "altered altering",
+    "authorize": "authorizing",
+    "blindfold": "blindfolding",
+    "buffet": "buffetings",
+    "calm": "calming",
+    "encumbrance": "incumbrance",
+    "float": "floating",
+    "Hosanna": "Hosannah",
+    "imbibe": "imbibing",
+    "justification": "justifications",
+    "knock": "knockings",
+    "portray": "portraying",
+    "soar": "soaring",
+    "square": "squared",
+    "wreath": "wreath"
+  },
+  "new": {
+    "besetment": "besetment",
+    "childlike": "child-like",
+    "disunite": "disunited",
+    "Fairhaven": "Fairhaven",
+    "guileless": "guileless",
+    "indispensably": "indispensably",
+    "ineffable": "ineffable",
+    "mesmerizer": "mesmerizer",
+    "objector": "objector",
+    "perfectionism": "perfectionism",
+    "reprobate": "reprobates",
+    "rickety": "rickety",
+    "self-sent": "self-sent",
+    "unhumbled": "unhumbled",
+    "unwatchful": "unwatchful",
+    "councilor": "councillor",
+    "damn": "damning",
+    "disfellowship": "disfellowshiped",
+    "farthing": "farthings"
+  },
+  "names": [
+    "Fairhaven"
+  ],
+  "related": [
+    [
+      "disunite",
+      "divide"
+    ],
+    [
+      "mesmerizer",
+      "mesmerism"
+    ],
+    [
+      "objector",
+      "object"
+    ],
+    [
+      "unwatchful",
+      "watchful"
+    ]
+  ],
+  "note": {
+    "self-sent": "acting without being commissioned",
+    "mesmerizer": "a practitioner of mesmerism",
+    "Fairhaven": "Fairhaven, Massachusetts",
+    "besetment": "a persistent temptation or fault",
+    "perfectionism": "here the religious teaching referred to by the author"
+  }
+}

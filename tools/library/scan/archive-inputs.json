@@ -193,5 +193,47 @@
       "bytes": 483099,
       "sha256": "df79cae4bd37656d56cb1b5880fce75ed1140655bd6752aea80e1378ce85acba"
     }
+  },
+  "EWA": {
+    "earlywritingsofm00whit": {
+      "pdf": "https://archive.org/download/earlywritingsofm00whit/earlywritingsofm00whit.pdf",
+      "xml": "https://archive.org/download/earlywritingsofm00whit/earlywritingsofm00whit_djvu.xml",
+      "bytes": 7363383,
+      "sha256": "652c5cf0d10f517271e06c7d5d5d64e6d473f15426a9d441d2f2b01f84c95b28"
+    },
+    "experienceviews0000mrse": {
+      "pdf": "https://archive.org/download/experienceviews0000mrse/experienceviews0000mrse.pdf",
+      "xml": "https://archive.org/download/experienceviews0000mrse/experienceviews0000mrse_djvu.xml",
+      "bytes": 7237596,
+      "sha256": "8529cf7ee463f190796938ae2dd117a2787fe0f3760b0d49f53077f4280132b4"
+    }
+  },
+  "EWB": {
+    "earlywritingsofm00whit": {
+      "pdf": "https://archive.org/download/earlywritingsofm00whit/earlywritingsofm00whit.pdf",
+      "xml": "https://archive.org/download/earlywritingsofm00whit/earlywritingsofm00whit_djvu.xml",
+      "bytes": 7363383,
+      "sha256": "652c5cf0d10f517271e06c7d5d5d64e6d473f15426a9d441d2f2b01f84c95b28"
+    },
+    "experienceviews0000mrse": {
+      "pdf": "https://archive.org/download/experienceviews0000mrse/experienceviews0000mrse.pdf",
+      "xml": "https://archive.org/download/experienceviews0000mrse/experienceviews0000mrse_djvu.xml",
+      "bytes": 7237596,
+      "sha256": "8529cf7ee463f190796938ae2dd117a2787fe0f3760b0d49f53077f4280132b4"
+    }
+  },
+  "EWC": {
+    "earlywritingsofm00whit": {
+      "pdf": "https://archive.org/download/earlywritingsofm00whit/earlywritingsofm00whit.pdf",
+      "xml": "https://archive.org/download/earlywritingsofm00whit/earlywritingsofm00whit_djvu.xml",
+      "bytes": 7363383,
+      "sha256": "652c5cf0d10f517271e06c7d5d5d64e6d473f15426a9d441d2f2b01f84c95b28"
+    },
+    "experienceviews0000mrse": {
+      "pdf": "https://archive.org/download/experienceviews0000mrse/experienceviews0000mrse.pdf",
+      "xml": "https://archive.org/download/experienceviews0000mrse/experienceviews0000mrse_djvu.xml",
+      "bytes": 7237596,
+      "sha256": "8529cf7ee463f190796938ae2dd117a2787fe0f3760b0d49f53077f4280132b4"
+    }
   }
 }

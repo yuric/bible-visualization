@@ -1,0 +1,105 @@
+{
+  "about": "Specific contextual decisions for the 1893 Early Writings.",
+  "split": [
+    {
+      "forms": "risings",
+      "to": "rising",
+      "re": "(?i)give way to the <risings> of self"
+    },
+    {
+      "forms": "save",
+      "to": "save",
+      "re": "(?i)in three days <save> thyself"
+    },
+    {
+      "forms": "lives",
+      "to": "live",
+      "re": "(?i)was slain yet <lives> again"
+    },
+    {
+      "forms": "one",
+      "to": "",
+      "re": "(?i)then came <one> and told them|friends of christ what <one> looked upon"
+    },
+    {
+      "forms": "thought",
+      "to": "think",
+      "re": "(?i)some <thought> that if they should"
+    },
+    {
+      "forms": "lower",
+      "to": "lower",
+      "re": "(?i)i saw them <lower> their banner"
+    },
+    {
+      "forms": "standard",
+      "to": "standard (banner)",
+      "re": "(?i)flood and the <standard> must be raised"
+    },
+    {
+      "forms": "reformation",
+      "to": "Reformation",
+      "re": "(?i)on the work of <reformation>"
+    },
+    {
+      "forms": "one",
+      "to": "one",
+      "re": "(?i)when <one> witness was slain"
+    },
+    {
+      "forms": "meeting",
+      "to": "meeting",
+      "re": "(?i)left the place of <meeting>"
+    },
+    {
+      "forms": "train",
+      "to": "train (of a robe)",
+      "re": "(?i)mercy- -?seat and the <train> of glory"
+    },
+    {
+      "forms": "countenance",
+      "to": "countenance (approve)",
+      "re": "(?i)giving no <countenance> to those"
+    },
+    {
+      "forms": "train",
+      "to": "train (railway)",
+      "re": "(?i)a <train> of cars|my eyes upon the <train>"
+    },
+    {
+      "forms": "means",
+      "to": "means (money)",
+      "re": "(?i)those who have <means> lest they hand"
+    },
+    {
+      "forms": "want",
+      "to": "want",
+      "re": "(?i)those who <want> heaven must"
+    },
+    {
+      "forms": "translating",
+      "to": "translate (take to heaven)",
+      "re": "(?i)would be honored by <translating>"
+    },
+    {
+      "forms": "sentence",
+      "to": "sentence (words)",
+      "re": "(?i)he spoke one <sentence> and then"
+    },
+    {
+      "forms": "plain",
+      "to": "plain",
+      "re": "(?i)became a mighty <plain> then|settled in the mighty <plain>"
+    },
+    {
+      "forms": "sound",
+      "to": "sound (healthy)",
+      "re": "(?i)of <sound> minds"
+    },
+    {
+      "forms": "account",
+      "to": "",
+      "re": "(?i)on <account> of jesus"
+    }
+  ]
+}
