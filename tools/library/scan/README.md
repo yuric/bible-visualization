@@ -22,11 +22,36 @@ python3 -I scan.py sample ID 40             # random pages for the final measuri
 python3 -I scan.py clean  ID                # throws the page pictures away (about 0.3–1 GB a book); `read` makes them again and keeps the readings; `merge` stops without them
 ```
 
-For a book with settings in `../scans/`, begin with `python3 -I scan.py fetch MH`, replacing MH with its ID. The public Archive scans used for MH, COL, CT, GW and SP1–SP4 are listed in `archive-inputs.json`. Fetch stores PDFs in `../sources/ID/pdf/` and gzipped OCR in `../sources/ID/`. It checks the PDF header and verifies the size and SHA-256 of the uncompressed XML, including previously downloaded XML. A changed XML checksum or a failed download stops the pinned fetch. Other books retain the existing local source-manifest workflow.
+For a book with settings in `../scans/`, begin with `python3 -I scan.py fetch MH`, replacing MH with its ID. The public Archive scans for MH, COL, CT, GW, SP1–SP4, SG1–SG3, SG4A and SG4B are listed in `archive-inputs.json`. Fetch stores PDFs in `../sources/ID/pdf/` and gzipped OCR in `../sources/ID/`. It checks the PDF header and verifies the size and SHA-256 of the uncompressed XML, including previously downloaded XML. A changed XML checksum or a failed download stops the pinned fetch. Other books retain the existing local source-manifest workflow.
 
 For SP1, both title pages give Battle Creek, 1870. The accepted chapters cover pp. 17–414, after the introduction signed “J. W.” For SP2, both titles give Battle Creek, 1877. The accepted chapters cover pp. 9–396, after the publishers’ preface. Compare proposed corrections with both scans. The `text` entries keep the adopted reading and the reason, including the supplied “of” on SP2 pp. 216 and 356. [SP1 settings](../scans/SP1.json), [SP2 settings](../scans/SP2.json).
 
 SP3 uses two 1878 scans for pp. 9–392. A third copy helped settle damaged type. On p. 157 exclude the unsigned footnote about Luke 23:43 and preserve the printed punctuation in the main text. SP4 uses two 1884 scans for pp. 17–492. Around pp. 386–401 the comparison scan has misplaced and repeated pages. Check their printed numbers before using them to resolve a reading. [SP3 settings](../scans/SP3.json), [SP4 settings](../scans/SP4.json).
+
+### Rebuild the Spiritual Gifts volumes
+
+SG1 and SG2 have preparation recipes. Their `fetch` step downloads the original files and prepares the working PDFs and OCR. SG1 uses leaves 23–225 of the photographic facsimile for its comparison. SG2 uses leaves 229–526 and reconstructs missing or misordered spreads in the primary scan. To repeat preparation from files already on disk, run `python3 -I scan.py prepare SG2 --offline`. A recipe requires both the volume settings and the corresponding entries in the archive manifest. The preparation guide identifies the inputs, supported commands and verification checks. [Preparation guide](PREPARATION.md).
+
+For SG1, SG2 or SG3, run the ordinary `fetch`, `read`, `merge` and `build` commands for that ID, review the result, then run `python3 -I accept.py ID`. For SG2, acceptance adds 13 reader notes where other contributors’ words were removed. It also links the two printed mentions of “James, chapter v” to James 5. The paragraph containing the second mention starts on p. 142 and the citation itself is on p. 143.
+
+SG4 has two scan IDs and one catalogue ID. Run these commands from this directory.
+
+```sh
+python3 -I scan.py fetch SG4A
+python3 -I scan.py read SG4A
+python3 -I scan.py merge SG4A
+python3 -I scan.py build SG4A
+
+python3 -I scan.py fetch SG4B
+python3 -I scan.py read SG4B
+python3 -I scan.py merge SG4B
+python3 -I scan.py merge SG4B pictures
+python3 -I scan.py build SG4B
+```
+
+Review each part with `check`, `whole` and `sample` using its scan ID. Then run `python3 -I accept.py SG4`. The second merge for SG4B applies the picture exclusions. Its scan has no images of pp. 12, 13 or 41 and repeats p. 43. At acceptance the restoration checks its joins against the surviving paragraphs, completes the openings of chapters 45 and 51, and restores two Proverbs references. The combined volume keeps both page sequences, including page value 0 for the unnumbered “Remarks.” [Part I settings](../scans/SG4A.json), [part II settings](../scans/SG4B.json), [restoration text and sources](../SG4B-restored.json).
+
+### Accept the reviewed text
 
 After building and reviewing a volume, run `python3 -I accept.py ID` from this directory. For a chapter reference given in words, a `prose_links` entry names the chapter, one-based paragraph, exact phrase and Bible target. Acceptance requires the phrase to occur once in that paragraph, parses the target, checks for an overlap with any existing reference and adds the link in reading order. Examples are SP3 p. 89 (John 15–17) and SP4 p. 189 (Revelation 22). For a printed label with the wrong destination, `citation_fixes` checks the existing label before changing its target, as on SP4 p. 285. Run `python3 -I test_scan.py` here to exercise the scanner and acceptance checks.
 
@@ -88,7 +113,7 @@ Only what a book needs. Pages are always *printed* page numbers. Lists have one 
 | `pictures` | `[[page, x0, y0, x1, y1, "caption"], …]` rectangles whose words are no text: captions, words in pictures, mottoes in decorations. **After every change: `merge ID pictures`**, or words beside the picture may be lost without a question (`CHECK picture … its edge cuts` warns of it) |
 | `out` | `[[page, "first words", "last words", "why"], …]` a stretch of lines that is no text (a hymn with music) |
 | `drop` | `[["For further study", "why"], …]` lists in small type that are no text, wherever they stand: out from the line that begins with these words to the next line of ordinary type. Also for the editor’s notes at the foot (“The articles in this section are from …”, TM), which would otherwise run into the sentence |
-| `roles` | `[[page, "text in the line", "T", "why"], …]` the kind of a line, if the tool sees it wrong |
+| `roles` | `[[page, "text in the line", "T", "why"], …]` changes the role of a line. The selector normally matches a substring. Use `=Elder` to match the whole line “Elder” without also matching “and Elders.” A selector must identify exactly one line on that page. |
 | `breaks` | `[[page, "first words of the line", true], …]` a paragraph begins here (`true`) or not (`false`) |
 | `text` | `[[page, "printed context", "right context", "why"], …]` corrections. The context must stand on the page exactly once |
 | `seen` | `[[page, "context", "why it was asked"], …]` looked at, right as it is; not asked again |

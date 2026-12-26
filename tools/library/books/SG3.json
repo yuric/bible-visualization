@@ -1,0 +1,26 @@
+{
+"about": "Readings specific to Spiritual Gifts, volume 3.",
+"split": [
+  {"forms": "base", "to": "base (dishonorable)", "re": "(?i)<base> ingratitude"},
+  {"forms": "entreated", "to": "treat", "re": "(?i)evil- <entreated> this people"},
+  {"forms": "ever", "to": "", "re": "(?i)hebrews would <ever> be delivered"},
+  {"forms": "ever", "to": "ever (always)", "re": "(?i)<ever> (regard god with|manifested|feel the responsibility)"},
+  {"forms": "let", "to": "", "re": "(?i)<let> your god require"},
+  {"forms": "meat", "to": "meat", "re": "(?i)prepare him <meat>"},
+  {"forms": "medium", "to": "medium (means)", "re": "(?i)used him as a <medium>"},
+  {"forms": "one", "to": "", "re": "(?i)if <one> chose to take"},
+  {"forms": "one", "to": "one", "re": "(?i)upon <one> then another|if <one> must be yielded|until <one> shall go|for <one> to go"},
+  {"forms": "only", "to": "only (sole)", "re": "(?i)and <only> true wife|in the river <only>"},
+  {"forms": "prove", "to": "prove (test)", "re": "(?i)<prove> (him|them|the firm faith|their words)"},
+  {"forms": "proved", "to": "prove (test)", "re": "(?i)<proved> (and tried|his brethren|them|moses|him and was|as was the custom)"},
+  {"forms": "proves", "to": "prove (test)", "re": "(?i)<proves> them and tries"},
+  {"forms": "rest", "to": "rest (remainder)", "re": "(?i)derision from the <rest>"},
+  {"forms": "suffer", "to": "suffer", "re": "(?i)they must <suffer> it"},
+  {"forms": "suffer", "to": "suffer (allow)", "re": "(?i)<suffer> (paternal feelings to|their faith to)"},
+  {"forms": "suffered", "to": "suffer (allow)", "re": "(?i)<suffered> (to eat of|to be afflicted|the king to|no flies to|their enemies to)"},
+  {"forms": "suffering", "to": "suffer (allow)", "re": "(?i)<suffering> them to become slaves"},
+  {"forms": "will", "to": "", "re": "(?i)<will> yet know that death|spoken of <will> i give"},
+  {"forms": "will", "to": "will (purpose)", "re": "(?i)if he <will> for you"},
+  {"forms": "meet", "to": "meat (food)", "re": "(?i)liveth shall be <meet> for you"}
+]
+}

@@ -1,0 +1,58 @@
+{
+"about": "Decisions made while reading Spiritual Gifts, volume 3, including older spellings and senses.",
+"add": {
+  "Bethel": "beth-el",
+  "consultation": "consultations",
+  "forbear": "forbears",
+  "gratify": "gratifies",
+  "outstretched": "out-stretched",
+  "scepter": "sceptre",
+  "show": "shewing",
+  "vapor": "vapour"
+},
+"new": {
+  "compass (surround)": "compasseth",
+  "favor (appearance)": "",
+  "god (representative)": "",
+  "learn (teach)": "",
+  "mistrust": "mistrusted",
+  "misunderstanding": "misunderstanding misunderstandings",
+  "prefigure": "pre-figured",
+  "self-will": "selfwill",
+  "stay (support)": "staid"
+},
+"split": [
+  {"forms": "admitted", "to": "admit (let in)", "re": "(?i)<admitted> into the city"},
+  {"forms": "contents", "to": "content", "re": "(?i)<contents> himself with"},
+  {"forms": "discovered", "to": "discover (uncover)", "re": "(?i)be <discovered> to the honest(ly-)?"},
+  {"forms": "general", "to": "general", "re": "(?i)satan as their <general>"},
+  {"forms": "lead", "to": "lead (metal)", "re": "(?i)sank as <lead>"},
+  {"forms": "learn", "to": "learn (teach)", "re": "(?i)<learn> (his descendants the fear|them lessons of humility|them to submit to)"},
+  {"forms": "leaves", "to": "leaf", "re": "(?i)fruit and <leaves>"},
+  {"forms": "marked", "to": "marked (noticeable)", "re": "(?i)<marked> for integrity"},
+  {"forms": "plain", "to": "plain", "re": "(?i)becomes a very great <plain>|mighty <plain> prepared"},
+  {"forms": "studied", "to": "study (strive)", "re": "(?i)<studied> his own advantage"},
+  {"forms": "studying", "to": "study (strive)", "re": "(?i)<studying> his own interest"},
+  {"forms": "study", "to": "study (strive)", "re": "(?i)<study> his own ease or"},
+  {"forms": "travail", "to": "travail (toil)", "re": "(?i)all the <travail> that had come"},
+  {"forms": "favored", "to": "favor (appearance)", "re": "(?i)(ill|well)- <favored>|fleshed and well <favored>|blemish but well <favored>"},
+  {"forms": "god", "to": "god (representative)", "re": "(?i)made thee a <god> to pharaoh"},
+  {"forms": "god", "to": "god (other gods)", "re": "(?i)so great a <god> as our god|who is that <god> that shall deliver|ask anything of <god> or man except|who hath <god> so nigh"},
+  {"forms": "meet", "to": "mete", "re": "(?i)measure that ye <meet> withal"}
+],
+"related": [
+  ["misunderstanding", "understanding"],
+  ["misunderstanding", "misunderstand"],
+  ["misunderstanding", "misapprehension"],
+  ["learn (teach)", "teach"],
+  ["learn (teach)", "learn"],
+  ["favor (appearance)", "appearance"],
+  ["god (representative)", "God"],
+  ["god (representative)", "representative"],
+  ["travail (toil)", "hardship"]
+],
+"note": {
+  "favor (appearance)": "outward looks, as in well-favored or ill-favored",
+  "god (representative)": "Moses speaking to Pharaoh with God’s authority"
+}
+}

@@ -25,8 +25,9 @@ def units(w):
     return _font.getlength(w)
 class L:
     """t rough text · x0 x1 y (middle) · xh x-height · slant · c size of the type from the width of the words · kind, why"""
-    def __init__(s,d,p):
-        s.d=d; s.page=p; s.s=d['s']; s.e=d.get('e'); s.k=d.get('k'); s.t=' '.join(rough(x) for x in s.s if len(x['r'])>1 or len(s.s)<3) or ' '.join(rough(x) for x in s.s); s.x0,s.y0,s.x1,s.y1=d['b']; s.y=d['a'][0]+d['a'][1]*(s.x0+s.x1)/2; s.kind='B'; s.why=''; s.own=' '.join(rough(x) for x in s.s if not x.get('only2')); i=d.get('i') or dict(x=0,i=0); s.xh=i['x']; s.slant=i['i']; s.hand=0
+    def __init__(s,d,p,manual_names=False):
+        s.d=d; s.page=p; s.s=d['s']; s.e=d.get('e'); s.t=' '.join(rough(x) for x in s.s if len(x['r'])>1 or len(s.s)<3) or ' '.join(rough(x) for x in s.s); s.x0,s.y0,s.x1,s.y1=d['b']; s.y=d['a'][0]+d['a'][1]*(s.x0+s.x1)/2; s.kind='B'; s.why=''; s.own=' '.join(rough(x) for x in s.s if not x.get('only2')); i=d.get('i') or dict(x=0,i=0); s.xh=i['x']; s.slant=i['i']; s.hand=0
+        s.k=None if manual_names else d.get('k')
         g=[(b[2]-b[0],units(t)) for x in s.s if not x.get('only2') for t in [rough(x)] for b in [x['b']] if len(re.sub(r'\W','',t))>1]; s.c=100*sum(a for a,_ in g)/sum(b for _,b in g) if g else 0
         s.engines={e for x in s.s for e in x['r'] if e in 'atvu'}; w=[x['b'] for x in s.s if not x.get('only2') and re.search(r'\w',rough(x))]; s.x0=min((b[0] for b in w),default=s.x0); s.x1=max((b[2] for b in w),default=s.x1)
         first=next((x for x in s.s if not x.get('only2') and re.search(r'\w',rough(x))),None); s.in0=s.x0
@@ -42,8 +43,9 @@ class L:
 def prepare(D,S=None):
     """pages with their lines; words inside a picture (settings "pictures": [[page, x0, y0, x1, y1, what], …]) are taken out first"""
     P=D['pages']; areas=collections.defaultdict(list)
+    manual_names=bool(S and S.get('manual_name_blanks'))
     if S and S.get('pictures'):
-        no,_=printed([dict(p,L=[L(l,p) for l in p['lines'] if l['s']]) for p in P],S); leaf={v:k for k,v in no.items() if v}
+        no,_=printed([dict(p,L=[L(l,p,manual_names) for l in p['lines'] if l['s']]) for p in P],S); leaf={v:k for k,v in no.items() if v}
         for page,x0,y0,x1,y1,*_ in S['pictures']: areas[leaf.get(page)].append((x0,y0,x1,y1))
     for p in P:
         for a in areas[p['n']]:
@@ -54,7 +56,7 @@ def prepare(D,S=None):
                 k=len(l['s']); l['s']=[x for x in l['s'] if not inside(x)]
                 if len(l['s'])<k: l['cut']=1
                 if not [x for x in l['s'] if not x.get('only2')]: l['s']=[]
-    for p in P: p['L']=sorted((L(l,p) for l in p['lines'] if l['s']),key=lambda l:l.y); p['blank']=len(p['L'])<4
+    for p in P: p['L']=sorted((L(l,p,manual_names) for l in p['lines'] if l['s']),key=lambda l:l.y); p['blank']=len(p['L'])<4
     return P
 def printed(P,S):
     """leaf -> printed page number, from the numbers in the first and last lines; settings "page_of_leaf" {leaf: page} fixes a leaf and those after it"""
@@ -85,6 +87,11 @@ def body(P):
     return xh,median(D,2.6*xh),median(I,3*xh),median([l.c for l in G],60)
 CAPS=lambda t:(lambda w:len(w)>3 and sum(c.isupper() for c in w)>.8*len(w))(re.sub(r'[^A-Za-z]','',t))
 END=re.compile(r"""[.?!:;…—]['"”’)\]]*(?:\s*[^\sA-Za-z]{1,3}|\s*\b(?!(?i:he|i|a|in|it|if|as|at|by|we|so|no|to|is|on|or|my|do|an|of|be|go|oh|o|us|me|up|am)\b)\w{1,2}\b){0,2}\W*$|['"”’]\s*(?:[^\sA-Za-z]{1,3}\s*){0,2}$""") # a sentence ends here, perhaps with the number of a note
+def role_lines(lines,selector):
+    # A short line such as "Elder" can also appear inside another line.
+    if selector.startswith('='):
+        return [l for l in lines if l.t==selector[1:]]
+    return [l for l in lines if selector in l.t]
 def classify(P,S,titles,starts):
     """gives every line its kind. titles: running heads to expect; starts: pages on which a chapter begins"""
     X,pitch,ind,C=body(P)
@@ -232,7 +239,7 @@ def classify(P,S,titles,starts):
             for l in G:
                 if i.y-1<=l.y<=j.y+1: l.kind='J'; l.why='by hand: '+why; l.hand=1
         for k,kind,why in roles[p['no']]:
-            hit=[l for l in G if k in l.t]
+            hit=role_lines(G,k)
             if len(hit)!=1: print(f'CHECK roles: page {p["no"]}: "{k}" is on {len(hit)} lines'); continue
             hit[0].kind=kind; hit[0].why='by hand: '+why; hit[0].hand=1
             if kind=='X': hit[0].nr=max(starts.get(p['no'],[(0,'')]),key=lambda c:difflib.SequenceMatcher(None,key(hit[0].t),key(c[1]),False).ratio())[0]

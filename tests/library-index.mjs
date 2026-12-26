@@ -41,6 +41,21 @@ for (const s of HERS) { const v = LIB.vols[s - 2], b = bookOf(s), C = chapters(b
     const q = `${any([v.id, v.s])} ${no}`, r = rowsOf(q, b); same(q, r.L, A.length ? [...A.map(c => `${b}/${c + 1}`), ...firsts] : L.length ? firsts : last.length ? last : [`book ${b}`]);
     if (!A.length && !r.bible) same(`${q}: message`, r.msg, (no > numbered ? `${v.t} has ${numbered} chapters.` : `No chapter of ${v.t} has the number ${no}.`) + (L.length ? ` The first paragraph${L.length > 1 ? 's that begin' : ' that begins'} on page ${no}${L.length > 1 ? ', one for each part that has it' : ''}:` : last.length ? ` No paragraph begins on page ${no}. The one${more(near)} before it:` : ''));
     if (A.length) { same(`${v.s} chapter ${no}`, rowsOf(`${v.s} chapter ${no}`, b).L, A.map(c => `${b}/${c + 1}`)); same(`${v.s} ${no}:1`, rowsOf(`${v.s} ${no}:1`, b).L, A.map(c => [starOf(c, 1), null])); } } }
+// A Bible abbreviation may also be the start of a volume's exact sign.
+for (const s of HERS) {
+  const id = LIB.vols[s - 2].id;
+  if (id === 'SG4') {
+    const page = IX.suggest('SG4 p 1').out[0], song = IX.suggest('Song of Songs 4:1').out[0];
+    ok('SG4 page and Song of Songs verse exist', page?.v >= S[s].from && song?.v < N);
+    same('SG4 1 includes both targets', IX.suggest('SG4 1').out, [page, song]);
+    same('sg4 1 gives the Bible first', IX.suggest('sg4 1').out, [song, page]);
+  }
+  if (id === 'SG2') {
+    const both = IX.suggest('SG2 p 294').out;
+    same('SG2 has two page 294s', both.map(x => IX.part(x.v)), ['Autobiography', 'First printing appeal']);
+    for (const x of both) same('SG2 page by printing', IX.suggest(`SG2 ${IX.part(x.v)} p 294`).out, [x]);
+  }
+}
 const vol = id => LIB.vols.findIndex(v => v.id === id) + 2; if (vol('AA') > 1) { same('Acts, then The Acts of the Apostles', ask('Acts').L.slice(0, 2), ['book 43', `book ${bookOf(vol('AA'))}`]); same('Acts 2 is the Bible’s', ask('Acts 2').L, ['43/2']); } if (vol('DA') > 1) { same('da 2 begins with Daniel', ask('da 2').L, ['26/2', `${bookOf(vol('DA'))}/2`]); ok('ages', ask('ages').L.includes(`book ${bookOf(vol('DA'))}`)); } if (vol('SC') > 1) ok('steps', ask('steps').L.includes(`book ${bookOf(vol('SC'))}`));
 for (const q of ['John 3:16', 'jn 3 16', 'Romans 8', '1 cor 13:4', 'Genesis']) { IX.use([0, 1]); const L = ask(q).L; IX.use(ALL); same(`${q} is found as before`, ask(q).L.slice(0, L[0][0] === 'b' ? 1 : L.length), L.slice(0, L[0][0] === 'b' ? 1 : L.length)); }
 

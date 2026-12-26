@@ -1,0 +1,22 @@
+{
+"about": "Readings specific to Spiritual Gifts, volume 1.",
+"split": [
+  {"forms": "train", "to": "train (railway)", "re": "(?i)<train> of cars|eyes upon the <train>"},
+  {"forms": "train", "to": "train (of a robe)", "re": "(?i)<train> of the glory filled"},
+  {"forms": "fashion", "to": "fashion", "re": "(?i)<fashion> of Jesus countenance"},
+  {"forms": "fold", "to": "tenfold", "re": "(?i)ten <fold> greater"},
+  {"forms": "lives", "to": "live", "re": "(?i)slain yet <lives> again"},
+  {"forms": "lower", "to": "lower", "re": "(?i)them <lower> their banner|rather than <lower> it|company <lower> the banner"},
+  {"forms": "means", "to": "means (money)", "re": "(?i)<means> in our ranks|more <means> they have|have <means> lest they hand"},
+  {"forms": "meeting", "to": "meeting", "re": "(?i)place of <meeting>"},
+  {"forms": "one", "to": "one", "re": "(?i)<one> of Jesus|when <one> witness was slain"},
+  {"forms": "one", "to": "", "re": "(?i)came <one> and told|was <one> standing in that"},
+  {"forms": "plain", "to": "plain", "re": "(?i)mighty <plain>"},
+  {"forms": "save", "to": "save", "re": "(?i)<save> thyself"},
+  {"forms": "ten", "to": "", "re": "(?i)<ten> fold greater"},
+  {"forms": "want", "to": "want", "re": "(?i)those who <want> heaven"},
+  {"forms": "reformation", "to": "Reformation", "re": "(?i)on the work of <reformation>|carry forward the <reformation>"},
+  {"forms": "order", "to": "order", "re": "(?i)highest in <order> to him"},
+  {"forms": "thought", "to": "think", "re": "(?i)some <thought> that if"}
+]
+}

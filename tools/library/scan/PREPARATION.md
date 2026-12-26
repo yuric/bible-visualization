@@ -1,0 +1,35 @@
+# Rebuilding prepared scan inputs
+
+Run the commands in this guide from `tools/library/scan`. The required Python version is 3.11 or later. The reference build used pypdf 6.7.5, Pillow 12.1.1 and Poppler 26.10.0. Install Poppler so that `pdfinfo` and `pdftoppm` are on PATH. The local OCR and LP reread steps use macOS Vision and the existing Swift helper. Downloading uses the scanner’s existing curl transport.
+
+The table also documents recipes for volumes still under review. A volume is ready to rebuild when this checkout contains both its settings in `../scans/` and the matching entries in `archive-inputs.json`.
+
+For a volume with a preparation recipe, `python3 -I scan.py fetch SG2` obtains the upstream files and prepares the working copies. `python3 -I scan.py prepare SG2 --offline` runs the same recipe using already available inputs. To supply the originals locally, put the PDFs in `../sources/SG2/upstream/<archive-item>.pdf` and the gzipped XML in `../sources/SG2/upstream/<archive-item>_djvu.xml.gz`. A verified original that already occupies its usual local path can also be used. A final scan index restricts the request to that witness, for example `python3 -I scan.py fetch SG2 1 --offline`.
+
+The preparation hashes identify exact source PDFs and uncompressed XML. Prepared PDFs and uncompressed XML must match the reviewed hashes before installation. Some older, already verified PDFs serialize the same pages differently and have separate accepted hashes. Each output is installed atomically. An existing output with different contents stops the run and reports its path. Place it aside for comparison and run preparation again. Source downloads remain subject to the Archive’s access rules.
+
+| Volume | Prepared input |
+|---|---|
+| SG1 | Facsimile PDF leaves 23–225, counted from one. |
+| SG2 | Facsimile leaves 229–526. The reconstruction inserts the missing spreads 124–125 and 210–211, and uses two portions of leaf 146 in their reading order. The OCR boxes are remapped to the prepared pages. |
+| WES | The two oversized cover pages are reduced to the scale of the interior. |
+| BCC | The two single covers are placed in half-width spreads and their archive OCR page widths are corrected. |
+| T1, T2 | Two crops of each original page are generated at the designated sizes. The first pass uses transformed archive boxes and the second uses a different OCR segmentation setting. Every PNG is checked against its expected grayscale dimensions and pixel hash. These volumes require substantial disk space for the normal page pictures. |
+| T3, T4 | The combined second witness supplies leaves 1–580 for T3 and 599–1275 for T4. After the initial read, run the volume-specific column reread below. The merge checks the reviewed signatures for both witnesses. |
+| LP | The second witness has margins added to its archive coordinates. Run the extra local reread and the guarded merge described below. |
+
+For LP, run `python3 -I scan.py read LP`, then `python3 -I scan.py reread LP`, then `python3 -I scan.py merge LP`. The reread puts white space between close-set lines on the 337 selected scan pages, runs the installed Vision engine and maps the word boxes back. The merge verifies every expected rereading before generating output. Only the reviewed leaf numbers and hashes ship with the recipe. An engine version that produces different output stops at that leaf. Check the reading against the print before adopting any new result.
+
+The LP settings record the worn final t and the speck at the line edge on printed p. 99. This removes the spurious comma only if it occurs. The original and freshly merged readings both produce the same 791 paragraphs and references with this decision.
+
+Source and geometry checks establish which material was processed. The full OCR and editorial rebuild still depends on the scanner version, local OCR, starting vocabulary, settings, and the decisions recorded against the printed pages.
+
+## Column readings for T3 and T4
+
+Run `python3 -I scan.py read T3`, then `python3 -I scan.py reread T3`, then `python3 -I scan.py merge T3`. Substitute T4 for the other volume. For T4, follow the initial merge with `python3 -I scan.py merge T4 pictures` to place the configured picture exclusions using printed page numbers.
+
+The archive and Tesseract boxes locate the type column. The local helper splits a tall column at an ink minimum near its midpoint, adds the original 30-pixel borders, and rereads the pieces with Vision. It moves every word and line box back to the page coordinates, preserving both language-correction settings, alternatives and confidence scores.
+
+The complete JSON for each repaired reading must match its reviewed SHA-256 before installation. The original recognition file stays available. Valid replacement readings live under `../sources/ID/work/column-readings/ITEM/`. Interrupted runs resume from completed pages, including older workspaces whose original recognition file already holds the reviewed result. A Vision version or image that produces a different signature stops the reread. Its page must be checked against the print before changing the reviewed record. The published inventory contains only item IDs, leaf numbers and hashes.
+
+The T3 and T4 settings place anonymous name blanks using decisions already checked against the print. The layout retains the automatic stroke measurements for inspection and uses the reviewed placements. For T3 p. 383, either of two observed OCR readings resolves to the same printed quotation. A correction with a list of alternate body readings requires at most one alternative on that page. Two different matches produce a review warning. The p. 451 correction removes an isolated slash only when it occurs between the recorded words.

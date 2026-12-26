@@ -61,6 +61,7 @@
   "provings": "prove (test)"
 },
 "split": [
+  {"forms": "only", "to": "only (sole)", "re": "(?i)in the physical nature <only>|not now represent goodness <only>|not on the cross <only>|in one way <only> could"},
   {"forms": "address", "to": "address (manner)", "re": "(?i)(good|pleasing) <address>"},
   {"forms": "sink", "to": "sink (cesspool)", "re": "(?i)\\b(a|one) <sink> of"},
   {"forms": "correspondence", "to": "correspondence (likeness)", "re": "(?i)<correspondence> between the natural"},

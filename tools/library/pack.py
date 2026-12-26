@@ -2,7 +2,7 @@
 import glob,hashlib
 from common import *
 GROUPS=[('coa','Conflict of the Ages','PP PK DA AA GC'),('life','Life With Christ','SC MB COL BS'),('health','Health and Education','MH CTBH ED CT FE MYP'),('church','Testimonies and Ministry','T1 T2 T3 T4 T5 T9 TM GW WES BCC'),
-        ('story','Her Life and Visions','EW LS CET SG2'),('early','Earlier Tellings','SG1 SG3 SG4 SP1 SP2 SP3 SP4 LP COS')] # the shelf: id, name, volumes in their order
+        ('story','Her Life and Visions','EW LS CET SG2'),('early','Earlier Tellings','SG1 SG3 SG4 SP1 SP2 SP3 SP4 LP')] # the shelf: id, name, volumes in their order
 RX=re.compile(r'[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[’\-][A-Za-zÀ-ÖØ-öø-ɏ]+)*'); OUT=DATA+'/library'
 def put(name,obj):
     """the name of the file holds a sum of its content: an old page never gets a newer text, and a file once fetched may be kept for good"""
@@ -18,8 +18,17 @@ def shown(label):
     x=label.strip(); m=re.fullmatch(r'[(\[]([^()\[\]]*(?:\([^()]*\)[^()\[\]]*)*)[)\]]\.?',x); x=(m[1] if m else x).strip(); return x if re.search(r'\b[A-Z]\.$',x) else x.rstrip('.')
 def slip(label,R):
     """the right reference where the printed one is a misprint, else None: the label names a book, or should, and says something else than what was found to be meant"""
-    if re.match(r'\W*(?:see |compare )?(?:ibid|verses?|vers?\.|vv?\.|chapters?|chap\.|\d+:|this chapter|based)',label,re.I): return None
+    if re.match(r'\W*(?:see |compare |read )?(?:ibid|verses?|vers?\.|vv?\.|chapters?|chap\.|\d+:|this chapter|based)',label,re.I): return None
     if not re.search(r'\d',label) or NAMED.fullmatch(label): return None # “the seventy-second psalm”
+    # A range can refer to the chapter named just before it (SG4, part II, p. 74).
+    m=re.fullmatch(r"from the (\d+)(?:st|nd|rd|th) to the (\d+)(?:st|nd|rd|th) verses?",label,re.I)
+    if m and len(R)==1:
+        a,z=(place(v).rsplit(':',1) for v in R[0])
+        return None if a[0]==z[0] and (a[1],z[1])==m.groups() else verses(R)
+    # The digit in “2 Corinthians, the sixth chapter” belongs to the book name.
+    m=re.fullmatch(rf"({BOOK}), the ([a-z-]+) chapter",label,re.I)
+    if m and (chapter:=ORDINAL.get(m[2].lower())) and (book:=book_of(m[1])) is not None:
+        return None if [rng(book,chapter,None)]==R else verses(R)
     r,_,_=parse(label); return None if r==R or [x for x in r if x]==R or len(R)==1 and R[0][1]-R[0][0]>180 else verses(R)
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True); W=json.load(open(CACHE+'/words.json',encoding='utf8')); vols=[]; slips=[]

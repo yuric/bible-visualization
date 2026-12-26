@@ -1,6 +1,8 @@
 """python3 -I scan.py <command> <ID> …   (see README.md)
 start ID "Title" "Short title" YEAR   a first scans/<ID>.json from sources/<ID>/sources.json
 hyphens           regenerate local compound counts from sources/<ID>/*_djvu.txt
+reread ID         use local Vision for the selected lines in LP or type columns in T3 and T4 after read
+prepare ID [n] [--offline]   stage and verify the inputs of a book with a special scan recipe
 fetch ID          the page pictures (PDF) and the archive's own reading of every scan named in scans/<ID>.json
 read ID [n]       Apple's Vision and Tesseract read every page (n = only this scan, 0, 1 …)
 merge ID [p,q-r]  all readings side by side, word by word -> sources/<ID>/pdf/merged.json.gz (or only these printed pages again;
@@ -35,9 +37,28 @@ def main():
     cmd,book=sys.argv[1:3]
     if cmd in('read','merge','build','whole'): os.nice(10) # whoever works at this computer comes first
     if cmd=='start': import work; work.start(book,*sys.argv[3:]); return
+    import prepare
+    if cmd=='prepare' or (cmd=='fetch' and book in prepare.BOOKS):
+        args=sys.argv[3:]
+        indices=[int(a) for a in args if a!='--offline']
+        prepare.run(book,settings(book),offline='--offline' in args,indices=indices)
+        return
+    if cmd=='reread':
+        if book=='LP':
+            import prepare_lp
+            prepare_lp.reread(settings(book))
+        elif book in ('T3','T4'):
+            import prepare_testimonies
+            prepare_testimonies.reread(book,settings(book))
+        else: raise SystemExit('reread applies to LP, T3 and T4')
+        return
     S=settings(book); rest=sys.argv[3:]; which=[S['scans'][int(x)] for x in rest] if cmd in('fetch','read') and rest else S['scans']
     if cmd=='fetch': pages.fetch(book,dict(S,scans=which))
     if cmd=='read':
+        if book in prepare.CROP:
+            # clean removes the images, including the book-specific crops.
+            # Restore them from verified originals before Vision sees the PDF.
+            prepare.run(book,S,offline=True,indices=[int(n) for n in rest])
         for s in which: pages.vision(book,s); pages.tesseract(book,s); pages.repair(book,s); pages.again(book,s)
     if cmd=='merge': import merge; merge.run(book,S,*rest)
     if cmd=='clean': pages.clean(book,S)

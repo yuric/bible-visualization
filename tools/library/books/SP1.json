@@ -1,6 +1,7 @@
 {
 "about": "Readings specific to The Spirit of Prophecy, volume 1.",
 "split": [
+  {"forms": "god", "to": "god (other gods)", "re": "(?i)for they said <god> is come into the"},
   {"forms": "god", "to": "god (other gods)", "re": "(?i)what <god> is there in heaven"},
   {"forms": "base", "to": "base (dishonorable)", "re": "(?i)<base> ingratitude"},
   {"forms": "chest", "to": "chest", "re": "(?i)open the <chest>"},

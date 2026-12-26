@@ -98,5 +98,57 @@
       "bytes": 7816224,
       "sha256": "e925dd579dcc216b91fc47cfa98f7cb40d32f0723fe0d3d751240d99e144d223"
     }
+  },
+  "SG1": {
+    "WhiteEllen.TheGreatControversyBetweenChristAndHisAngelsAndSatanAnd": {
+      "pdf": "https://archive.org/download/WhiteEllen.TheGreatControversyBetweenChristAndHisAngelsAndSatanAnd/WhiteE_greatControversy_spritualGifts_vol1_1858.pdf",
+      "xml": "https://archive.org/download/WhiteEllen.TheGreatControversyBetweenChristAndHisAngelsAndSatanAnd/WhiteE_greatControversy_spritualGifts_vol1_1858_djvu.xml",
+      "bytes": 4160209,
+      "sha256": "508854d9a78f4b9aa46d271a25c4f1d202973bbf91687acef68739db98abdac9"
+    },
+    "spiritualgiftsgr0000vari": {
+      "pdf": "https://archive.org/download/spiritualgiftsgr0000vari/spiritualgiftsgr0000vari.pdf",
+      "xml": "https://archive.org/download/spiritualgiftsgr0000vari/spiritualgiftsgr0000vari_djvu.xml",
+      "bytes": 10062889,
+      "sha256": "7fc9413cec434dfdd26ea025127f7fed2cfdb4aa3bf162f0e32052f216e021d6"
+    }
+  },
+  "SG2": {
+    "WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2": {
+      "pdf": "https://archive.org/download/WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2/WhiteE_myChristianExperienceViewsAndLabors_spritualGifts_vol2_1860.pdf",
+      "xml": "https://archive.org/download/WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2/WhiteE_myChristianExperienceViewsAndLabors_spritualGifts_vol2_1860_djvu.xml",
+      "bytes": 5864146,
+      "sha256": "babf4068e7501235cd0431de9e1b40c135a799e81a71e5c5264f3993456d1a92"
+    },
+    "spiritualgiftsgr0000vari": {
+      "pdf": "https://archive.org/download/spiritualgiftsgr0000vari/spiritualgiftsgr0000vari.pdf",
+      "xml": "https://archive.org/download/spiritualgiftsgr0000vari/spiritualgiftsgr0000vari_djvu.xml",
+      "bytes": 10062889,
+      "sha256": "7fc9413cec434dfdd26ea025127f7fed2cfdb4aa3bf162f0e32052f216e021d6"
+    }
+  },
+  "SG3": {
+    "WhiteEllenImportantFactsOfFaithInConnectionWithTheHistoryOfHoly": {
+      "pdf": "https://archive.org/download/WhiteEllenImportantFactsOfFaithInConnectionWithTheHistoryOfHoly/WhiteE_importantFactsOfFaith_spiritualGiftsVol3_1864.pdf",
+      "xml": "https://archive.org/download/WhiteEllenImportantFactsOfFaithInConnectionWithTheHistoryOfHoly/WhiteE_importantFactsOfFaith_spiritualGiftsVol3_1864_djvu.xml",
+      "bytes": 4199171,
+      "sha256": "92adde56fbd9da9142e119798974416f833c36e64991293ddec5de52b2dbfb77"
+    }
+  },
+  "SG4A": {
+    "WhiteE.ImportantFactsOfFaith.SpiritualGiftsVol4PartI1864": {
+      "pdf": "https://archive.org/download/WhiteE.ImportantFactsOfFaith.SpiritualGiftsVol4PartI1864/White_importantFactsOfFaithLawsOfHealth_spiritualGift_vol4_1864_partI.pdf",
+      "xml": "https://archive.org/download/WhiteE.ImportantFactsOfFaith.SpiritualGiftsVol4PartI1864/White_importantFactsOfFaithLawsOfHealth_spiritualGift_vol4_1864_partI_djvu.xml",
+      "bytes": 2849312,
+      "sha256": "ea7e74b3784bc1385896274afe81fccd5e5c1d40a023311c6920e1382f4dd3d2"
+    }
+  },
+  "SG4B": {
+    "WhiteEllen.TestimoniesForTheChurchNos1-35-10.SpiritualGiftsVol": {
+      "pdf": "https://archive.org/download/WhiteEllen.TestimoniesForTheChurchNos1-35-10.SpiritualGiftsVol/WhiteE_testimoniesForTheChurch_no1-3_5-10_1864.pdf",
+      "xml": "https://archive.org/download/WhiteEllen.TestimoniesForTheChurchNos1-35-10.SpiritualGiftsVol/WhiteE_testimoniesForTheChurch_no1-3_5-10_1864_djvu.xml",
+      "bytes": 3166985,
+      "sha256": "85255a66fc528c1ea32d190417cdc63efc29a8053e88288d6b82fe8bf1490569"
+    }
   }
 }

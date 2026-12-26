@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains fifteen books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains nineteen books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -17,13 +17,17 @@
 | ED | Education | 75,212 | 438 |
 | CT | Counsels to Teachers, Parents, and Students | 138,725 | 259 |
 | GW | Gospel Workers | 131,309 | 333 |
+| SG2 | Spiritual Gifts, Volume 2 | 69,851 | 18 |
+| SG1 | Spiritual Gifts, Volume 1 | 47,770 | 2 |
+| SG3 | Spiritual Gifts, Volume 3 | 68,965 | 0 |
+| SG4 | Spiritual Gifts, Volume 4 | 110,760 | 71 |
 | SP1 | The Spirit of Prophecy, Volume 1 | 117,397 | 4 |
 | SP2 | The Spirit of Prophecy, Volume 2 | 110,060 | 4 |
 | SP3 | The Spirit of Prophecy, Volume 3 | 108,347 | 4 |
 | SP4 | The Spirit of Prophecy, Volume 4 | 127,498 | 347 |
-| Total | | 2,161,690 | 6,742 |
+| Total | | 2,459,036 | 6,833 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 768 chapters and 20,622 paragraphs. The word mapper splits some hyphenated words and processes 2,164,868 tokens. Of these, 930,605 count toward searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 921 chapters and 22,694 paragraphs. The word mapper splits some hyphenated words. Of the 2,462,536 tokens it identifies, 1,055,080 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 ## Rebuild an electronic text
 
@@ -40,7 +44,7 @@ The scripts write `cache/<ID>.json`. Corrections to the typed texts are recorded
 
 ## Prepare one scan transcription
 
-MH, COL, CT, GW and SP1–SP4 use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
+MH, COL, CT, GW, SP1–SP4 and SG1–SG4 use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
 
 Work on one book at a time. First identify the exact edition and inspect its title, copyright and printer’s leaves. Record whether the scan is a dated printing, an undated copy of an early setting, or a later comparison witness. The selected scans have download addresses and OCR checksums in `scan/archive-inputs.json`. For a new book, record the archive metadata in `sources/<ID>/sources.json` before running `start`. An old copyright notice alone does not date a printing. Include only text traced to an eligible early edition. Exclude later editorial additions.
 
@@ -69,7 +73,7 @@ When the text and its selection are ready, run this from `tools/library/` to cop
 python3 -I scan/accept.py MH
 ```
 
-Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. SP1 omits the introduction signed “J. W.” and starts on p. 17. SP2 and SP3 start on p. 9 after the publishers’ prefaces. SP3 omits the unsigned note on Luke 23:43 on p. 157. SP4 starts on p. 17 and ends before the appended material. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
+Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. SP1 omits the introduction signed “J. W.” and starts on p. 17. SP2 and SP3 start on p. 9 after the publishers’ prefaces. SP3 omits the unsigned note on Luke 23:43 on p. 157. SP4 starts on p. 17 and ends before the appended material. SG2 retains White’s narrative and places 13 omission notes outside the map. For SG4, prepare SG4A and SG4B independently, then run `python3 -I scan/accept.py SG4`. Acceptance restores the three missing pages in part II and joins the parts. Their page numbers recur. Part II’s unnumbered “Remarks” has page value 0. The [scan guide](scan/README.md) gives the commands. The settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
 
 ## Map, pack and verify
 
@@ -98,13 +102,13 @@ npm test
 npm run build
 ```
 
-The 22 scanner tests use local fixtures without PDFs, OCR engines or network access. They need Python, NumPy and Pillow. The JavaScript suite independently recounts words, checks references and notes, and checks library loading and indexing. Its browser checks need `playwright-core`, and its original-language source comparison needs the download described in [tools/index](../index/README.md). Check the output for skipped tests. Review the resulting book in the page before proceeding to another book.
+The scanner tests use Python, NumPy and Pillow with local fixtures. They run without source PDFs, OCR engines or network access. For the preparation tests, run `python3 -I scan/test_prepare.py` using the dependencies in the [preparation guide](scan/PREPARATION.md). The JavaScript suite independently recounts words, checks references and notes, and checks library loading and indexing. Its browser checks need `playwright-core`, and its original-language source comparison needs the download described in [tools/index](../index/README.md). Check the output for skipped tests. Review the resulting book in the page before proceeding to another book.
 
 `pack.py` writes the catalogue and book files in `data/library/`. Each book filename contains a content hash. `sources/`, `cache_scan/` and `cache/` are working inputs and are not committed with the packed library.
 
 ## Printed references and editorial choices
 
-A printed reference label stays visible even when its link is corrected to the verse whose words are quoted. Nine packed link records represent eight printed labels with such corrections. The Genesis label occupies two records because its target crosses a chapter boundary.
+A printed reference label stays visible even when its link is corrected to the verse whose words are quoted. Twelve link records represent eleven corrected printed labels. The Genesis label occupies two records because its target crosses a chapter boundary.
 
 | Book and printed page | Printed label | Linked verses |
 |---|---|---|
@@ -116,8 +120,13 @@ A printed reference label stays visible even when its link is corrected to the v
 | CT 282 | Matt. 11:28 | Matthew 11:29 |
 | SP4 80 | Matt. 11:23 | Matthew 11:28 |
 | SP4 285 | Isa. 58:12, 13 | Isaiah 58:12–14 |
+| SG4 part II, 75 | 2 Pet. ii, 2 | 2 Peter 2:20 |
+| SG4 part II, 90 | 2 Thess. ii, 11, 12 | 2 Thessalonians 2:10–11 |
+| SG4 part II, 109 | Matt. vii, 19–24 | Matthew 6:19–24 |
 
-Two chapter references are spelled out in the prose. SP3 p. 89 links to John 15–17. SP4 p. 189 links to Revelation 22 and retains the nearby note pointing to Revelation 22:18–19. The scanner’s acceptance step adds the whole-chapter links to the original wording.
+SG2 has two different passages numbered 294 and 295. Search for `SG2 p 294` to see both, or add `Autobiography` or `First printing appeal` before the page number to choose one.
+
+On SG4 part II p. 63 the instruction “Read verse 25” refers back to Isaiah 3 and links to Isaiah 3:25. On p. 74 the words “from the 6th to the 15th verse” link to 1 Corinthians 10:6–15 after a separate link to the whole chapter. SG2 twice names “James, chapter v,” on pp. 43 and 143. Both links cover James 5 in full. Other chapter references are spelled out in the prose. SP3 p. 89 links to John 15–17. SP4 p. 189 links to Revelation 22 and retains the nearby note pointing to Revelation 22:18–19. The scanner’s acceptance step adds the whole-chapter links to the original wording.
 
 GW follows the 1915 revised and enlarged compilation, not the 1892 volume. Its printed p. 398 attributes the Acts 10:34 quotation to Paul, although Peter speaks that verse. The printed attribution and reference label remain, and the link continues to Acts 10:34. This source inconsistency does not add another corrected link record. The [source credits](../../THIRD-PARTY.md) describe its editorial punctuation readings and corrected misprints.
 

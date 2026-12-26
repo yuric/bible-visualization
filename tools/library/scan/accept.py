@@ -27,6 +27,30 @@ def book(id):
         assert all(pos+n<=a or pos>=z for pos,n,*_ in p['c']),(id,chapter,k,phrase,'overlap')
         p['c'].append([a,len(phrase),phrase,ranges])
         p['c'].sort(key=lambda r:r[0])
+    # A letter or poem may follow her introduction in the same paragraph.
+    for chapter,k,opening,closing,note in S.get('omit_tail',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        p=ch['paras'][k-1]
+        marker=': '+opening
+        assert k>0 and opening and closing and p['t'].count(marker)==1,(id,chapter,k,opening)
+        before,_,after=p['t'].partition(marker)
+        text=before+':'
+        assert before and after.endswith(closing),(id,chapter,k,closing)
+        assert not p.get('n') and all(a+n<=len(text) for a,n,*_ in p['c']),(id,chapter,k,'review removed passage')
+        p['t']=text
+        if note: p['n']=[[len(text),note]]
+    # A separately printed footnote from another work may be embedded in
+    # brackets. Preserve the text on both sides of its original marker.
+    for chapter,k,opening,closing,note in S.get('omit_footnote',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        p=ch['paras'][k-1]
+        left,mark,rest=p['t'].partition(' [')
+        body,end,right=rest.partition(']')
+        assert k>0 and mark and end and left and right and '[' not in body and note,(id,chapter,k)
+        assert opening and closing and body.startswith(opening) and body.endswith(closing),(id,chapter,k,'footnote shifted')
+        assert not p.get('n') and all(a+n<=len(left) for a,n,*_ in p['c']),(id,chapter,k,'review footnote offsets')
+        p['t']=left+right
+        p['n']=[[len(left),note]]
     # Exclude a standalone closing contribution by a different writer.
     # Check both ends so a later OCR or paragraph change cannot drop author text.
     for chapter,start,end in S.get('omit_closing',[]):
@@ -43,6 +67,40 @@ def book(id):
         assert all(a+n<=len(text) for a,n,*_ in p['c']),(id,chapter,k,'reference inside credit')
         p['t']=text
         p.setdefault('n',[]).append([len(text),note+(f' ({source[0]})' if source else '')])
+    # Move a printed editorial gloss or label outside the author's words.
+    for chapter,k,phrase,note in S.get('edition_notes',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        p=ch['paras'][k-1]
+        assert k>0 and phrase and note and p['t'].count(phrase)==1,(id,chapter,k,phrase,'gloss shifted')
+        left,_,right=p['t'].partition(phrase)
+        assert left and not p.get('n') and all(a+n<=len(left) for a,n,*_ in p['c']),(id,chapter,k,'check offset')
+        p['t']=left+right
+        p['n']=[[len(left),note]]
+    # Remove only complete, separately attributed contributions. Coordinates
+    # refer to the unabridged chapter, so process the last passage first.
+    starts={}
+    for chapter,first,last,opening,closing,note in sorted(S.get('omit_passages',[]),reverse=True):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        ps=ch['paras']
+        assert 1<first<=last<=len(ps) and last<starts.get(chapter,len(ps)+1),(id,chapter,first,last)
+        assert opening and closing and ps[first-1]['t'].startswith(opening) and ps[last-1]['t'].endswith(closing),(id,chapter,first,last,'passage shifted')
+        if note:
+            prev=ps[first-2]
+            prev.setdefault('n',[]).append([len(prev['t']),note])
+        del ps[first-1:last]
+        starts[chapter]=first
+    # One scan may contain two printings with overlapping page numbers.
+    if 'page_sections' in S:
+        parts=[]
+        for no,label in S['page_sections']:
+            i,=[i for i,c in enumerate(b['chapters']) if c['no']==no]
+            assert label and (i>parts[-1][0] if parts else i==0),(id,no,label)
+            parts.append([i,label])
+        assert len(parts)>1 and 'parts' not in b,id
+        b['parts']=parts
+    if id=='SG4B':
+        from sg4_restore import restore_sg4b
+        return restore_sg4b(b)
     return b
 def save(b):
     N=[c['no'] for c in b['chapters'] if c['no']]; twice=sorted({x for x in N if N.count(x)>1}); assert not twice,(b['id'],'chapter numbers standing twice',twice)

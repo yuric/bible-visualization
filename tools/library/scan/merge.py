@@ -11,6 +11,9 @@ def pictures(book,scan,N):
 def one(book,scan,n,areas=()):
     """a page of one scan -> (w,h,H,slope,[(Line,network)…])"""
     W,H,R=pages.readings(book,scan,n)
+    if book=='LP':
+        import prepare_lp
+        R=prepare_lp.for_merge(scan,n,R)
     if areas:
         out=lambda w:any(a<=(w[1]+w[3])/2<=c and b<=(w[2]+w[4])/2<=d for a,b,c,d in areas); R={e:[l for l in ([w for w in l if not out(w)] for l in v) if l] for e,v in R.items()}
     stamp(R,H); L,h,sl=vote.lines(R); return W,H,h,sl,[(l,vote.network(l,h)) for l in L]
@@ -202,6 +205,12 @@ def _dots(job):
     names(k,p['lines']); return p
 def run(book,S,what=None,jobs=int(os.environ.get("JOBS",8))):
     """all pages, or only some printed pages again ("pictures" = every page with a picture in the settings)"""
+    if book=='LP':
+        import prepare_lp
+        prepare_lp.verify()
+    if book in ('T3','T4'):
+        import prepare_testimonies
+        prepare_testimonies.verify(book,S)
     if what=='dots': # only the dots and the long strokes, measured again
         D=json.load(gzip.open(merged(book),'rt',encoding='utf8')); g=pages.folder(book,S['scans'][0]); pictures(book,S['scans'][0],[p['n'] for p in D['pages']])
         with cf.ProcessPoolExecutor(jobs) as ex: D['pages']=list(ex.map(_dots,[(f'{g}/{p["n"]:04d}.png',p) for p in D['pages']],chunksize=8))

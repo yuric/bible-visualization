@@ -84,7 +84,7 @@ The Bible index is the model. When in doubt, run `words.py bible FORM` and do th
 7. **Not counted**: articles, pronouns, prepositions, conjunctions, auxiliaries, negations, Roman numerals, abbreviations (chap., Dr., St.), and small adverbs (so, very, also, indeed, still = yet, just = only, even). ye, thou, hath, doth, art, wilt, shalt, unto, whither, thence, wherefore, notwithstanding are such words. nay, O, ah and oh are not counted because "no" and "o" are not counted in the Bible.
 8. **Counted although small**: behold, lo, yea, verily, truly, amen, alas, woe, today, forever, again, much, many, once.
 9. **The same spelling can be both**: "Thy will be done" is will (purpose), "will be done" is not counted. "One soweth, and another reapeth" and "one thing" count as one; "one who believes", "no one", "every one" do not. "one another" counts at the word "another". "the only hope" is only (sole), "only a few" is not counted. "ever" = always is ever (always); "ever since", "if ever", "than ever before" are not counted.
-10. **God, Lord**: God is God, a god or the gods of others are god (other gods). Lord is the Lord, "my lord the king" is lord (master).
+10. Use **God** for God and **god (other gods)** for other deities. In “I have made thee a god to Pharaoh” (SP1 16.2, SG3 17.2), the noun describes Moses speaking with God’s authority. Use **god (representative)** there. Use **Lord** for the Lord and **lord (master)** in “my lord the king.”
 
 ## Ten examples
 

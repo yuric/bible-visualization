@@ -308,6 +308,14 @@ class Finished(Book):
         """settings: "text": [[page, "words as they are", "words as printed", why], …]"""
         s.done=0; s.later=[]
         for page,old,new,why in s.S.get('text',[]):
+            if isinstance(old,list): # alternate body readings of the same printed passage
+                if not old or not all(isinstance(words,str) and words for words in old):
+                    raise ValueError(f'Invalid alternate body readings on page {page}')
+                matches=[words for words in old if s.find(page,words)]
+                if len(matches)>1:
+                    s.log(f'CHECK text: page {page}: multiple alternate readings stand there for “{new}”')
+                    continue
+                old=matches[0] if matches else old[0]
             hit=s.find(page,old)
             if old in new and s.find(page,new): # already right; but the same words may stand on the page a second time, still as they were
                 there=[(id(p),a,b) for p,_,a,b in s.find(page,new)]

@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.dirn
 from PIL import Image
 from pathlib import Path
 import hashlib,subprocess
-import common,pages,merge,layout,finish,work,accept,scan,lexicon
+import common,pages,merge,layout,finish,work,accept,scan,lexicon,pack
 def put(f,x):
     os.makedirs(os.path.dirname(f),exist_ok=True)
     with open(f,'w',encoding='utf8') as o: json.dump(x,o)
@@ -181,6 +181,13 @@ class Merge(Case):
     def test_tie(s):
         s.patch(pages,'leaves',lambda b,q:1 if q=='a' else 3); s.patch(merge,'plain',lambda b,q,n:'nothing like it' if (q,n)==('b',1) else 'one two three four five six seven eight'); s.assertEqual(merge.partners('X',dict(scans=['a','b'])),{1:2})
 class Decisions(Case):
+    def test_exact_line_role(s):
+        lines=[types.SimpleNamespace(t=t) for t in ['Elder','and Elders','Nashville.','ville.']]
+        s.assertEqual(layout.role_lines(lines,'Elder'),lines[:2])
+        s.assertEqual(layout.role_lines(lines,'=Elder'),[lines[0]])
+        s.assertEqual(layout.role_lines(lines,'=ville.'),[lines[-1]])
+        s.assertEqual(layout.role_lines(lines,'=Elders'),[])
+        s.assertEqual(len(layout.role_lines(lines+lines,'=Elder')),2)
     def test_title_words(s):
         F=object.__new__(finish.Finished)
         F.S={}; F.stops=lambda:{}; F.holes=lambda:{}; F.opening={}
@@ -198,6 +205,18 @@ class Decisions(Case):
         s.assertEqual(c,[row,[0,0,'Jude 9.',rev]])
         put(cfg,dict(id='X',citation_fixes=[['3',1,2,'Jude 8.','Revelation 12:10']]))
         s.assertRaises(AssertionError,accept.book,'X')
+    def test_reference_inherits_chapter(s):
+        target=common.parse('Isaiah 3:25')[0]
+        s.assertIsNone(pack.slip('Read verse 25',target))
+        s.assertEqual(pack.slip('Isa. 3:24',target),'Isaiah 3:25')
+    def test_range_inherits_chapter(s):
+        label='from the 6th to the 15th verse'
+        s.assertIsNone(pack.slip(label,common.parse('1 Corinthians 10:6-15')[0]))
+        s.assertEqual(pack.slip(label,common.parse('1 Corinthians 10:6-16')[0]),'1 Corinthians 10:6–16')
+    def test_named_numbered_book(s):
+        label='2 Corinthians, the sixth chapter'
+        s.assertIsNone(pack.slip(label,common.parse('2 Corinthians 6')[0]))
+        s.assertEqual(pack.slip(label,common.parse('2 Corinthians 7')[0]),'2 Corinthians 7:1–16')
     def test_prose_links(s):
         cfg=s.t+'/scans/X.json'
         p=dict(t='Read the seventh chapter.',c=[])
@@ -220,6 +239,102 @@ class Decisions(Case):
         v=accept.book('X')['chapters'][0]['paras'][0]
         s.assertEqual(v['t'],text)
         s.assertEqual(v['c'],[[text.index(label),len(label),label,common.parse('John 15:1-17:26')[0]],term])
+    def test_poem_boundaries(s):
+        line='The author says: The first line / The last line.'
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=[dict(no='2',paras=[dict(t=line,c=[])])]))
+        cfg=s.t+'/scans/X.json'
+        put(cfg,dict(id='X',omit_tail=[['2',1,'The first line','The last line.','Omitted.']]))
+        para=accept.book('X')['chapters'][0]['paras'][0]
+        s.assertEqual(para['t'],'The author says:')
+        s.assertEqual(para['n'][0][0],len(para['t']))
+        put(cfg,dict(id='X',omit_tail=[['2',1,'The first line','The last line!','Omitted.']]))
+        s.assertRaises(AssertionError,accept.book,'X')
+    def test_footnote_boundaries(s):
+        cfg=s.t+'/scans/X.json'
+        src=s.t+'/cache_scan/X.json'
+        def read(text,cites=None):
+            put(src,dict(id='X',chapters=[dict(no='2',paras=[dict(t=text,c=cites or [])])]))
+            put(cfg,dict(id='X',omit_footnote=[['2',1,'A quote','p. 3.','Source note.']]))
+            return accept.book('X')['chapters'][0]['paras'][0]
+        text='Here. [A quote from p. 3.] And here.'
+        s.assertEqual(read(text),dict(t='Here. And here.',n=[[5,'Source note.']],c=[]))
+        for bad in ('Here.', 'Here. [A quote] And here.', 'Here. [B, p. 3.] And here.', 'Here. [A quote [p. 3.] And here.'):
+            s.assertRaises(AssertionError,read,bad)
+        s.assertRaises(AssertionError,read,text,[[30,2,'An',[[0,1]]]])
+    def test_edition_notes(s):
+        cfg=s.t+'/scans/X.json'
+        ps=[dict(t='Near [here] and far.',c=[])]
+        src=s.t+'/cache_scan/X.json'
+        put(src,dict(id='X',chapters=[dict(no='1',paras=ps)]))
+        def read(phrase):
+            put(cfg,dict(id='X',edition_notes=[['1',1,phrase,'Here.']]))
+            return accept.book('X')['chapters'][0]['paras'][0]
+        s.assertEqual(read(' [here]'),dict(t='Near and far.',c=[],n=[[4,'Here.']]))
+        for phrase in ('[then]','e','','Near'):
+            s.assertRaises(AssertionError,read,phrase)
+        ps[0]['c']=[[16,1,'X',[[0,1]]]]
+        put(src,dict(id='X',chapters=[dict(no='1',paras=ps)]))
+        s.assertRaises(AssertionError,read,' [here]')
+    def test_other_contributors(s):
+        cfg=s.t+'/scans/X.json'
+        ps=[dict(t=v,c=[]) for v in ['A note.', 'Poem.', 'Another note.', 'A letter', 'Signature.', 'End.']]
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=[dict(no='1',paras=ps)]))
+        a=['1',2,2,'Poem','Poem.','']
+        b=['1',4,5,'A letter','Signature.','Letter omitted.']
+        for cuts in [[a,b],[b,a]]:
+            put(cfg,dict(id='X',omit_passages=cuts))
+            out=accept.book('X')['chapters'][0]['paras']
+            s.assertEqual([p['t'] for p in out],['A note.','Another note.','End.'])
+            s.assertEqual(out[1]['n'],[[13,'Letter omitted.']])
+        for cuts in [[a,a],[b,['1',3,4,'Another','letter','']],[['1',4,5,'Other','Signature.','']],[['1',4,6,'A letter','Signature.','']]]:
+            put(cfg,dict(id='X',omit_passages=cuts))
+            s.assertRaises(AssertionError,accept.book,'X')
+    def test_letter_after_introduction(s):
+        prompts=['An introduction: “The letter begins', 'Another line.', 'The letter ends.”', 'Narrative.']
+        ps=[dict(t=t,c=[]) for t in prompts]
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=[dict(no='2',paras=ps)]))
+        tail=['2',1,'“The letter','begins','']
+        cut=['2',2,3,'Another','ends.”','Letter omitted.']
+        def read():
+            put(s.t+'/scans/X.json',dict(id='X',omit_tail=[tail],omit_passages=[cut]))
+            return accept.book('X')['chapters'][0]['paras']
+        s.assertEqual(read(),[dict(t='An introduction:',c=[],n=[[16,'Letter omitted.']]),ps[-1]])
+        tail[2]='“Another letter'
+        s.assertRaises(AssertionError,read)
+
+    def test_page_sections(s):
+        cfg=s.t+'/scans/X.json'
+        ch=[dict(no=n,paras=[dict(t='Text.',pg=pg,c=[])]) for n,pg in [('',3),('37',300),('38',294)]]
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=ch))
+        a=['','Autobiography']
+        z=['38','First printing appeal']
+        put(cfg,dict(id='X',page_sections=[a,z]))
+        s.assertEqual(accept.book('X'),dict(id='X',chapters=ch,parts=[[0,a[1]],[2,z[1]]]))
+        for parts in [[a],[z,a],[a,z,z],[a,['9','Missing']]]:
+            put(cfg,dict(id='X',page_sections=parts))
+            s.assertRaises((AssertionError,ValueError),accept.book,'X')
+    def test_restored_leaves(s):
+        from sg4_restore import restore_sg4b
+        def ch(no,title,page,t): return dict(no=no,title=title,paras=[dict(pg=page,t=t,c=[])])
+        def book():
+            return dict(id='SG4B',chapters=[
+                ch('44','Prayer and Faith',11,'possess is vain, and un-'),
+                ch('45','The Two Ways',14,'his anger, yet ye offend him daily.'),
+                ch('50','Parables',40,'and get into his ranks what'),
+                ch('51','Surety, Oath-taking, etc.',42,'text, “Bear ye one another’s burdens.”')])
+        fixed=restore_sg4b(book())
+        a,b,c,d=[v['paras'] for v in fixed['chapters']]
+        s.assertEqual([[p['pg'] for p in ps] for ps in [a,b,c,d]],[[11,12,12,13,13],[13],[40],[41,41,41]])
+        s.assertTrue(a[0]['t'].startswith('possess is vain, and unless '))
+        s.assertIn('terrible in his anger',b[0]['t'])
+        s.assertIn('his ranks what belongs to,',c[0]['t'])
+        s.assertIn('directed to this text,',d[2]['t'])
+        s.assertEqual([common.place(r[3][0][0]) for r in d[0]['c']],['Proverbs 22:26','Proverbs 11:15'])
+        s.assertRaises(ValueError,restore_sg4b,fixed)
+        for i in range(4):
+            changed=book()
+            changed['chapters'][i]['paras'][0]['pg']+=1
+            s.assertRaises(ValueError,restore_sg4b,changed)
     def test_ids(s):
         put(s.t+'/scans/T5B.json',dict(id='T5A')); s.assertRaises(AssertionError,scan.settings,'T5B'); s.assertRaises(AssertionError,accept.accept,'T5B')
         put(s.t+'/scans/T5.json',dict(id='T5',parts=[['T5B','x']])); put(s.t+'/cache_scan/T5B.json',dict(id='T5A',chapters=[])); s.assertEqual(scan.settings('T5')['id'],'T5')

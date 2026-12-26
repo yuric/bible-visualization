@@ -132,6 +132,9 @@ const parts = {
     await at('#all--things'); same('all plus a word', [(await q.st()).on, (await q.st()).word], [S.map((_, i) => i).join(), 'Thing']);
     await at('#all-'); same('a source-only hash clears the old search', [(await q.st()).view, await p.inputValue('#q'), await q.hash()], ['home', '', '#all-']);
     await at('#twin-all--love'); await at(`#twin-all--${S[s1].id}.1.1`); same('a paragraph link with all sources', (await q.st()).view, 'verse');
+    same('a paragraph address clears the previous word', (await q.st()).word, '');
+    await at('#twin-all--love'); await at(`#twin-all--${S[s1].id}.1`);
+    same('a chapter address clears the previous word', [(await q.st()).view, (await q.st()).word], ['book', '']);
     await at('#twin-all--love'); same('a link to the current word returns to its word page', [(await q.st()).view, (await q.st()).word], ['word', 'Love']);
     await q.done(); site.close();
   },
@@ -216,7 +219,9 @@ const parts = {
     for (const s of HERS) { const V = vol(s), b = s + 64, C = V.c.map((n, c) => [n, c, V.ct[c][0]]).filter(x => x[0]);
       for (const [n, c, no] of [C[0], C[C.length - 1], C[Math.floor(rnd() * C.length)]]) { const id = `#${S[s].id}.${no || 'intro'}`, k = 1 + Math.floor(rnd() * n), star = chapter(s, c) + k - 1; await q.go(`${id}.${k}`); await q.idle(150); await q.p.waitForFunction(v => __galaxy.st.verse === v, star, { timeout: 4000 }).catch(() => {}); const st = await q.st(); same(`${id}.${k}: the paragraph`, [st.view, st.verse, st.book], ['verse', star, b]);
         const x = await q.text(), page = VOLS[s - 2].pg[star - S[s].from]; ok(`${id}.${k}: its book, chapter, page and words`, x.includes(`Ellen G. White, ${flat(V.t)}`) && x.includes(flat(V.ct[c][1])) && (!page || new RegExp(`[Pp]age ${page} ${V.pn ? 'in the numbering used today' : 'of the'}`).test(x)) && x.replace(/\s/g, '').includes(paragraphText(s, star)), x.slice(0, 260));
-        await q.go(id); await q.p.waitForFunction(b => __galaxy.st.view === 'book' && __galaxy.st.book === b, b, { timeout: 4000 }).catch(() => {}); const s2 = await q.st(); same(`${id}: the chapter`, [s2.view, s2.book, s2.at], ['book', b, V.c.length > 1 ? D.chapStart[b] + c : s2.at]); } }
+        await q.go(id); await q.p.waitForFunction(b => __galaxy.st.view === 'book' && __galaxy.st.book === b, b, { timeout: 4000 }).catch(() => {}); const s2 = await q.st(); same(`${id}: the chapter`, [s2.view, s2.book, s2.at], ['book', b, V.c.length > 1 ? D.chapStart[b] + c : s2.at]);
+        if (c === 0 && V.c.length > 1) same(`${id}: first printed chapter on the axis`, await q.p.locator('#body .chs + .axis span').first().textContent(), no ? `Chapter ${no}` : 'Start');
+      } }
     for (const s of HERS) { const M = VOLS[s - 2].n; if (!M) continue; const c0 = S[s].from, of = p => M.filter(x => x[0] === p), p = M.map(x => x[0]).reduce((a, b) => of(b).length > of(a).length ? b : a), star = c0 + p, c = D.chapOf[star]; await q.go(`#${S[s].id}.${vol(s).ct[c - D.chapStart[s + 64]][0] || 'intro'}.${star - D.verseStart[c] + 1}`); await q.p.waitForFunction(v => __galaxy.st.verse === v, star, { timeout: 4000 }).catch(() => {}); await wait(200);
       same(`${S[s].id}: the sources named in a paragraph, in their order, each with its number`, await q.p.evaluate(() => [[...document.querySelectorAll('.fns li')].map(x => x.textContent), [...document.querySelectorAll('.read sup.fn')].map(x => +x.textContent)]), [of(p).map(x => x[2]), of(p).map((_, i) => i + 1)]); }
     const unknown = HERS.find(s => VOLS[s - 2].pg.includes(0));

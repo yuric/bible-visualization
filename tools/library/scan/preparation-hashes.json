@@ -1,0 +1,94 @@
+{
+  "SG1": {
+    "pdf": {
+      "WhiteEllen.TheGreatControversyBetweenChristAndHisAngelsAndSatanAnd": "e30759bb7f53d927b4a193988750607ce420d888b7cde4f00bd610a5ceb50c9d",
+      "spiritualgiftsgr0000vari": "95c3508821f868b5c14513c4130fa4697079094b3660283a904b18f8ce3f7555"
+    },
+    "expected": {
+      "pdf/spiritualgiftsgr0000vari_vol1.pdf": "8a43f764f6e97d10f9c6c294a35fee7c434a5cc96b8cb56cea8b28c8e87a889b"
+    },
+    "generated": {
+      "pdf/spiritualgiftsgr0000vari_vol1.pdf": "19db908da52d45269720316ed35e6e78411d3c7cd12db95cac6e52e725623b94"
+    }
+  },
+  "SG2": {
+    "pdf": {
+      "WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2": "bf7e3fcb25a6931f05f9c645fcdef2be086fa73c7fb593497caa259473d1683d",
+      "spiritualgiftsgr0000vari": "95c3508821f868b5c14513c4130fa4697079094b3660283a904b18f8ce3f7555"
+    },
+    "expected": {
+      "pdf/WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2_whole.pdf": "bd95236ed05fde27663d62cfbe73b1f1d739f6078fc0cbd101d199dd10cf924c",
+      "WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2_whole_djvu.xml.gz": "92294242c47da92fcdccf4b5ae2e83f64e85723c7d070a6e61fefb088a983a46",
+      "pdf/spiritualgiftsgr0000vari_vol2.pdf": "b77f348eceb66c5477c005bbd46c11f5a9dfc4b5786ed7508743fda89cbcae36"
+    },
+    "generated": {
+      "pdf/spiritualgiftsgr0000vari_vol2.pdf": "722f2fb5e5d9c677ca348759d677d57696e19055a98574a7c49ee2dee5129b24",
+      "pdf/WhiteEllen.MyChristianExperienceViewsAndLabors.SpiritualGiftsVol2_whole.pdf": "40efd023b5c74e6b9a2b461b6c1ad6600ae4e5ef2be4792ea85faaf57eae8446"
+    }
+  },
+  "WES": {
+    "pdf": {
+      "WhiteE.WordsOfEncouragementToSelf-supportingWorkers.ConcerningThe": "b1c935b46cac3d912bdb545a65dd50afcb3926ba605e7c41d970c10a72419788"
+    },
+    "expected": {
+      "pdf/same_size.pdf": "b8e38d18fbfd9f21b623b91c901a3627f2fd11da0c8236ba0575c50d88b175fa"
+    }
+  },
+  "BCC": {
+    "pdf": {
+      "EllenG.WhiteTestimonyForTheBattleCreekChurch1882": "8d7d7a492a21ceff181f89c91f6edfa0cbf40b5238164b534460d96ca50d1f8b"
+    },
+    "expected": {
+      "pdf/same_size.pdf": "48b7585a039ea2e5d13ceee2d9c1b6e8bcb984b4d581b36fd3c45ba963abefc7",
+      "same_size_djvu.xml.gz": "260b1ec971b0ee5d2bde0caf74dbefdcfe9d1840ec1363370bfc4c493d89cc76"
+    },
+    "generated": {
+      "pdf/same_size.pdf": "f9b1b5dd9e8df98dd53a6d5f70951ba57344cb28464810d2913cbda371744d92"
+    }
+  },
+  "T1": {
+    "pdf": {
+      "EllenG.WhiteTestimoniesForTheChurchWithABiographicalSketchOfThe": "8f6da4b7f0a151900ebd67f780651a08fbd434ec07af7195567cccd0b16975b8"
+    },
+    "expected": {
+      "pdf/EllenG.WhiteTestimoniesForTheChurchWithABiographicalSketchOfThe.pdf": "8f6da4b7f0a151900ebd67f780651a08fbd434ec07af7195567cccd0b16975b8",
+      "T1-block_djvu.xml.gz": "cad4f3ec1ab7ac5c66b405ed2ac13bdb27be2e1643d855cf8159c8233007778e"
+    }
+  },
+  "T2": {
+    "pdf": {
+      "EllenG.WhiteTestimoniesForTheChurch.-V2N15-201885": "cac5c3980d690c1330093ecf2e4cac3511db35b781c0f97fc00f374a2ec45d65"
+    },
+    "expected": {
+      "pdf/EllenG.WhiteTestimoniesForTheChurch.-V2N15-201885.pdf": "cac5c3980d690c1330093ecf2e4cac3511db35b781c0f97fc00f374a2ec45d65",
+      "T2-block_djvu.xml.gz": "014188d53ed81777c448694b3ff12b349b875f4dfe0dc9aa2f35f2f3f6d979f3"
+    }
+  },
+  "T3": {
+    "pdf": {
+      "EllenG.WhiteTestimoniesForTheChurch.-V3N21-251887": "857ef8459bc49c4c60a445d913379e121309f0e01820d5abfe43e8b04101bf26",
+      "testimoniesforch341whit": "9c989c72498a91feb859f43cf705d25dd41fcf2edf1e5ce3d5cc8012bcbb76b3"
+    },
+    "expected": {
+      "pdf/testimoniesforch341whit-v3.pdf": "04b81ced85eef0b68bc8f0a64c7a02e9a858b7757b2acb42a1299ca27d31dda1"
+    }
+  },
+  "T4": {
+    "pdf": {
+      "EllenG.WhiteTestimoniesForTheChurch.-V4N26-301885": "b9612dbad4bb49a42c36e944ef23695a9f6662e32a04247de2d4afe3bf21f2bc",
+      "testimoniesforch341whit": "9c989c72498a91feb859f43cf705d25dd41fcf2edf1e5ce3d5cc8012bcbb76b3"
+    },
+    "expected": {
+      "pdf/testimoniesforch341whit-v4.pdf": "24abf4b64767e90998e5b47d60bb9be41459c3fefdc0795cdcedf484c8e1bd8c"
+    }
+  },
+  "LP": {
+    "pdf": {
+      "WhiteE.SketchesFromTheLifeOfPaul1883": "583a928e98b309ff636f21259a7cee267840a4312b23ba91877fd2e751981e82",
+      "sketchesfromlif00whitgoog": "f0f512fac2413cee08f91338ce2272dae4520cc2b1166f698e9268e4cb477217"
+    },
+    "expected": {
+      "sketchesfromlif00whitgoog_margin.xml.gz": "108b6c3db7df5dfd9650c73db2230e671a6b9d9c1711ed86b00a016b1cc1f801"
+    }
+  }
+}

@@ -297,7 +297,11 @@ def again(book,scan,jobs=3):
     print(scan['item'],'pages on which Vision lost lines or read two as one:',len(todo),'· read again and better:',len(better),*(f'· share of the words before {sum(x[1] for x in better)/len(better):.2f}, now {sum(x[2] for x in better)/len(better):.2f}' for _ in better[:1])); return better
 def readings(book,scan,n,raw=False):
     """page n (from 1) of a scan: (width, height, {engine:lines})"""
-    d=folder(book,scan); j=json.load(open(f'{d}/{n:04d}.json',encoding='utf8')); W,H=j['w'],j['h']; R={'v':seen(j['on']),'u':seen(j['off'])}
+    d=folder(book,scan); j=json.load(open(f'{d}/{n:04d}.json',encoding='utf8'))
+    if book in ('T3','T4'):
+        import prepare_testimonies
+        j=prepare_testimonies.annotations(book,scan['item'],n,j)
+    W,H=j['w'],j['h']; R={'v':seen(j['on']),'u':seen(j['off'])}
     f=f'{d}/{n:04d}.tsv'
     if os.path.exists(f): R['t']=tsv(f)
     a=archive(book,scan); k=((n+1)//2 if scan.get('half') else n)-1+shift(book,scan)
