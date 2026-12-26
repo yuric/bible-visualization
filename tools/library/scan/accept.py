@@ -76,6 +76,16 @@ def book(id):
         assert left and not p.get('n') and all(a+n<=len(left) for a,n,*_ in p['c']),(id,chapter,k,'check offset')
         p['t']=left+right
         p['n']=[[len(left),note]]
+    # Note a visible break in the witness without altering words or their offsets.
+    for chapter,k,anchor,note in S.get('source_break_notes',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        assert 0<k<=len(ch['paras']) and anchor and note,(id,chapter,k)
+        p=ch['paras'][k-1]
+        assert p['t'].count(anchor)==1,(id,chapter,k,anchor,'break anchor shifted')
+        offset=p['t'].index(anchor)+len(anchor)
+        assert 0<offset<len(p['t']) and p['t'][offset].isspace(),(id,chapter,k,offset)
+        p.setdefault('n',[]).append([offset,note])
+        p['n'].sort(key=lambda item:item[0])
     # Remove only complete, separately attributed contributions. Coordinates
     # refer to the unabridged chapter, so process the last passage first.
     starts={}

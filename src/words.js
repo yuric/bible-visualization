@@ -527,7 +527,10 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     const off = elsewhere(q, l), known = off.length > 0 && one && spL.flatMap((x, i) => x === l && total[spK[i]] ? [spK[i]] : []); // known: the word is in a book that is off, and other spellings of it are here (loveth, love)
     if (!out.length && one && l.length > 3 && (bible || !off.length)) { const max = l.length > 6 ? 2 : 1, C = [], have = kinds(l); LOW.forEach((f, i) => { if (!f) return; let d = 9; for (const j of f.ids) if (Math.abs(spL[j].length - l.length) <= max) d = Math.min(d, near(l, spL[j], max, have, kindsOf[j] ??= kinds(spL[j]))); if (d <= max) C.push([d, i]); }); C.sort((a, b) => a[0] - b[0] || total[b[1]] - total[a[1]]); for (const [, i] of C.slice(0, 4)) out.push({ type: 'word', k: i, n: total[i], via: '', ...(vols.length && { her: her[i] }) }); }
     if (known && !out.length) for (const k of new Set(known)) out.push({ type: 'word', k, n: total[k], via: '', ...(vols.length && { her: her[k] }) });
-    if (CH.length) return { out: [...CH, ...out] }; // a title is an answer
+    if (CH.length) { // A near-complete shared title should still offer the volume.
+      const qh = heading(raw), shared = SHELF.filter(o => CH.some(c => c.b === o.b)).filter(o => o.names.some(n => { const h = heading(n); return h.startsWith(qh) && h.length > qh.length && h.length - qh.length <= 2 && size(qh) >= 12 && titlesOf(o).includes(h); }));
+      return { out: [...shared.map(o => ({ type: 'book', b: o.b })), ...CH, ...out] };
+    }
     out.push(...slips(raw));
     const away = shelf(raw, true), titled = () => { const A = [...new Set(away.from)], late = A.filter(s => want.includes(s)), L = A.filter(s => !want.includes(s)), say = [L.length && `${bookNames(L)} ${L.length === 1 ? 'is' : 'are'} not turned on.`, late.length && `${bookNames(late)} ${late.length === 1 ? 'has' : 'have'} not loaded yet.`].filter(Boolean).join(' '); return { out, msg: bible && !late.length ? missing(out.length) : `${say}${out.length ? ' Did you mean:' : ''}`, ...(L.length && { off: L }), ...(late.length && { loading: late }) }; }; if (away?.rank > 1 && !one) return titled();
     if (off.length) return { out, msg: glue(`Not in the books you have turned on.${itIsIn(off)}${out.length ? ' Did you mean:' : ''}`), off };

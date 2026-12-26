@@ -60,6 +60,13 @@ for (const s of HERS) {
 const vol = id => LIB.vols.findIndex(v => v.id === id) + 2; if (vol('AA') > 1) { same('Acts, then The Acts of the Apostles', ask('Acts').L.slice(0, 2), ['book 43', `book ${bookOf(vol('AA'))}`]); same('Acts 2 is the Bible’s', ask('Acts 2').L, ['43/2']); } if (vol('DA') > 1) { same('da 2 begins with Daniel', ask('da 2').L, ['26/2', `${bookOf(vol('DA'))}/2`]); ok('ages', ask('ages').L.includes(`book ${bookOf(vol('DA'))}`)); } if (vol('SC') > 1) ok('steps', ask('steps').L.includes(`book ${bookOf(vol('SC'))}`));
 for (const q of ['John 3:16', 'jn 3 16', 'Romans 8', '1 cor 13:4', 'Genesis']) { IX.use([0, 1]); const L = ask(q).L; IX.use(ALL); same(`${q} is found as before`, ask(q).L.slice(0, L[0][0] === 'b' ? 1 : L.length), L.slice(0, L[0][0] === 'b' ? 1 : L.length)); }
 
+// A partial title shared with chapter 1 should offer the whole pamphlet as well.
+{ const wes = HERS.find(s => idOf(s) === 'WES'); if (wes !== undefined) {
+  const b=bookOf(wes), title=LIB.vols[wes-2].t;
+  same('WES near-complete shared title offers volume before chapter', ask(title.slice(0,-2)).L.slice(0,2), [`book ${b}`, `${b}/1`]);
+  const id = LIB.vols[wes-2].id;
+  for (const q of [`${id} 1`, `${id} chapter 1`]) ok('WES chapter still navigable with address', ask(q).L.includes(`${b}/1`), JSON.stringify(ask(q)));
+} }
 // ---------- 3. words: hers alone, spellings of the King James Bible, accents, slips
 const mine = FAM.map((f, k) => k).filter(k => k >= nBible && uses(k, HERS) > 0), bare = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/gi, 'ae').replace(/œ/gi, 'oe');
 for (let i = 0; i < 150; i++) { const k = any(mine), w = `${FAM[k].h} ${uses(k, ALL)}`; ok(`${FAM[k].h}: a word of hers is found`, ask(plainHead(FAM[k].h)).L.includes(w), JSON.stringify(ask(plainHead(FAM[k].h)).L)); const row = ask(FAM[k].h).out.find(o => o.k === k); ok(`${FAM[k].h}: all of it in her books`, row?.her === uses(k, HERS) && IX.her[k] === row.her); }

@@ -177,5 +177,13 @@
       "bytes": 7504869,
       "sha256": "d0fbd2d260cf47cea67105e09674c81cf41c78df4eb1510c88af8705800fb11f"
     }
+  },
+  "WES": {
+    "WhiteE.WordsOfEncouragementToSelf-supportingWorkers.ConcerningThe": {
+      "pdf": "https://archive.org/download/WhiteE.WordsOfEncouragementToSelf-supportingWorkers.ConcerningThe/White_wordsOfEncouragementToSelf-supportingWorkers_1909.pdf",
+      "xml": "https://archive.org/download/WhiteE.WordsOfEncouragementToSelf-supportingWorkers.ConcerningThe/White_wordsOfEncouragementToSelf-supportingWorkers_1909_djvu.xml",
+      "bytes": 445048,
+      "sha256": "6998e4ad943d99d020cb2e21604f53d0bfc2bc759cee4a9aea1379fddff7fc3e"
+    }
   }
 }

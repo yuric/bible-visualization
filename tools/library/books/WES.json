@@ -1,0 +1,70 @@
+{
+  "about": "Context-specific readings for the verified WES excerpts.",
+  "split": [
+    {
+      "forms": "whites",
+      "to": "white (people)",
+      "re": "(?i)for <whites> and blacks need"
+    },
+    {
+      "forms": "blacks",
+      "to": "black (people)",
+      "re": "(?i)for whites and <blacks> need"
+    },
+    {
+      "forms": "race",
+      "to": "race (people)",
+      "re": "(?i)their own <race>"
+    },
+    {
+      "forms": "means",
+      "to": "means (money)",
+      "re": "(?i)let <means> be gathered|lend their <means> and their influence|who have <means> to spare"
+    },
+    {
+      "forms": "south",
+      "to": "South (U.S. region)",
+      "re": "<South>"
+    },
+    {
+      "forms": "colored",
+      "to": "colored (people)",
+      "re": "(?i)<colored> (people|youth)"
+    },
+    {
+      "forms": "want",
+      "to": "want",
+      "re": "(?i)we <want> that you should hear"
+    },
+    {
+      "forms": "line",
+      "to": "line (kind of work)",
+      "re": "(?i)this is a <line> of work"
+    },
+    {
+      "forms": "madison",
+      "to": "Madison (Tennessee)",
+      "re": "<Madison>"
+    },
+    {
+      "forms": "college",
+      "to": "College View",
+      "re": "<College> View Neb"
+    },
+    {
+      "forms": "view",
+      "to": "",
+      "re": "College <View> Neb"
+    },
+    {
+      "forms": "afford",
+      "to": "afford",
+      "re": "(?i)can not <afford> it"
+    },
+    {
+      "forms": "right",
+      "to": "",
+      "raw": "(?i)<right> in the shadow of your"
+    }
+  ]
+}

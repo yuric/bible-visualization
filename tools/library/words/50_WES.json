@@ -1,0 +1,45 @@
+{
+  "about": "Word-family decisions for the verified early WES excerpts. Preserve historical wording in the text.",
+  "add": {
+    "location": "locations"
+  },
+  "new": {
+    "heartlessly": "heartlessly",
+    "Hillcrest": "Hillcrest",
+    "Nashville": "Nashville",
+    "Southerner": "Southerners",
+    "sparsely": "sparsely",
+    "Staines": "Staines",
+    "subdivide": "subdivide",
+    "black (people)": "",
+    "white (people)": "",
+    "conveyance": "conveyances",
+    "plantation": "plantation",
+    "railway": "railways",
+    "salary": "salaried",
+    "Nebraska": "Neb",
+    "South (U.S. region)": "",
+    "colored (people)": "",
+    "Madison (Tennessee)": "",
+    "College View": ""
+  },
+  "names": [
+    "Hillcrest",
+    "Nashville",
+    "Southerner",
+    "Staines",
+    "South (U.S. region)",
+    "Madison (Tennessee)",
+    "College View"
+  ],
+  "note": {
+    "black (people)": "Black people, in the printed historical wording",
+    "white (people)": "white people, in the printed historical wording",
+    "Hillcrest": "the Hillcrest school",
+    "Southerner": "a person from the Southern United States",
+    "colored (people)": "historical terminology referring to Black people in these passages",
+    "South (U.S. region)": "the Southern United States",
+    "Madison (Tennessee)": "the Tennessee community and school, as printed",
+    "College View": "historic Nebraska community, as printed"
+  }
+}
