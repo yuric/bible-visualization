@@ -12,7 +12,7 @@
   "glass (mirror)": ""
 },
 "split": [
-  {"forms": "suffer suffered suffers suffereth", "to": "suffer (allow)", "re": "(?i)<suffer(ed|s|eth)?> (not |no )?(him|her|it|us|me|them|thee|you|himself|themselves|yourselves|ourselves|any man|no man|thy foot|thine holy one|his law|his word|his faithfulness|my faithfulness|all nations|the (enemy|fiend|basest|little children|word|people|children))( |$)|<suffer(ed)?> to (go|afflict|pass|continue|remain|come|return|enter|fall|speak|take|depart|escape)\\b|<suffer(s|eth)?> (ye|not to|no affliction|such a condition|this wicked world|the exultation)( |$)", "not": "(?i)persecuted,? we <suffer>"},
+  {"forms": "suffer suffered suffers suffereth", "to": "suffer (allow)", "re": "(?i)<suffer(ed|s|eth)?> (not |no )?(him|her|it|us|me|them|thee|you|himself|themselves|yourselves|ourselves|any man|no man|thy foot|thine holy one|his law|his word|his faithfulness|my faithfulness|all nations|the (enemy|fiend|basest|little children|word|people|children))( |$)|<suffer(ed)?> to (go|afflict|pass|continue|remain|come|return|enter|fall|speak|take|depart|escape)\\b|<suffer(s|eth)?> (ye|not to|no affliction|such a condition|this wicked world|the exultation)( |$)", "not": "(?i)persecuted,? we <suffer>|she has <suffered> her effort"},
   {"forms": "stake stakes", "to": "stake", "re": "(?i)\\bat <stake>"},
   {"forms": "stake stakes", "to": "stake (post)"},
   {"forms": "stock", "to": "stock (stem)", "re": "(?i)\\b(vine|parent|true) <stock>|\\bthe <stock> (was no longer|of (israel|abraham))|\\bOf the <stock>"},

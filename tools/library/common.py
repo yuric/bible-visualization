@@ -9,6 +9,8 @@ c    references in reading order. len 0: the printed label was taken out of the 
      len > 0: the reference is part of her sentence and stays in the text at t[pos:pos+len]; label repeats it.
      pos -1: a reference that belongs to the whole chapter (“This chapter is based on …”), kept with its first paragraph.
      [v0,v1] are verse numbers of the page, 0 = Genesis 1:1 … 31101 = Revelation 22:21, both ends included. A label that names no Bible verse is not a reference.
+Optional: h, on a paragraph = the subheading printed above it (never counted). "parts", on the book = [[index of the chapter it begins with, "Testimony No. 31"], …] when a volume is made of
+booklets whose page numbers each begin again.
 """
 import re,json,gzip,os,html,unicodedata
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.normpath(HERE+'/../..'); DATA=ROOT+'/data'; SRC=HERE+'/sources'; CACHE=HERE+'/cache'
@@ -18,7 +20,7 @@ for _n,_c in BOOKS:
     START.append([]); 
     for _x in _c: START[-1].append(_v); _v+=_x
 assert _v==31102
-ALIAS='''genesis gen ge|exodus exod ex|leviticus lev|numbers num numb|deuteronomy deut|joshua josh|judges judg|ruth|1 samuel 1 sam|2 samuel 2 sam|1 kings 1 kgs|2 kings 2 kgs|1 chronicles 1 chron 1 chr|2 chronicles 2 chron 2 chr|ezra|nehemiah neh|esther esth|job|psalms psalm ps pss psa|proverbs prov|ecclesiastes eccl eccles|song of solomon song of songs canticles cant s of sol s of s song solomon's song solomon’s song|isaiah isa|jeremiah jer|lamentations lam|ezekiel ezek eze|daniel dan|hosea hos|joel|amos|obadiah obad|jonah|micah mic|nahum nah|habakkuk hab|zephaniah zeph|haggai hag|zechariah zech|malachi mal|matthew matt mat|mark|luke|john|acts|romans rom|1 corinthians 1 cor|2 corinthians 2 cor|galatians gal|ephesians eph|philippians phil|colossians col|1 thessalonians 1 thess|2 thessalonians 2 thess|1 timothy 1 tim|2 timothy 2 tim|titus|philemon philem|hebrews heb|james jas|1 peter 1 pet|2 peter 2 pet|1 john|2 john|3 john|jude|revelation rev'''.split('|')
+ALIAS='''genesis gen ge|exodus exod ex|leviticus lev|numbers num numb|deuteronomy deut|joshua josh|judges judg|ruth|1 samuel 1 sam|2 samuel 2 sam|1 kings 1 kgs|2 kings 2 kgs|1 chronicles 1 chron 1 chr|2 chronicles 2 chron 2 chr|ezra|nehemiah neh|esther esth|job|psalms psalm ps pss psa|proverbs prov|ecclesiastes eccl eccles|song of solomon song of songs canticles cant s of sol s of s song solomon's song solomon’s song|isaiah isa|jeremiah jer|lamentations lam|ezekiel ezek eze|daniel dan|hosea hos|joel|amos|obadiah obad|jonah|micah mic|nahum nah|habakkuk hab|zephaniah zeph|haggai hag|zechariah zech|malachi mal|matthew matt mat|mark|luke|john jno|acts|romans rom|1 corinthians 1 cor|2 corinthians 2 cor|galatians gal|ephesians eph|philippians phil|colossians col|1 thessalonians 1 thess|2 thessalonians 2 thess|1 timothy 1 tim|2 timothy 2 tim|titus|philemon philem|hebrews heb|james jas|1 peter 1 pet|2 peter 2 pet|1 john|2 john|3 john|jude|revelation rev'''.split('|')
 NAME={}
 for _i,_a in enumerate(ALIAS):
     w=_a.split(); num=w[0] if w[0].isdigit() else ''
@@ -39,11 +41,22 @@ def rng(b,c0,v0,c1=None,v1=None):
     v1=v1 or v0
     if not(1<=v0<=ch[c0-1] and 1<=v1<=ch[c1-1]): return None
     r=[START[b][c0-1]+v0-1,START[b][c1-1]+v1-1]; return r if r[0]<=r[1] else None
+_R=r'(?-i:(?=[ivxlc])c?(?:x[lc]|l?x{0,3})(?:i[xv]|v?i{0,3}))(?<=[ivxlc])\b(?![’\'\-])' # a chapter in small Roman numerals, as the oldest books print it: “Isa. lxvi, 5”
+_old=re.compile(rf'((?-i:(?=[1-3A-Z])){BOOK}(?:(?:,?\s+chaps?\.?)?\s+|,\s+(?={_R}\s*,\s*\d)))({_R})(?:\s*[,.:]\s*(?=\d))?',re.I)
+_further=re.compile(rf'([;,]\s*)({_R})\s*[,.:]\s*(?=\d)',re.I)
+def roman(x):
+    n=[dict(i=1,v=5,x=10,l=50,c=100)[k] for k in x]; return sum(-a if any(b>a for b in n[i+1:]) else a for i,a in enumerate(n))
+def arabic(label):
+    """“Matt. vii, 6-12, 15; ix, 3” -> “Matt. 7:6-12, 15; 9:3”; a label without such a chapter stays as it is. “Jude v. 5” means the verse"""
+    one=lambda b:len(BOOKS[b][1])==1; verse=lambda m:m[2]=='v' and one(book_of(re.sub(r',?\s*chaps?\.?\s*$','',m[1],flags=re.I).strip(' ,')))
+    if not _old.search(label): return label
+    f=lambda m:(re.sub(r',\s+$',' ',m[1]) if m[0]!=m[1]+m[2] else m[0]) if verse(m) else re.sub(r',\s+$',' ',m[1])+f'{roman(m[2])}'+(':' if m[0]!=m[1]+m[2] else '')
+    return _further.sub(lambda m:f'{m[1]}{roman(m[2])}:',_old.sub(f,label))
 _tok=re.compile(rf'(?P<book>{BOOK})(?=\s*\d|\s*,?\s*(?:chapters?|chaps?\.?)\s*\d)|(?P<vs>\b(?:verses?|vers?\.|vs\.|vv?\.)\s*(?=\d))|(?P<chap>\b(?:chapters?|chaps?\.?)\s*(?=\d))|(?P<num>\d+)|(?P<sep>[:;,.\-–—])|(?P<and>\band\b)|(?P<junk>[^\s\d:;,.\-–—()\[\]“”]+)',re.I)
 def parse(label,ctx=None):
     """“Isa. 53:2; John 1:11, 12” -> (ranges, ctx, junk). ctx = [book, chapter, verse] of the last reference, so that “verse 5” and “28:10” can follow it.
     junk = words that are no part of a reference (R. V., margin, See). An impossible place gives None in ranges, never a guess."""
-    label=re.sub(r'\b(I{1,3})\s+(?=[A-Z][a-z])',lambda m:f'{len(m[1])} ',label); out=[]; junk=[]; b,c,v=(ctx or [None,None,None]); T=[(m.lastgroup,m.group()) for m in _tok.finditer(label)]; i=0; mode='chap' if b is None else 'any'; fresh=False
+    label=arabic(label); label=re.sub(r'\b(I{1,3})\s+(?=[A-Z][a-z])',lambda m:f'{len(m[1])} ',label); out=[]; junk=[]; b,c,v=(ctx or [None,None,None]); T=[(m.lastgroup,m.group()) for m in _tok.finditer(label)]; i=0; mode='chap' if b is None else 'any'; fresh=False
     nx=lambda k:T[k] if k<len(T) else ('',''); one=lambda b:b is not None and len(BOOKS[b][1])==1
     while i<len(T):
         k,s=T[i]
@@ -79,11 +92,13 @@ def clean(s):
     s=html.unescape(re.sub(r'<[^>]+>','',s)); s=unicodedata.normalize('NFC',s).replace('\u00a0',' ').replace('\u00ad','').replace('\ufeff','')
     s=re.sub(r'\s*--\s*|\s*—\s*','—',s); s=s.replace("'",'’'); s=re.sub(r'\.(?: \.){2,3}',lambda m:m[0].replace(' ',''),s); return re.sub(r'\s+',' ',s).strip()
 _n=r'\d+(?::\s?\d+)?(?:\s*(?:[-–]|to)\s*\d+(?::\d+)?)?'
+_cv=r'\d+:\s?\d+(?:\s*(?:[-–]|to)\s*\d+(?::\d+)?)?' # “Chap. 14:1” needs its verse: “Chap. 14” alone may be a chapter of any book
 _ed=r'(?:A\.\s?R\.\s?V\.|R\.\s?V\.|A\.\s?V\.|Rev\. Ver\.|(?:American )?Revised Version|marginal reading|margin\b)'
 _v=rf'(?:[,;]?\s*(?:{_ed}(?:,? {_ed})?|\({_ed}(?:,? {_ed})?\)))'
 _w=r'(?:(?:chapters?|verses?)\s+)?'
 _see=r'(?:\b(?:see|compare|read)\s+(?:also\s+)?)?'
-LABEL=re.compile(rf'{_see}(?:\b{BOOK}\s*{_w}{_n}|\b(?:Verses?|verses?|Chapters?|chapters?)\s+{_n}){_v}*(?:\s*(?:[;,]|,?\s*and\b)\s*(?:see\s+(?:also\s+)?)?(?:{BOOK}\s*)?{_w}{_n}{_v}*)*',re.I)
+LABEL=re.compile(rf'{_see}(?:\b{BOOK}\s*{_w}{_n}|\b{BOOK},?\s+chaps?\.\s+{_cv}|\b(?:Verses?|verses?|Chapters?|chapters?)\s+{_n}|\bchaps?\.\s+{_cv}){_v}*(?:\s*(?:[;,]|,?\s*and\b)\s*(?:see\s+(?:also\s+)?)?(?:{BOOK}\s*)?{_w}{_n}{_v}*)*'
+  rf'|{_see}(?-i:(?=[1-3A-Z]))\b{BOOK}(?:(?:,?\s+chaps?\.?)?\s+|,\s+(?={_R}\s*,\s*\d)){_R}(?:\s*[,.:]\s*{_n})?(?:\s*(?:[;,]|,?\s*and\b)\s*(?:(?:{BOOK}\s+)?{_R}\s*[,.:]\s*{_n}|{_n}))*',re.I)
 def ranges(label,ctx):
     """common.parse, with “7 to 12” read like “7–12” and the names of versions out of the way"""
     return parse(re.sub(_v,'',re.sub(r'(?<=\d)\s*to\s*(?=\d)','–',label)),ctx)
@@ -108,14 +123,22 @@ def detach(t,ctx=None,places={}):
     return out+t[at:],refs,ctx,doubts
 _ONE='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(); _TEN='twent thirt fort fift sixt sevent eight ninet'.split()
 ORDINAL={w:i+1 for i,w in enumerate(_ONE)}|{t+'ieth':20+10*i for i,t in enumerate(_TEN)}|{f'{t}y-{o}':21+10*i+j for i,t in enumerate(_TEN) for j,o in enumerate(_ONE[:9])}
-NAMED=re.compile(rf"\b({'|'.join(sorted(ORDINAL,key=len,reverse=True))}) (?:(psalm)\b|chapter of (?:the )?(?:(?:book|gospel|prophecy|epistle) (?:of|to|by) )?(?:the )?({BOOK})(?!\s*\d))",re.I)
+_ORD=r'(?:'+'|'.join(sorted(ORDINAL,key=len,reverse=True))+r'|\d{1,3}(?:st|nd|rd|th))'
+_SERIES=rf'{_ORD}(?:, {_ORD})*(?:,? and {_ORD})?'
+NAMED=re.compile(rf"(?<![\w-])(?:(one hundred and) )?({_SERIES}) (?:(psalms?)\b|chapters? of (?:the )?(?:(?:book|gospel|prophecy|epistle) (?:of|to|by) )?(?:the )?({BOOK})(?!\s*\d))",re.I)
 def named(t,refs):
-    """chapters named in words inside a sentence (“the eighth chapter of Daniel”, “the seventy-second psalm”) as references that stay in the text; refs = those found already"""
+    """Chapter names in the prose stay visible. A series is one link with several ranges."""
     new=[]
     for m in NAMED.finditer(t):
         if re.search(r'(?:hundred and|and) $',t[:m.start()],re.I) or any(n and p<m.end() and p+n>m.start() for p,n,_,_ in refs): continue
-        r=rng(18 if m[2] else book_of(m[3]),ORDINAL[m[1].lower()],None)
-        if r: new.append([m.start(),m.end()-m.start(),m[0],[r]])
+        b=18 if m[3] else book_of(m[4])
+        if b is None: continue
+        chapters=re.split(r',? and |, ',m[2].lower())
+        # "one hundred and twentieth and twenty-first psalms" means 120 and 121.
+        if m[1] and (b!=18 or any(x[0].isdigit() for x in chapters)): continue
+        nums=[int(x[:-2]) if x[0].isdigit() else ORDINAL[x] for x in chapters]
+        ranges=[rng(b,n+(100 if m[1] else 0),None) for n in nums]
+        if all(ranges): new.append([m.start(),len(m[0]),m[0],ranges])
     return sorted(refs+new,key=lambda x:x[0])
 def attach(t,refs):
     """the source text again: t with every removed label put back"""
@@ -132,19 +155,33 @@ def place(v):
             for c in range(len(START[b])-1,-1,-1):
                 if START[b][c]<=v: return f'{BOOKS[b][0]} {c+1}:{v-START[b][c]+1}'
 WORD=re.compile(r'[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[’\-][A-Za-zÀ-ÖØ-öø-ɏ]+)*') # a word of her books; as in the Bible, and with accented letters
+def fingerprints(books):
+    """Cache identity for the texts, including the order of words and their citations."""
+    import hashlib
+    return {k:hashlib.sha256(json.dumps(b,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+            for k,b in books.items()}
+def store(f,t):
+    """text into a file, packed if it is a .gz; the old file stays whole until the new one is complete"""
+    new=f+'.part'
+    try:
+        with gzip.open(new,'wt',encoding='utf8',compresslevel=5) if f.endswith('.gz') else open(new,'w',encoding='utf8') as o: o.write(t)
+        os.replace(new,f)
+    finally:
+        if os.path.exists(new): os.remove(new)
 def save(book):
     """checks the shape, writes cache/<ID>.json and prints one line of totals"""
     ids=('id','title','short','year','edition','source','chapters'); assert all(k in book for k in ids),[k for k in ids if k not in book]; P=words=cites=0; bad=[]
+    if 'parts' in book: X=[i for i,_ in book['parts']]; assert X[0]==0 and X==sorted(set(X)) and X[-1]<len(book['chapters']) and all(x for _,x in book['parts']),book['parts']
     for ch in book['chapters']:
         assert set(ch)=={'no','title','paras'} and ch['paras'],ch.get('title'); last=0
         for p in ch['paras']:
-            P+=1; t=p['t']; words+=len(WORD.findall(t)); assert t and t==re.sub(r'\s+',' ',t).strip(),t[:80]; assert '<' not in t and "'" not in t and '"' not in t,t[:200]; assert len(t)<60000
+            P+=1; t=p['t']; assert set(p)<={'pg','t','c','n','h'} and p.get('h','x').strip()==p.get('h','x')!='',(ch['title'],t[:60]); words+=len(WORD.findall(t)); assert t and t==re.sub(r'\s+',' ',t).strip(),t[:80]; assert '<' not in t and "'" not in t and '"' not in t,t[:200]; assert len(t)<60000
             if p['pg'] and p['pg']<last: bad.append(('page goes back',ch['title'],p['pg'],last))
             last=p['pg'] or last; q=-1
             for pos,n,label,R in p['c']:
                 cites+=1; assert pos>=q or pos==-1,('order',t[:60]); q=pos; assert pos<=len(t) and n>=0; assert not n or t[pos:pos+n]==label,(t[pos:pos+n],label); assert R and all(0<=a<=b<31102 for a,b in R),label
     for x in bad[:20]: print('CHECK',*x)
-    os.makedirs(CACHE,exist_ok=True); json.dump(book,open(f'{CACHE}/{book["id"]}.json','w',encoding='utf8'),ensure_ascii=False,indent=0)
+    os.makedirs(CACHE,exist_ok=True); store(f'{CACHE}/{book["id"]}.json',json.dumps(book,ensure_ascii=False,indent=0))
     print(f'{book["id"]}: {len(book["chapters"])} chapters, {P} paragraphs, {words} words, {cites} references, {len(bad)} page warnings')
 if __name__=='__main__':
     T=[('Isa. 53:2; John 1:11','Isaiah 53:2-Isaiah 53:2|John 1:11-John 1:11'),('Gen. 12:2, 3','Genesis 12:2-Genesis 12:2|Genesis 12:3-Genesis 12:3'),('Deut. 26:19; 28:10','Deuteronomy 26:19-Deuteronomy 26:19|Deuteronomy 28:10-Deuteronomy 28:10'),('1 Kings 17','1 Kings 17:1-1 Kings 17:24'),

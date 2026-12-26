@@ -134,7 +134,7 @@
   {"forms": "savor", "to": "savor", "re": "(?i)\\blost its <savor>|the <savor> of the divine love"},
   {"forms": "communicate communicated", "to": "communicate (share)", "re": "(?i)\\bwilling to <communicate>|no church <communicated> with me"},
   {"forms": "striking", "to": "strike", "re": "(?i)<striking> (directly at|john|a blow|sturdy)"},
-  {"forms": "fashion fashions", "to": "fashion", "re": "(?i)\\bto <fashion> (for|their|them|themselves|an|neatly|our)\\b|can <fashion>|conceive or <fashion>|no longer <fashion>|and <fashion> them|that <fashions?> (it|the flowers)|so to <fashion>"},
+  {"forms": "fashion fashions", "to": "fashion", "re": "(?i)mold me <fashion> me|\\bto <fashion> (for|their|them|themselves|an|neatly|our)\\b|can <fashion>|conceive or <fashion>|no longer <fashion>|and <fashion> (them|us|society)|they may <fashion> after|<fashions> those who|that <fashions?> (it|the flowers)|so to <fashion>|(mould|mold) and <fashion>|wisely <fashion>|not to <fashion> beauty|aspirations and <fashion>"},
   {"forms": "fashion fashions", "to": "fashion (manner)"},
   {"forms": "apprehended apprehend", "to": "apprehend (fear)", "re": "(?i)difficulties were <apprehended>|to them was <apprehended>|<apprehended> evils|dangers to be <apprehended>|they <apprehended> financial|<apprehend> little danger"},
   {"forms": "transport transported", "to": "transport (rapture)", "re": "(?i)<transport> of joy|<transported> with joy"},

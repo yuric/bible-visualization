@@ -1,19 +1,112 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. You need this folder only to change a text, a word group or a reference, or to add a book.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains ten books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
-| Step | Command (in this folder) | Writes |
+## The current books
+
+| ID | Book | Words | Bible reference records |
+|---|---|---|---|
+| PP | Patriarchs and Prophets | 267,354 | 907 |
+| PK | Prophets and Kings | 172,548 | 1,064 |
+| DA | The Desire of Ages | 281,473 | 850 |
+| AA | The Acts of the Apostles | 152,879 | 452 |
+| GC | The Great Controversy | 225,503 | 883 |
+| SC | Steps to Christ | 29,923 | 192 |
+| COL | Christ’s Object Lessons | 103,923 | 440 |
+| MH | The Ministry of Healing | 119,539 | 565 |
+| ED | Education | 75,212 | 438 |
+| CT | Counsels to Teachers, Parents, and Students | 138,725 | 259 |
+| Total | | 1,567,079 | 6,050 |
+
+These are the catalogue’s word totals before common words are left out of the search index. There are 15,457 paragraphs. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+
+## Rebuild an electronic text
+
+Run these commands from `tools/library/`. Fetch the source files identified in the first lines of the relevant script into `sources/<ID>/` before running it. The source credits and edition qualifications are in [THIRD-PARTY.md](../../THIRD-PARTY.md).
+
+| Books | Build command | Compare with source OCR |
 |---|---|---|
-| 1. Put the typed texts into `sources/<ID>/` | download by hand, see the first lines of each script and [THIRD-PARTY.md](../../THIRD-PARTY.md) | |
-| 2. Read them | `python3 pp.py`, `gc.py`, `ed.py`, `thml.py` | `cache/<ID>.json` |
-| 3. Check them | the same with `--check` | |
-| 4. Group the words | `python3 words.py` | `cache/words.json` |
-| 5. Pack | `python3 pack.py` | `data/library/` |
-| 6. Recount | `npm test` in the main folder | |
+| PP | `python3 pp.py` | `python3 pp.py --check` |
+| GC | `python3 gc.py` | `python3 gc.py --check` |
+| ED | `python3 ed.py` | `python3 ed.py --check` |
+| PK, DA, AA, SC | `python3 thml.py` | `python3 thml.py --check` |
 
-`sources/` and `cache/` are not in the repository.
+The scripts write `cache/<ID>.json`. Corrections to the typed texts are recorded with reasons in their scripts, including the tables named `MENDS`, `EARLY` and `NOTES`. A correction that no longer matches the expected text stops the run. The AA p. 566 reading follows the early printed “without merit”. A later electronic reading was not adopted without an eligible early printed witness.
 
-- **Texts**: every correction to a typed text stands in a table at the top of its script (`MENDS`, `EARLY`, `NOTES`), with the reason. A line that no longer fits exactly once stops the run, so no correction can be lost or applied twice.
-- **References**: "Matt. 5:3" is taken out of the sentence and linked to its verses. Verse numbers are checked against the real length of every chapter. Four references misprinted in the books keep their printed label and lead to the verse whose words are quoted; `pack.py` lists them.
-- **Words**: see [words/README.md](words/README.md).
-- **Files**: `index.json` is the catalogue. The name of each book file holds a sum of its content, so browsers may keep it for good.
+## Prepare one scan transcription
+
+The three new books, MH, COL and CT, use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
+
+Work on one book at a time. First identify the exact edition and inspect its title, copyright and printer’s leaves. Record whether the scan is a dated printing, an undated copy of an early setting, or a later comparison witness. The selected scans have download addresses and OCR checksums in `scan/archive-inputs.json`. For a new book, record the archive metadata in `sources/<ID>/sources.json` before running `start`. An old copyright notice alone does not date a printing. Include only text traced to an eligible early edition. Exclude later editorial additions.
+
+For a book with an existing `scans/<ID>.json`, run the following from `tools/library/scan/`, replacing `MH` with its id. Starting a new book uses `python3 -I scan.py start ID "Title" "Short title" YEAR` to create initial settings, which still need review.
+
+```bash
+python3 -I scan.py fetch MH
+python3 -I scan.py read MH
+python3 -I scan.py merge MH
+python3 -I scan.py build MH
+python3 -I scan.py check MH
+python3 -I scan.py alone MH
+python3 -I scan.py whole MH
+python3 -I scan.py sample MH 40
+```
+
+`read` and `merge` use several processes. `JOBS=4` limits their concurrency. `alone` compares the result with the primary scan alone when a second scan is available. CT has only one scan witness. Multiple OCR readings of one copy do not provide independent printed evidence, and two scans can photograph the same copy.
+
+Review every work-list item against the page image. Put decisions in `scans/<ID>.json`, or use `python3 -I scan.py answer ID answers.txt`, then rebuild and rerun the checks. Never edit `cache_scan/<ID>.json` by hand. Read the whole text for sense, inspect the whole-book report and compare a fresh sample with the printed pages. Check page coverage and paragraph boundaries as well as words and punctuation. A clean sample is useful evidence but cannot establish that the whole text is error-free.
+
+Keep a copy of the accepted output and compare it with a second build made from the same inputs and settings. The text, paragraph boundaries, references and notes should agree. Review any difference before accepting the book.
+
+When the text and its selection are ready, run this from `tools/library/` to copy that one book into `cache/`.
+
+```bash
+python3 -I scan/accept.py MH
+```
+
+Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
+
+## Map, pack and verify
+
+Run these commands from `tools/library/` after accepting the single book being added.
+
+```bash
+python3 words.py
+python3 words.py new MH
+python3 words.py amb MH
+python3 words.py sample MH
+python3 words.py refs MH
+```
+
+Resolve new spellings and doubtful senses, inspect the references against the quotations and printed labels, and rerun the word build. The [word guide](words/README.md) explains the rule files and how to compare a mapping before and after a change. Check changes to existing books as well as the new one.
+
+```bash
+python3 pack.py
+python3 -I scan/test_scan.py
+```
+
+Then run the project checks from the repository root.
+
+```bash
+npm test
+npm run build
+```
+
+The scanner tests use local fixtures without PDFs, OCR engines or network access. They need Python, NumPy and Pillow. The JavaScript suite independently recounts words, checks references and notes, and checks library loading and indexing. Its browser checks need `playwright-core`, and its original-language source comparison needs the download described in [tools/index](../index/README.md). Check the output for skipped tests. Review the resulting book in the page before proceeding to another book.
+
+`pack.py` writes the catalogue and book files in `data/library/`. Each book filename contains a content hash. `sources/`, `cache_scan/` and `cache/` are working inputs and are not committed with the packed library.
+
+## Printed references and editorial choices
+
+A printed reference label stays visible even when its link is corrected to the verse whose words are quoted. Seven packed link records represent six printed labels with such corrections. The Genesis label occupies two records because its target crosses a chapter boundary.
+
+| Book and printed page | Printed label | Linked verses |
+|---|---|---|
+| PP 47 | Gen. 2:1–3 and 1:31 | Genesis 1:31–2:1 and 2:2–3 |
+| PP 520 | John 17:20 | John 13:35 |
+| MH 101 | Ps. 105:23 | Psalm 105:2 and 105:3 |
+| MH 287 | Matt. 5:42, 43 | Matthew 25:42 and 25:43 |
+| ED 68 | Prov. 8:8 | Proverbs 8:18 |
+| CT 282 | Matt. 11:28 | Matthew 11:29 |
+
+The source credits describe remaining OCR uncertainties and the limits of each witness. Spelling and punctuation are normalized in places, and a few documented plain misprints are corrected. Historical citations in GC and source notes in CT are displayed separately from the word map. The project’s bracketed expansions of repeated GC citations are editorial additions.

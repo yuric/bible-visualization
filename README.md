@@ -9,28 +9,30 @@ The whole Bible as a galaxy you can search. Every verse is a star, 31,102 in all
 ## What it does
 
 - **Search** a word, a phrase ("son of man") or a reference ("John 3:16").
-- **See the counts**: how many times, in how many verses, book by book. Choose a book to light it up.
+- **See the counts.** See how many times, in how many verses, book by book. Choose a book to light it up.
 - **Zoom** from the whole Bible to a book, a chapter, a verse and its words.
-- **Follow a word**: choose any word inside a verse and lines run out to everywhere it appears.
-- **Cross the Testaments**: links from Old Testament verses to New, and 32 passages that Christians read as foretelling Jesus.
-- **Look underneath**: the Hebrew and Greek words behind each English one, related words, and words that often share a verse.
-- **Read in Hebrew or Greek**: switch at the top, choose a word in the original, and map that exact word in all its spellings, or one spelling alone. Hebrew covers the Old Testament with its few Aramaic passages, Greek the New.
-- **Choose the books**: the Old Testament, the New Testament and seven books by Ellen G. White, each on or off. Every search, count and line follows the choice. The Bible alone is on when the page is opened for the first time.
-- **See where she cites the Bible**: 4,785 references in her books are linked to their verses, and each verse lists the places that cite it.
-- **See whom she quotes**: the 371 notes in *The Great Controversy* that name a historical source stand under their paragraphs.
-- **Two shapes**: Milky Way, one galaxy whose four arms are Law, History, Poetry and Prophets, and the New Testament; or Separate galaxies, one for each Testament and each added book.
+- **Follow a word.** Choose any word inside a verse and lines run out to everywhere it appears.
+- **Cross the Testaments.** See links from Old Testament verses to New, and 32 passages that Christians read as foretelling Jesus.
+- **Look underneath.** See the Hebrew and Greek words behind each English one, related words, and words that often share a verse.
+- **Read in Hebrew or Greek.** Switch at the top, choose a word in the original, and map that exact word in all its spellings, or one spelling alone. Hebrew covers the Old Testament with its few Aramaic passages, Greek the New.
+- **Choose the books.** Choose the Old Testament, the New Testament and ten books by Ellen G. White, each on or off. The books stand in three groups, Conflict of the Ages, Life With Christ, and Health and Education. Open a group to choose its books or use its switch to choose the whole group. Use “Only the Bible” to switch off the added books, or “Everything” to select every source. Every search, count and line follows the choice. The Bible alone is on when the page is opened for the first time.
+- **See where she cites the Bible.** 6,050 references in her books are linked to their verses, and each verse lists the places that cite it.
+- **See whom she quotes.** Read the 371 notes in *The Great Controversy* beneath the passages they document. *Counsels to Teachers* also includes 35 notes identifying sources and publication dates.
+- **Two shapes.** Milky Way gathers the sources into one galaxy. The Separate galaxies view gives each Testament and each added book a galaxy of its own.
 
 ![John 3:16 in Greek, with lines to the verses linked to it](docs/greek.jpg)
 
-The Bible is one HTML file, laid out for phones and computers. The added books are separate files in `books/` beside it, loaded when they are turned on, so they need the page to come from a web server; `EMBED=1 npm run build` puts everything into the one file instead. It needs WebGL 2 and a browser from 2023 or later (Safari 16.4). It was tested in Chrome and in Safari's engine, on a Mac and at phone sizes.
+Addresses keep the chosen books and search. Whole groups can use their group id, such as `#twin-ot.nt.coa.sc-love`. `#all--love` opens everything with a search for love, and `#all-` opens everything without a search. Bare `#all` searches for the word “all”, and `#all-love` searches the Bible for the phrase “all love”. Older addresses that name books one by one still work.
+
+The Bible is one HTML file, laid out for phones and computers. The added books are separate files in `books/` beside it, loaded when they are turned on, so they need the page to come from a web server. `EMBED=1 npm run build` puts everything into the one file instead. It needs WebGL 2 and a browser from 2023 or later (Safari 16.4). It was tested in Chrome and in Safari's engine, on a Mac and at phone sizes.
 
 ## How words are counted
 
-Inflected spellings count together: "sin" includes sins, sinned and sinning, while "sinner" is its own word. Names are kept apart from ordinary words that look the same, such as Job and job. Function words like "the" and "and" are left out. Verse links are reader-voted cross-references, and stronger links have more votes.
+Inflected spellings count together. "Sin" includes sins, sinned and sinning, while "sinner" is its own word. Names are kept apart from ordinary words that look the same, such as Job and job. Function words like "the" and "and" are left out. Verse links are reader-voted cross-references, and stronger links have more votes.
 
 In Hebrew and Greek a word is its dictionary entry, identified by its Strong's number. The number of times an English word matches an original one comes from the translation tables of the Berean Standard Bible. Where translators added a word that has no single counterpart, the page says so.
 
-In Ellen White's books the same groups of spellings are used, so that a search for "love" finds loved and loveth in both. Where her English gives a word another sense than the Bible translation does, her uses are counted under their own word: "suffer" meaning allow is kept apart from "suffer" meaning feel pain. Her counts include the Bible words she quotes. Titles, mottoes, margin headings, notes and prefaces are not counted.
+In Ellen White's books the same groups of spellings are used, so that a search for "love" finds loved and loveth in both. Where her English gives a word another sense than the Bible translation does, her uses are counted under their own word. "Suffer" meaning allow is kept apart from "suffer" meaning feel pain. Her counts include the Bible words she quotes. The ten books contain 1,567,079 words in 15,457 paragraphs before common words are left out of the search index. Titles, mottoes, margin headings, notes and publishers’ prefaces are not counted. The 35 source credits in *Counsels to Teachers, Parents, and Students* are shown as notes beside the text and are not part of its word map.
 
 The grouping of spellings, the dictionary forms and the short meanings were written with AI models and checked against the tables by script. They are a study aid, not a lexicon. If you find a mistake, please open an issue.
 
@@ -42,7 +44,7 @@ You need Node.js.
 npm run build
 ```
 
-This writes `dist/index.html` and `dist/books/`. To deploy to Cloudflare, sign in with the [cf CLI](https://developers.cloudflare.com/cf/get-started/) first:
+This writes `dist/index.html` and `dist/books/`. To deploy to Cloudflare, first sign in with the [cf CLI](https://developers.cloudflare.com/cf/get-started/).
 
 ```bash
 npm run deploy
@@ -50,11 +52,11 @@ npm run deploy
 
 | Folder | What is in it |
 |---|---|
-| `src/` | The page: 3D scene (`engine.js`), English index (`words.js`), Hebrew and Greek index (`original.js`), added books (`library.js`), interface (`ui.js`) |
+| `src/` | The page with its 3D scene (`engine.js`), English index (`words.js`), Hebrew and Greek index (`original.js`), added books (`library.js`), interface (`ui.js`) |
 | `data/` | Texts, verse links and word indexes, ready to use |
 | `tools/` | The build script, and `tools/index/`, which makes `data/` from the sources, and [`tools/library/`](tools/library/README.md), which makes the added books |
-| `tests/` | An independent recount of every word, and a test of the page in a browser: `npm test`. The browser part needs `playwright-core` and is skipped without it. The Hebrew and Greek part needs a download, see [tools/index](tools/index/README.md) |
+| `tests/` | An independent recount of every word, and a test of the page in a browser through `npm test`. The browser part needs `playwright-core` and is skipped without it. The Hebrew and Greek part needs a download, see [tools/index](tools/index/README.md) |
 
 ## Sources
 
-English text, and the Hebrew, Aramaic and Greek words behind it: [Berean Standard Bible](https://berean.bible/), public domain. Cross-references: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY. The words of Ellen G. White's books are those of printings from before 1931, free of copyright in the United States. This project is not made by or tied to the Ellen G. White Estate or the Seventh-day Adventist Church. See [THIRD-PARTY.md](THIRD-PARTY.md).
+English text, and the Hebrew, Aramaic and Greek words behind it, come from the public-domain [Berean Standard Bible](https://berean.bible/). Cross-references come from [OpenBible.info](https://www.openbible.info/labs/cross-references/) under CC BY. Ellen G. White’s books follow identified editions published before 1931, whose text is in the public domain in the United States. Some comparison scans are later printings, and a copyright year alone does not date a printing. The [source credits](THIRD-PARTY.md) identify the evidence and the limits of the comparison. This project is not made by or tied to the Ellen G. White Estate or the Seventh-day Adventist Church.

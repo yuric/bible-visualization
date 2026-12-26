@@ -18,13 +18,15 @@ const { ok, same, finish, LIB, VOLS, FAM, N, D, S, HERS, make, uses, stars, fmt,
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'bible-galaxy-')), index = path.join(out, 'index.html'); process.on('exit', () => fs.rmSync(out, { recursive: true, force: true }));
 execFileSync(process.execPath, [path.join(root, 'tools/build.mjs'), path.join(root, 'data'), index], { env: { ...process.env, EMBED: '' } });
 { const s = fs.readFileSync(index, 'utf8'), q = s.replace('patience = 25000', 'patience = 4000'); if (!ok('the loader has a time limit', s !== q)) finish(''); fs.writeFileSync(index, q); }
-/* rules(name of the file) -> { stall: half of it, then silence | code: an answer of the server | cut: half of it | wait: milliseconds } */
+/* rules(name of the file) -> { stall: half of it, then silence | code: an answer of the server | cut: half of it | gate: a promise | wait: milliseconds } */
 async function serve(rules = () => null) {
   const log = [], srv = http.createServer(async (q, r) => {
     const f = q.url === '/' ? '/index.html' : decodeURIComponent(q.url.split('?')[0]), book = f.startsWith('/books/'), R = book && rules(path.basename(f)) || {}; if (book) log.push(path.basename(f)); let b; try { b = fs.readFileSync(path.join(out, path.normalize(f))); } catch { r.writeHead(404); return r.end(); }
-    if (R.wait) await new Promise(z => setTimeout(z, R.wait)); if (R.code) { r.writeHead(R.code); return r.end(); } const half = b.subarray(0, b.length >> 1); r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream', 'content-length': R.cut ? half.length : b.length }); if (R.stall) r.write(half); else r.end(R.cut ? half : b); });
+    if (R.gate) await R.gate; if (R.wait) await new Promise(z => setTimeout(z, R.wait)); if (R.code) { r.writeHead(R.code); return r.end(); } const half = b.subarray(0, b.length >> 1); r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream', 'content-length': R.cut ? half.length : b.length }); if (R.stall) r.write(half); else r.end(R.cut ? half : b); });
   await new Promise(z => srv.listen(0, '127.0.0.1', z)); return { url: `http://127.0.0.1:${srv.address().port}/`, log, close: () => { srv.closeAllConnections(); srv.close(); } };
 }
+/* Release both texts from the test only once the reader has made a choice. */
+function gate() { let release; const gate = new Promise(r => { release = r; }); return { gate, release }; }
 const browser = await chromium.launch({ executablePath: exe, headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--enable-unsafe-swiftshader', '--hide-scrollbars', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] });
 const wait = ms => new Promise(z => setTimeout(z, ms)), good = await serve(), T = 60000;
 /* a page at an address: what it shows, what it says, and every error it reports */
@@ -33,13 +35,21 @@ async function open(hash = '', { site = good, w = 1440, h = 900, touch = false, 
   p.on('pageerror', e => errs.push(e.stack?.slice(0, 300) || e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   await p.goto(site.url + hash); await p.waitForFunction(() => window.__galaxy, null, { timeout: T });
   const q = { p, ctx, errs, name: hash || 'the first page', idle: async (ms = 350) => { await p.waitForFunction(() => !__galaxy.busy.size, null, { timeout: T }); await wait(ms); }, text: async (e = '#body') => flat(await p.evaluate(e => document.querySelector(e)?.innerText || '', e)).replace(/\s*\n\s*/g, '\n').trim(), toast: async () => flat(await p.evaluate(() => { const t = document.querySelector('#toast'); return t && t.classList.contains('v') ? t.textContent : ''; })), hash: () => p.evaluate(() => location.hash),
-    st: () => p.evaluate(() => { const { st, on, S, lang } = __galaxy; return { view: st.view, word: st.w?.name ?? '', verse: st.verse, book: st.book, at: st.at, side: st.side, org: st.org, on: on.join(), sky: S.sources.join(), shape: S.shape, lang }; }), go: h => p.evaluate(h => { location.hash = h; }, h), set: L => p.evaluate(L => { __galaxy.setOn(L); }, L), turn: async s => { await p.click(`[data-src="${s}"]`); }, shelf: async on => { if (await p.isVisible('#shelf') !== on) await p.click(on ? '#books' : '[data-done]'); },
+    st: () => p.evaluate(() => { const { st, on, S, lang } = __galaxy; return { view: st.view, word: st.w?.name ?? '', verse: st.verse, book: st.book, at: st.at, side: st.side, org: st.org, on: on.join(), sky: S.sources.join(), shape: S.shape, lang }; }), go: h => p.evaluate(h => { location.hash = h; }, h), set: L => p.evaluate(L => { __galaxy.setOn(L); }, L), turn: async s => { const sw = p.locator(`[data-src="${s}"]`); if (!await sw.isVisible()) await p.locator(`.collection:has([data-src="${s}"]) [data-fold]`).click(); await sw.click(); }, shelf: async on => { if (await p.isVisible('#shelf') !== on) await p.click(on ? '#books' : '[data-done]'); },
     done: async () => { same(`${q.name}: no errors on the page`, errs, []); await ctx.close(); } }; return q;
 }
 const ids = L => L.map(s => S[s].id).join('.'), title = s => S[s].n, small = HERS.slice().sort((a, b) => LIB.vols[a - 2].bytes - LIB.vols[b - 2].bytes), [s1, s2, s3 = s2] = small, file = s => LIB.vols[s - 2].file, vol = s => LIB.vols[s - 2], chapter = (s, c) => D.verseStart[D.chapStart[s + 64] + c], head = h => FAM.findIndex(f => f.h === h), both = [0, 1];
 /* a word of the smallest volume that nothing in the Bible resembles, nor the next volume */
 const rare = FAM.findIndex((f, k) => /^[a-z]{6,}$/.test(f.h) && uses(k, [s1]) > 1 && !uses(k, [0, 1, s2]) && !FAM.some((g, j) => j !== k && uses(j, both) && [g.h, ...g.f].some(x => x.toLowerCase().startsWith(f.h.slice(0, 5))))), word = FAM[rare]?.h; if (!word) throw new Error('no word to try');
 const total = (k, L) => `${fmt(uses(k, L))} ${uses(k, L) === 1 ? 'time' : 'times'}`, reach = (k, L) => { const v = stars(k, L.filter(s => s < 2)), p = stars(k, L.filter(s => s > 1)), n = (x, w) => `${fmt(x)} ${w}${x === 1 ? '' : 's'}`; return `${total(k, L)} in ${[v && n(v, 'verse'), p && n(p, 'paragraph')].filter(Boolean).join(' and ')}`; };
+
+/* Printed references and note numbers can split even the first line. Check the entire paragraph, with the text the printed links put in its midst. */
+function paragraphText(s, star) {
+  const v = VOLS[s - 2], p = star - S[s].from, inserts = v.c.filter(c => c[0] === p && c[1] >= 0).map(([, at, len, label, , right]) => [at, len, right || label]);
+  (v.n || []).filter(n => n[0] === p).forEach(([, at], i) => inserts.push([at, 0, String(i + 1)]));
+  let t = textOf(star); for (const [at, n, text] of inserts.sort((a, b) => a[0] - b[0]).reverse()) t = t.slice(0, at) + text + t.slice(at + n);
+  return flat(t.replace(/ \/ /g, ' ')).replace(/\s/g, '');
+}
 
 const parts = {
   /* 1. with only the Bible on: today's page, and nothing of the library is asked for */
@@ -49,15 +59,136 @@ const parts = {
     await many(L, async ([h, view, re, shape, lang]) => { const q = await open(h, { site }); await wait(600); const s = await q.st(); same(`${q.name}: page, shape, text`, [s.view, s.shape, s.lang, s.on, s.sky], [view, shape, lang, '0,1', '0,1']); const x = await q.text(); ok(`${q.name}: what it says`, re.test(x), x.slice(0, 160)); same(`${q.name}: the address stays`, await q.hash(), h); same(`${q.name}: no message`, await q.toast(), ''); await q.done(); });
     same('no file of the library is asked for', site.log, []); site.close();
   },
+  /* A group or “all” on its own can still be a Bible search. A shared selection can expand, a remembered one cannot. */
+  async groups() {
+    const site = await serve(), q = await open('#all', { site }), { p } = q;
+    for (const term of ['all', 'life', 'health', 'church', 'story', 'early']) {
+      await q.go('#' + term); await wait(120); same(`#${term}: no volumes`, (await q.st()).on, '0,1');
+    }
+    same('no library downloads for ordinary words', site.log, []);
+    await q.go('#twin-love'); await p.waitForFunction(() => __galaxy.st.w?.head === 'love'); await q.shelf(true);
+    const groups = (LIB.groups || []).filter(g => LIB.vols.some(v => v.g === g.id)), g = groups.find(g => HERS.filter(s => vol(s).g === g.id).length > 1);
+    const total = LIB.vols.reduce((a, v) => a + v.bytes, LIB.words.bytes);
+    if (total > 5e6) ok('Everything gives its size before loading', (await q.text('[data-quick=all]')).includes(`${+(total / 1e6).toFixed(1)} MB`));
+    if (g) {
+      same('group names and order', await p.locator('[data-fold] span').allTextContents(), groups.map(g => g.n));
+      const L = HERS.filter(s => vol(s).g === g.id), i = groups.indexOf(g), fold = p.locator(`[data-fold="${i}"]`), all = p.locator(`[data-many="${i}"]`), state = () => all.getAttribute('aria-checked');
+      same('group starts off', await state(), 'false'); await q.turn(L[0]); await fold.click();
+      same('closed group shows the partial selection', [await state(), await fold.getAttribute('aria-expanded'), await fold.locator('small').textContent()], ['mixed', 'false', `1 of ${L.length}`]);
+      await p.fill('#shelf .find', title(L[1])); ok('search reveals a hidden title', await p.isVisible(`[data-src="${L[1]}"]`));
+      await p.fill('#shelf .find', S[L[1]].id);
+      same('an exact book abbreviation takes priority', await p.locator('#shelf .src:visible').evaluateAll(A => A.map(e => +e.dataset.row)), [L[1]]);
+      await p.fill('#shelf .find', 'zyxzyx'); ok('a failed search says so', await p.isVisible('#shelf .none')); await p.fill('#shelf .find', '');
+      same('clearing restores the fold', await fold.getAttribute('aria-expanded'), 'false');
+      await all.click(); await q.idle(); const A = [...both, ...L], hash = `#twin-ot.nt.${g.id}-love`;
+      same('all in a group, short address, exact saved choice', [await state(), (await q.st()).on, await q.hash(), await p.evaluate(() => localStorage.getItem('galaxy-books'))], ['true', A.join(), hash, ids(A)]);
+      await all.click(); same('one click turns them off', (await q.st()).on, '0,1'); await q.shelf(false);
+      await q.go(hash); await p.waitForFunction(n => __galaxy.on.length === n, A.length); same('group in a link expands', (await q.st()).on, A.join());
+      await q.set(L); await q.shelf(true); await all.click(); same('even a whole group cannot leave an empty sky', (await q.st()).on, L.join());
+    }
+    await p.click('[data-quick=all]'); await q.idle(); await q.shelf(false);
+    same('Everything has a short address', await q.hash(), '#twin-all--love');
+    const r = await open('#all--love'); await r.idle();
+    same('all includes the Bible and every volume', [(await r.st()).on, (await r.st()).word], [S.map((_, i) => i).join(), 'Love']);
+    if (HERS.length > 8) {
+      await r.p.click('#show-vols'); same('Show all leads to every volume', await r.p.locator('.browse .row.ew').count(), HERS.length);
+      same('Show all follows the shelf', await r.p.locator('.browse .grp.section').allTextContents(), groups.map(g => g.n)); await r.shelf(false);
+      const more = r.p.locator('#panel [data-all="2"]'); if (await more.count()) await more.click();
+      same('groups with this word, once each', await r.p.locator('#panel .grp.section').allTextContents(), groups.filter(g => HERS.some(s => vol(s).g === g.id && uses(head('love'), [s]))).map(g => g.n));
+    }
+    await r.p.click('#clear'); same('all without a query is unambiguous', await r.hash(), '#all-');
+    await r.p.reload(); await r.p.waitForFunction(() => window.__galaxy); await r.idle();
+    same('that address opens every source with no query', [(await r.st()).on, (await r.st()).view], [S.map((_, i) => i).join(), 'home']);
+    await r.done(); await q.done(); site.close();
+  },
+  /* A hyphen in a Bible phrase does not select a group. Double hyphens after a group are explicit. */
+  async routes() {
+    const site = await serve(), q = await open('#all-things', { site }), { p } = q;
+    const at = async h => { await q.go(h); await wait(120); await q.idle(100); };
+    for (const [h, count] of [['#all-things', 82], ['#all-the-earth', 65], ['#all-nations', 21], ['#all-love', 2]]) {
+      if (h !== '#all-things') await at(h);
+      same(`${h} stays a Bible phrase`, await p.evaluate(() => [__galaxy.on.join(), __galaxy.st.w?.phrase, __galaxy.st.w?.total]), ['0,1', true, count]);
+    }
+    for (const h of ['#life-everlasting', '#health-and-strength', '#church-of-god']) { await at(h); same(`${h} only searches the Bible`, (await q.st()).on, '0,1'); }
+    same('no book files for Bible phrases', site.log, []);
+    await at(`#milkyway-ot.nt.${S[s1].id}-love`); same('a new address keeps its shape when a book arrives', (await q.st()).shape, 'milkyway');
+    await at('#twin-love'); same('the requested shape holds when the book goes away', (await q.st()).shape, 'twin');
+    const g = LIB.groups?.find(g => g.id === 'life');
+    if (g) {
+      await at(`#${g.id}--love`); same('standalone group and query', [(await q.st()).on, (await q.st()).word], [HERS.filter(s => vol(s).g === g.id).join(), 'Love']);
+    }
+    await at('#all--things'); same('all plus a word', [(await q.st()).on, (await q.st()).word], [S.map((_, i) => i).join(), 'Thing']);
+    await at('#all-'); same('a source-only hash clears the old search', [(await q.st()).view, await p.inputValue('#q'), await q.hash()], ['home', '', '#all-']);
+    await at('#twin-all--love'); await at(`#twin-all--${S[s1].id}.1.1`); same('a paragraph link with all sources', (await q.st()).view, 'verse');
+    await at('#twin-all--love'); same('a link to the current word returns to its word page', [(await q.st()).view, (await q.st()).word], ['word', 'Love']);
+    await q.done(); site.close();
+  },
+  /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
+  async pending() {
+    const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;
+    const a = gate(), b = gate(), site = await serve(f => f === file(wanted) ? a : f === file(other) ? b : null), q = await open('', { site });
+    try {
+      await q.go(`#${ids([0, 1, wanted, other])}-${S[wanted].id}.1.1`);
+      await q.p.waitForFunction(() => __galaxy.st.view === 'verse' && __galaxy.busy.size === 2);
+      await q.shelf(true); await q.turn(wanted);
+      const hash = await q.hash(); same('turning off the pending paragraph goes home', [(await q.st()).view, (await q.st()).on], ['home', `0,1,${other}`]);
+      a.release(); await q.p.waitForFunction(s => __galaxy.EN.has(s), wanted); b.release(); await q.idle(450);
+      const st = await q.st(), keep = [0, 1, other];
+      same('a late download cannot reopen a dismissed paragraph or save it again', [st.view, st.on, st.sky, await q.hash(), await q.p.evaluate(() => localStorage.getItem('galaxy-books'))], ['home', keep.join(), keep.join(), hash, ids(keep)]);
+    } finally { a.release(); b.release(); await q.done(); site.close(); }
+  },
+  /* A zero is a count. While words are still being counted, keep the open list usable. */
+  async drawer() {
+    if (HERS.length <= 8) return;
+    const s = HERS[0], hold = gate(), site = await serve(f => f === file(s) ? hold : null), q = await open('#love', { site }), { p } = q;
+    try {
+      await q.set([...both, ...HERS]); await p.click('#show-vols');
+      const pending = `.browse [data-book="${s + 64}"] b`, chosen = HERS[1] + 64;
+      await p.focus(`.browse [data-book="${chosen}"]`); same('pending volume is marked as loading', await q.text(pending), 'Loading');
+      hold.release(); await q.idle();
+      same('the count replaces loading without moving focus', [await q.text(pending), await p.evaluate(() => +document.activeElement.dataset.book)], [fmt(uses(head('love'), [s])), chosen]);
+    } finally { hold.release(); await q.done(); site.close(); }
+  },
+  /* Headings belong above the text, without being counted. A page number can recur in several booklets. */
+  async headings() {
+    const s = HERS.find(s => VOLS[s - 2].h?.length), part = HERS.find(s => vol(s).pt?.length);
+    if (s == null && part == null) return;
+    const q = await open('#' + ids([...both, ...new Set([s, part].filter(Boolean))])), { p } = q; await q.idle();
+    if (s != null) {
+      const [i, h] = VOLS[s - 2].h[0], v = S[s].from + i;
+      await p.evaluate(v => __galaxy.goVerse(v), v);
+      same('printed subheading above the paragraph', await p.locator('.subhead + .read').count(), 1);
+      same('subheading and unaltered text', await p.evaluate(v => [document.querySelector('.subhead').textContent, __galaxy.EN.text(v)], v), [h, textOf(v)]);
+      await p.evaluate(([b, at]) => __galaxy.goBook(b, false, false, { at }), [s + 64, D.chapOf[v]]);
+      same('subheading in the chapter', await p.locator(`[data-verse="${v}"] .subhead`).textContent(), h);
+    }
+    if (part != null) {
+      const v = vol(part), pages = new Map(); for (const [i, pg] of VOLS[part - 2].pg.entries()) {
+        const name = v.pt.filter(([c]) => chapter(part, c) <= S[part].from + i).at(-1)?.[1];
+        if (pg && name) (pages.get(pg) || pages.set(pg, new Set()).get(pg)).add(name);
+      }
+      const found = [...pages].find(([, L]) => L.size > 1);
+      if (found) {
+        const [pg, L] = found; await p.fill('#q', `${v.id} p ${pg}`);
+        const t = await q.text('#sug'); for (const name of L) ok(`page ${pg} names ${name}`, t.includes(`${name}, page ${pg}`), t.slice(0, 200));
+      }
+    }
+    await q.done();
+  },
   /* 2. every view opened by its address: chapter, paragraph, word, in every volume */
   async address() {
     const rnd = random(5), q = await open(`#${S[s1].id}.1`); await q.idle(); same('a volume in the address is on beside the Bible', (await q.st()).on, `0,1,${s1}`); same('and is not remembered', await q.p.evaluate(() => localStorage.getItem('galaxy-books')), null);
     for (const s of HERS) { const V = vol(s), b = s + 64, C = V.c.map((n, c) => [n, c, V.ct[c][0]]).filter(x => x[0]);
       for (const [n, c, no] of [C[0], C[C.length - 1], C[Math.floor(rnd() * C.length)]]) { const id = `#${S[s].id}.${no || 'intro'}`, k = 1 + Math.floor(rnd() * n), star = chapter(s, c) + k - 1; await q.go(`${id}.${k}`); await q.idle(150); await q.p.waitForFunction(v => __galaxy.st.verse === v, star, { timeout: 4000 }).catch(() => {}); const st = await q.st(); same(`${id}.${k}: the paragraph`, [st.view, st.verse, st.book], ['verse', star, b]);
-        const x = await q.text(), page = VOLS[s - 2].pg[star - S[s].from]; ok(`${id}.${k}: its book, chapter, page and words`, x.includes(`Ellen G. White, ${flat(V.t)}`) && x.includes(flat(V.ct[c][1])) && (!page || new RegExp(`[Pp]age ${page} ${V.pn ? 'in the numbering used today' : 'of the'}`).test(x)) && x.replace(/\s/g, '').includes(textOf(star).replace(/ \/ /g, ' ').replace(/\s/g, '').slice(0, 60)), x.slice(0, 260));
+        const x = await q.text(), page = VOLS[s - 2].pg[star - S[s].from]; ok(`${id}.${k}: its book, chapter, page and words`, x.includes(`Ellen G. White, ${flat(V.t)}`) && x.includes(flat(V.ct[c][1])) && (!page || new RegExp(`[Pp]age ${page} ${V.pn ? 'in the numbering used today' : 'of the'}`).test(x)) && x.replace(/\s/g, '').includes(paragraphText(s, star)), x.slice(0, 260));
         await q.go(id); await q.p.waitForFunction(b => __galaxy.st.view === 'book' && __galaxy.st.book === b, b, { timeout: 4000 }).catch(() => {}); const s2 = await q.st(); same(`${id}: the chapter`, [s2.view, s2.book, s2.at], ['book', b, V.c.length > 1 ? D.chapStart[b] + c : s2.at]); } }
     for (const s of HERS) { const M = VOLS[s - 2].n; if (!M) continue; const c0 = S[s].from, of = p => M.filter(x => x[0] === p), p = M.map(x => x[0]).reduce((a, b) => of(b).length > of(a).length ? b : a), star = c0 + p, c = D.chapOf[star]; await q.go(`#${S[s].id}.${vol(s).ct[c - D.chapStart[s + 64]][0] || 'intro'}.${star - D.verseStart[c] + 1}`); await q.p.waitForFunction(v => __galaxy.st.verse === v, star, { timeout: 4000 }).catch(() => {}); await wait(200);
       same(`${S[s].id}: the sources named in a paragraph, in their order, each with its number`, await q.p.evaluate(() => [[...document.querySelectorAll('.fns li')].map(x => x.textContent), [...document.querySelectorAll('.read sup.fn')].map(x => +x.textContent)]), [of(p).map(x => x[2]), of(p).map((_, i) => i + 1)]); }
+    const unknown = HERS.find(s => VOLS[s - 2].pg.includes(0));
+    if (unknown != null) {
+      const v = S[unknown].from + VOLS[unknown - 2].pg.indexOf(0); await q.p.evaluate(v => __galaxy.goVerse(v), v);
+      const line = await q.p.evaluate(v => __galaxy.ref(v), v); ok('an unknown page has no page zero', !/\b(?:page|p\.)\s*0\b/i.test(line + ' ' + await q.text('#body .sub')), line);
+    }
     const V = vol(s1), last = Math.max(...V.ct.map(c => +c[0] || 0)), n1 = V.c[V.ct.findIndex(c => c[0] === '1')], miss = [[`#${S[s1].id}.${last + 1}.1`, `has no chapter ${last + 1}`], [`#${S[s1].id}.1.${n1 + 1}`, `has ${n1} paragraph`]]; for (const [h, say] of miss) { await q.go(h); await wait(500); ok(`${h}: says what is not there`, (await q.toast()).includes(say) && (await q.st()).book === s1 + 64, await q.toast()); } await q.done();
     const r = await open(`#twin-${ids([0, 1, s1, s2])}-grace`); await r.idle(); same('a word with sources', [(await r.st()).on, (await r.text()).split('\n').slice(0, 2)], [`0,1,${s1},${s2}`, ['Grace', reach(head('grace'), [0, 1, s1, s2])]]); await r.done();
     const x = await open(`#${ids([0, 1, s1])}.qqq-grace`); await x.idle(); same('an id that nobody knows is passed over', [(await x.st()).on, (await x.st()).word], [`0,1,${s1}`, 'Grace']); await x.done();

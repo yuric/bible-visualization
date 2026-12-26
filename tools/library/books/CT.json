@@ -1,0 +1,31 @@
+{
+"about": "Holds in Counsels to Teachers, Parents, and Students (CT) only, where lines are nearly always lines of work or study, and subjects are what one studies.",
+"split": [
+  {"forms": "ever", "to": "ever (always)", "re": "(?i)will not <ever> be threshing"},
+  {"forms": "ring", "to": "ring (group)", "re": "(?i)drawn into the <ring>"},
+  {"forms": "patient", "to": "patient", "re": "(?i)the <patient> ones"},
+  {"forms": "one", "to": "", "re": "(?i)the <one> altogether lovely|choosing associates is <one> which|<one> seeks the company"},
+  {"forms": "one", "to": "one", "re": "(?i)for <one> to discourage another|a help <one> to the other|issuing <one> upon another"},
+  {"forms": "another", "to": "", "re": "(?i)issuing one upon <another>"},
+  {"forms": "line lines", "to": "line (kind of work)", "re": "(?i)<lines?>", "not": "(?i)<line> upon|upon <line>|<line> of distinction|hold the <lines>|<lines> of control|<lines> were soon|get in <line> with"},
+  {"forms": "subjects", "to": "subject (topic)", "re": "(?i)<subjects>", "not": "(?i)and <subjects> of his kingdom|(her|about his) <subjects>"}
+],
+"token": [
+  [3, 1, "One", 2, "one", "wise to do evil. <One> class contemplate the character"],
+  [5, 7, "one", 1, "", "“Why,” <one> says, “what is the need"],
+  [18, 5, "one", 1, "", "have a Helper, <one> infinitely stronger than we"],
+  [26, 16, "one", 1, "", "such teachers need <one> to teach them"],
+  [26, 28, "one", 1, "", "the teacher chosen. The <one> placed in charge"],
+  [27, 31, "One", 1, "", "reference to the school. <One> in authority was in the assembly"],
+  [28, 12, "one", 1, "", "impressively that which <one> knows, is of especial"],
+  [31, 13, "one", 1, "", "when the <one> offering prayer bows"],
+  [39, 14, "one", 2, "one", "The latter. If <one> must be neglected, let it"],
+  [40, 1, "one", 1, "", "inestimable blessing, and <one> more closely related"],
+  [42, 24, "one", 2, "one", "bestows one gift upon <one>, and another gift"],
+  [42, 35, "one", 1, "", "sorely tried <one> say, “Though He"],
+  [47, 6, "One", 2, "", "believe the truth. <One> was seated at the instrument"],
+  [57, 2, "one", 1, "", "I saw <one> holding in his hand"],
+  [58, 3, "one", 1, "one", "expended simply upon <one>, enabling him"],
+  [75, 1, "One", 1, "one", "help each other. <One> institution will give influence"]
+]
+}

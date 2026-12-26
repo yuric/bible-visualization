@@ -98,7 +98,7 @@
   {"forms": "winning", "to": "winning (charming)", "re": "(?i)(sweet|tender|gentle|favor the|knowledge and) <winning>|<winning> power"},
   {"forms": "inviting", "to": "inviting (attractive)", "re": "(?i)easy and <inviting>|seems <inviting>|time <inviting> and"},
   {"forms": "play", "to": "play (drama)", "re": "(?i)actors in a <play>"},
-  {"forms": "reserve reserved", "to": "reserve (restraint)", "re": "(?i)was far more <reserved>|(studied|strange|sacred|pride and) <reserve>"},
+  {"forms": "reserve reserved", "to": "reserve (restraint)", "re": "(?i)was far more <reserved>|(studied|strange|sacred|pride and) <reserve>(?! to be placed)"},
   {"forms": "standing", "to": "standing (reputation)", "re": "(?i)(regular|religious|high|good) <standing>|(their|our) <standing> (among|before)( |$)|the <standing> of the school"},
   {"forms": "trusts", "to": "trust (company)", "re": "(?i)mammoth <trusts>"},
   {"forms": "grace", "to": "grace (title)", "re": "(?i)submission to your <grace>"},
@@ -111,7 +111,7 @@
   {"forms": "penned", "to": "pen (for writing)", "re": "(?i)ever <penned>"},
   {"forms": "re-formation", "to": "reformation", "re": "(?i)(wrought|for his) <re-formation>"},
   {"forms": "another", "to": "one", "re": "(?i)not build and <another>|not plant and <another>"},
-  {"forms": "only", "to": "only (sole)", "raw": "(?i)\\b(the Bible|word of God|God[’]s word|and faith|by faith|commonplace matters),? <only>|(?-i:Here) <only> (do|is|can)|it is Christ <only>|before God <only>|help that God <only>", "not": "<only> through"}
+  {"forms": "only", "to": "only (sole)", "raw": "(?i)\\b(the Bible|word of God|God[’]s word|and faith|by faith|commonplace matters),? <only>|(?-i:Here) <only> (do|is|can)|it is Christ <only>|before God <only>|help that God <only>|study of books <only>,|commonplace subjects <only>\\.|directed by one man <only>,|education <only> is wholesome|Satan <only> is able|those sentiments <only> that|not in name <only>,", "not": "<only> through"}
 ],
 "related": [
   ["object", "purpose"],

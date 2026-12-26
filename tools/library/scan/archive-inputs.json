@@ -1,0 +1,38 @@
+{
+  "MH": {
+    "ministryofhealin00whitrich": {
+      "pdf": "https://archive.org/download/ministryofhealin00whitrich/ministryofhealin00whitrich.pdf",
+      "xml": "https://archive.org/download/ministryofhealin00whitrich/ministryofhealin00whitrich_djvu.xml",
+      "bytes": 11590836,
+      "sha256": "0a4ec6cff37be9ff2535764b4ff2bff9903d89170e294c57c356a9573482988a"
+    },
+    "ministryofhealin01whit": {
+      "pdf": "https://archive.org/download/ministryofhealin01whit/ministryofhealin01whit.pdf",
+      "xml": "https://archive.org/download/ministryofhealin01whit/ministryofhealin01whit_djvu.xml",
+      "bytes": 11566507,
+      "sha256": "7e71ad06b665f04d7ea1e7b94a4cfab8dd39363b82ddf9ef2a3c68829baa084f"
+    }
+  },
+  "COL": {
+    "christsobjectles00whit_0": {
+      "pdf": "https://archive.org/download/christsobjectles00whit_0/christsobjectles00whit_0.pdf",
+      "xml": "https://archive.org/download/christsobjectles00whit_0/christsobjectles00whit_0_djvu.xml",
+      "bytes": 9642413,
+      "sha256": "fd7043394f82b77e8cc99e87dca3639820cc168582c0d2ec4f28707daa4ee651"
+    },
+    "christsobjectles00whitrich": {
+      "pdf": "https://archive.org/download/christsobjectles00whitrich/christsobjectles00whitrich.pdf",
+      "xml": "https://archive.org/download/christsobjectles00whitrich/christsobjectles00whitrich_djvu.xml",
+      "bytes": 9485799,
+      "sha256": "aefbc5d7305eb0c3c90c413bf6e34237c910aeda29a77198fafe41d41c3c4ec9"
+    }
+  },
+  "CT": {
+    "counselstoteache00whit": {
+      "pdf": "https://archive.org/download/counselstoteache00whit/counselstoteache00whit.pdf",
+      "xml": "https://archive.org/download/counselstoteache00whit/counselstoteache00whit_djvu.xml",
+      "bytes": 12202313,
+      "sha256": "82677ead51964e203a5cf4e04a5e4fe7e5d7a94260bf6366dc61bab1b95e474f"
+    }
+  }
+}

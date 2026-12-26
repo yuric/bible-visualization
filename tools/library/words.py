@@ -21,9 +21,11 @@ Options: --with FILE   read one more rule file, a trial that is not in words/ ye
          -f HEAD   only places counted in this family ("-" = not counted)                 -w N   words of context (default 9)
 """
 import sys,json,gzip,collections,glob,os,re,random,math
+from array import array
+from functools import lru_cache
 sys.dont_write_bytecode=True
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.normpath(HERE+'/../index')]
-from common import WORD,DATA,CACHE
+from common import WORD,DATA,CACHE,fingerprints,store
 from guess import cands
 _a,sys.argv=sys.argv,sys.argv[:1]; import english as E; sys.argv=_a      # the Bible's builder: its STOP list and its rules for related words
 CONF=HERE+'/words/confirmed.json'
@@ -138,7 +140,7 @@ class Index:
                     if '-' in w and S.key(w) is None:
                         q=m.start(); parts=w.split('-')
                         for j,x in enumerate(parts): L.append((x,j>0,j<len(parts)-1,q)); q+=len(x)+1
-                    else: L.append((w,False,False,m.start()))
+                    else: L.append((sys.intern(w),False,False,m.start()))
                 out.append(L)
     def hyphen(S,w):
         """a hyphenated word that is in no table: corner-stone is cornerstone; co-operate and self-pity are one word too; all others fall apart into their parts"""
@@ -155,7 +157,7 @@ class Index:
         st=collections.defaultdict(lambda:[0,0]) # lower case, capital
         for id,P in S.tok.items():
             for L in P:
-                for w,*_ in L:
+                for w,_,_,_ in L:
                     if S.key(w) is None:
                         s=strip(w); l=s.lower()
                         if len(s)<2 or re.fullmatch(r'[IVXLC]+|[ivxlc]+',s) or l in S.plain: S.T.setdefault(l,'')
@@ -174,10 +176,8 @@ class Index:
         def show(k): w,a,b,_=L[k]; return ('-' if a else '')+w+('-' if b else '')
         return ' '.join(show(k) for k in range(max(0,j-n),j))+' <'+L[j][0]+'> '+' '.join(show(k) for k in range(j+1,min(len(L),j+n+1)))
     def raw(S,t,L,j,n=60): w,_,_,q=L[j]; return t[max(0,q-n):q]+'<'+w+'>'+t[q+len(w):q+len(w)+n]
-    def pick(S,D,raw,t,L,j):
+    def pick(S,rs,raw,t,L,j):
         """the split rule that decides this word, or None: the later file before the earlier one, inside a file the first rule that fits"""
-        s=strip(raw); l=s.lower(); rs=[r for r in (D.get(s,[]) if s!=l else [])+D.get(l,[]) if 'dead' not in r]
-        if not rs: return None
         c=S.ctx(L,j); x=None; ok=[]
         for r in rs:
             if r['re'] is not None and not r['re'].search(c): continue
@@ -188,25 +188,51 @@ class Index:
         if not ok: return None
         last=max(r['file'] for r in ok); w=min((r for r in ok if r['file']==last),key=lambda r:r['n'])
         for r in ok:
-            if r['file']!=last and r['to']!=w['to']: S.R.say('CONFLICT, later file wins',f"split {l}: {r['file']} says {r['to']!r}, {last} says {w['to']!r}")
+            if r['file']!=last and r['to']!=w['to']: S.R.say('CONFLICT, later file wins',f"split {strip(raw).lower()}: {r['file']} says {r['to']!r}, {last} says {w['to']!r}")
         w['hit']+=1; return w
     def assign(S):
         R=S.R; S.fam={}; S.why={}; S.used=collections.Counter()
         for id,P in S.tok.items():
             t=S.para[id]; b=R.book.get(id) or dict(form={},split={},token=[]); F=S.fam[id]=[]; Y=S.why[id]=[]
+            # Most occurrences of a spelling follow one table entry. Resolve the
+            # applicable rules once per spelling, still running each matching
+            # rule at every occurrence so conflicts and hit counts are retained.
+            def rules(table, exact, lower):
+                entries = (table.get(exact, []) if exact != lower else []) + table.get(lower, [])
+                return [rule for rule in entries if 'dead' not in rule]
+
+            entries = {}
             for i,L in enumerate(P):
                 f=[]; y=[]
                 for j,(w,_,_,q) in enumerate(L):
-                    k=S.key(w); h=S.T.get(k) or ''; why='table'; S.used[k]+=1
-                    r=S.pick(R.split,w,t[i],L,j)
-                    if r: h=r['to']; why='rule'
-                    if b['form']:
-                        s=strip(w); s=s if s in b['form'] else s.lower()
-                        if s in b['form']: h=b['form'][s][0]; why='book'; S.used[id,s]+=1
-                    r=S.pick(b['split'],w,t[i],L,j) if b['split'] else None
-                    if r: h=r['to']; why='book rule'
+                    if w not in entries:
+                        exact = strip(w)
+                        lower = exact.lower()
+                        k = S.key(w)
+                        local = exact if exact in b['form'] else lower
+                        entries[w] = (k, S.T.get(k) or '', rules(R.split, exact, lower),
+                                      local if local in b['form'] else None,
+                                      rules(b['split'], exact, lower))
+                    k, h, shared_rules, local, book_rules = entries[w]
+                    S.used[k] += 1
+                    why = 'table'
+                    if shared_rules:
+                        r = S.pick(shared_rules,w,t[i],L,j)
+                        if r: h=r['to']; why='rule'
+                    if local is not None:
+                        h=b['form'][local][0]; why='book'; S.used[id,local]+=1
+                    if book_rules:
+                        r = S.pick(book_rules,w,t[i],L,j)
+                        if r: h=r['to']; why='book rule'
                     f.append(h); y.append(why)
                 F.append(f); Y.append(y)
+            # Inline verse numbers still appear on the page. The book title in
+            # “John 3:16” is not another mention of John by the author.
+            for i,p in enumerate(p for ch in S.B[id]['chapters'] for p in ch['paras']):
+                for at,n,label,_ in p['c']:
+                    if not n or not re.search(r'\d+:\d+',label): continue
+                    for j,(_,_,_,q) in enumerate(P[i]):
+                        if at<=q<at+n: F[i][j]=''; Y[i][j]='citation'
             seen={}
             for c,p,w,n,h,x,f in b['token']:
                 d=f'{id} {c}.{p} {w} > {h or "not counted"} ({f})'
@@ -229,7 +255,11 @@ class Index:
         def around(i,j,k=4): L=T[i]; a=max(0,j-k); b=min(len(L)-1,j+k); t=S.para[id][i]; return t[L[a][3]:L[j][3]]+'<'+L[j][0]+'>'+t[L[j][3]+len(L[j][0]):L[b][3]+len(L[b][0])]
         if not x: return 'it needs the words around it as sixth entry'+(', for this place: '+json.dumps(around(at,J[n-1]),ensure_ascii=False) if 0<n<=len(J) else '')
         a,b=x.split('<',1); m,b=b.split('>',1); a,m,b=flat(a),flat(m),flat(b); need=a+m+b; hit=[]
+        # Every matching paragraph contains its longest required word, even
+        # when a hyphenated spelling is tokenized into several parts.
+        anchor = max(need, key=len)
         for i,L in enumerate(T):
+            if anchor not in S.para[id][i].lower(): continue
             W_=[]; J_=[]
             for j,y in enumerate(L):
                 for z in y[0].lower().split('-'): W_.append(z); J_.append(j)
@@ -261,12 +291,15 @@ class Index:
     # ---- the published form: a spelling table with the fewest exceptions, and the exceptions
     def publish(S):
         n=collections.Counter(); use=collections.defaultdict(collections.Counter); S.by={}
+        S.family_forms=collections.defaultdict(collections.Counter)
         for id,F in S.fam.items():
             c=S.by[id]=collections.Counter()
             for f,L in zip(F,S.tok[id]):
                 for h,x in zip(f,L):
                     use[S.key(x[0])][h]+=1
-                    if h: c[h]+=1
+                    if h:
+                        c[h]+=1
+                        S.family_forms[h][fold(x[0])]+=1
             n.update(c)
         S.total=n; new=sorted((h for h in n if h not in S.BH),key=lambda h:(-n[h],h)); S.num={**S.BH,**{h:len(S.BH)+i for i,h in enumerate(new)}}; S.newh=new
         pub=dict(S.bform); stop=[]; add=collections.defaultdict(list); ff=collections.defaultdict(list)
@@ -356,17 +389,35 @@ class Index:
         return '\n'.join(L)+'\n'
 
 # ====================================================================== reading tools
+@lru_cache(maxsize=65536)
+def fold(w):
+    return strip(w).lower()
+
 def obvious(w,h):
     s=strip(w).lower(); b=h.lower(); return b==s or b in cands(s)
 def place(X,id,i): c,p=X.where[id][i]; return f'{id} {c}.{p}'
 def line(X,id,i,j,n=9):
     t=X.para[id][i]; L=X.tok[id][i]; a=L[max(0,j-n)][3]; k=min(len(L)-1,j+n); q=L[j][3]; w=L[j][0]; return f'{t[a:q]}<{w}>{t[q+len(w):L[k][3]+len(L[k][0])]}'
 def places(X,forms,ids):
+    # amb, ask and ok look up one spelling at a time. Build its book index
+    # once instead of rereading millions of tokens for each ambiguity.
     F={f.lower() for f in forms}
+    if not hasattr(X,'positions'): X.positions={}
     for id in ids:
-        for i,L in enumerate(X.tok[id]):
-            for j,x in enumerate(L):
-                if strip(x[0]).lower() in F: yield id,i,j
+        if len(F)==1:
+            if id not in X.positions:
+                P=X.positions[id]=collections.defaultdict(lambda: array('I'))
+                for i,L in enumerate(X.tok[id]):
+                    for j,x in enumerate(L):
+                        slots=P[fold(x[0])]
+                        slots.append(i)
+                        slots.append(j)
+            slots=iter(X.positions[id].get(next(iter(F)),()))
+            for i,j in zip(slots,slots): yield id,i,j
+        else:
+            for i,L in enumerate(X.tok[id]):
+                for j,x in enumerate(L):
+                    if strip(x[0]).lower() in F: yield id,i,j
 def spread(L,n,seed): return [L[k] for k in sorted(random.Random(seed).sample(range(len(L)),n))] if n and len(L)>n else L
 def senses(X):
     """spellings (lower case) that can mean more than one family: {form: {headwords, '' = not counted}}"""
@@ -381,30 +432,30 @@ def senses(X):
         l=k.lower()
         if k!=l and l in X.T and X.T[l]!=h: out[l]|={h,X.T[l]}
     return {s:v for s,v in out.items() if len(v)>1}
-def doubt(X,form):
+def doubt(X,form,book=None):
     """for each place of a spelling: how well its neighbours fit the chosen sense (low = look here). Learned from the chosen senses themselves; each place is judged by all the others."""
-    P=list(places(X,[form],X.tok)); feat={}; cnt=collections.defaultdict(collections.Counter); tot=collections.Counter()
-    for id,i,j in P:
+    feat={}; cnt=collections.defaultdict(collections.Counter); tot=collections.Counter()
+    for id,i,j in places(X,[form],X.tok):
         L=X.tok[id][i]; f={(d,L[j+d][0].lower()) for d in(-2,-1,1,2) if 0<=j+d<len(L)}|{('n',L[k][0].lower()) for k in range(max(0,j-5),min(len(L),j+6)) if k!=j and L[k][0].lower() not in E.STOP}
-        feat[id,i,j]=f; h=X.fam[id][i][j]; tot[h]+=1
+        if book is None or id==book: feat[id,i,j]=f
+        h=X.fam[id][i][j]; tot[h]+=1
         for x in f: cnt[h][x]+=1
-    out={}
+    out={}; nplaces=sum(tot.values())
     for p,f in feat.items():
         h=X.fam[p[0]][p[1]][p[2]]; sc={}
-        for s in tot: own=s==h; N=tot[s]-own; sc[s]=math.log(max(N,.3)/len(P))+sum(math.log((cnt[s][x]-own+.2)/(N+1)) for x in f)
+        for s in tot: own=s==h; N=tot[s]-own; sc[s]=math.log(max(N,.3)/nplaces)+math.fsum(math.log((cnt[s][x]-own+.2)/(N+1)) for x in f)
         out[p]=sc[h]-max([v for s,v in sc.items() if s!=h] or [sc[h]-99])
     return out
 def bible(form,n=3,seed=7):
     """the Bible's own places of a spelling: {headword or '-': [(verse, text with the word marked), …]}"""
-    W=json.loads(gzip.open(DATA+'/words.gz').read()); T={s:i for i,f in enumerate(W['fam']) for s in f['f']}; o=W['over']; ov={(o[i],o[i+1]):o[i+2] for i in range(0,len(o),3)}; out=collections.defaultdict(list)
-    for v,t in enumerate(gzip.open(DATA+'/text.gz').read().decode().split('\n')):
+    fam,look,ov,verses=bible_text(); out=collections.defaultdict(list)
+    for v,t in enumerate(verses):
         if form.lower() not in t.lower(): continue
         k=0
-        look=lambda x:next((T[y] for y in (strip(x),strip(x).lower(),title(strip(x))) if y in T),-1)
         for m in re.finditer(r'[A-Za-z]+(?:[’\-][A-Za-z]+)*',t):
             w=m.group(); q=m.start()
             for x in ([w] if '-' not in w or look(w)>=0 else w.split('-')):
-                if strip(x).lower()==form.lower(): f=ov.get((v,k),look(x)); out[W['fam'][f]['h'] if f>=0 else '-'].append((ref(v),t[max(0,q-60):q]+'<'+x+'>'+t[q+len(x):q+len(x)+50]))
+                if strip(x).lower()==form.lower(): f=ov.get((v,k),look(x)); out[fam[f]['h'] if f>=0 else '-'].append((ref(v),t[max(0,q-60):q]+'<'+x+'>'+t[q+len(x):q+len(x)+50]))
                 q+=len(x)+1; k+=1
     return out
 def ref(v):
@@ -433,28 +484,52 @@ def moved(X):
 def signature(X,id,form): return ' '.join(f'{h or "-"}:{n}' for h,n in sorted(collections.Counter(X.fam[i][a][b] for i,a,b in places(X,[form],[id])).items()))
 
 ONE={}
-def few(X,id,most,n=0):
-    """the Bible's places of its rare families beside this book's, to see whether both mean the same"""
-    W=json.loads(gzip.open(DATA+'/words.gz').read()); T={s:i for i,f in enumerate(W['fam']) for s in f['f']}; o=W['over']; ov={(o[i],o[i+1]):o[i+2] for i in range(0,len(o),3)}; B=collections.defaultdict(list)
-    look=lambda x:next((T[y] for y in (strip(x),strip(x).lower(),title(strip(x))) if y in T),-1)
-    for v,t in enumerate(gzip.open(DATA+'/text.gz').read().decode('utf8').split('\n')):
+@lru_cache(maxsize=1)
+def bible_text():
+    """The Bible spelling table and verse text are shared by a batch of reviews."""
+    W=json.loads(gzip.open(DATA+'/words.gz').read())
+    table={s:i for i,f in enumerate(W['fam']) for s in f['f']}
+    o=W['over']
+    overrides={(o[i],o[i+1]):o[i+2] for i in range(0,len(o),3)}
+    @lru_cache(maxsize=65536)
+    def look(raw):
+        w=strip(raw)
+        return next((table[x] for x in (w,w.lower(),title(w)) if x in table),-1)
+    verses=gzip.open(DATA+'/text.gz').read().decode('utf8').split('\n')
+    return W['fam'],look,overrides,verses
+
+@lru_cache(maxsize=1)
+def bible_examples():
+    """Count every occurrence but keep only the two examples printed by few."""
+    fam,look,ov,verses=bible_text()
+    counts=collections.Counter(); examples=collections.defaultdict(list)
+    for v,t in enumerate(verses):
         k=0
         for m in re.finditer(r'[A-Za-z]+(?:[’\-][A-Za-z]+)*',t):
             w=m.group(); q=m.start()
             for x in ([w] if '-' not in w or look(w)>=0 else w.split('-')):
                 f=ov.get((v,k),look(x))
-                if f>=0: B[W['fam'][f]['h']].append(t[max(0,q-28):q]+'<'+x+'>'+t[q+len(x):q+len(x)+22])
+                if f>=0:
+                    h=fam[f]['h']
+                    if counts[h]<2: examples[h].append(t[max(0,q-28):q]+'<'+x+'>'+t[q+len(x):q+len(x)+22])
+                    counts[h]+=1
                 q+=len(x)+1; k+=1
+    return counts,examples
+
+def few(X,id,most,n=0):
+    """the Bible's places of its rare families beside this book's, to see whether both mean the same"""
+    counts,examples=bible_examples()
+    rare={h for h in X.by[id] if h in X.BH and 0<counts[h]<=most and not X.bfam[X.BH[h]]['p']}
     here={}
     for i,F in enumerate(X.fam[id]):
         for j,h in enumerate(F):
-            if h in X.BH: here.setdefault(h,[]).append((i,j))
+            if h in rare and (n or h not in here): here.setdefault(h,[]).append((i,j))
     for h in sorted(here,key=str.lower):
-        if 0<len(B[h])<=most and not X.bfam[X.BH[h]]['p']: yield f'{h} {len(B[h])}/{X.by[id][h]} | '+' | '.join(B[h][:2])+' || '+' | '.join(f'{place(X,id,i)} {line(X,id,i,j,4)}' for i,j in (spread(here[h],n,7) if n else here[h][:1]))
+        yield f'{h} {counts[h]}/{X.by[id][h]} | '+' | '.join(examples[h])+' || '+' | '.join(f'{place(X,id,i)} {line(X,id,i,j,4)}' for i,j in spread(here[h],n,7))
 def sis(X,id,heads,n,s):
     """places in the plain family of a headword that has sisters "(…)", where the spelling has one sense only and so is not in `amb`"""
     A=senses(X); S=collections.defaultdict(set); G=collections.defaultdict(list)
-    for h in [*X.BH,*(h for F in X.fam.values() for L in F for h in L if h)]:
+    for h in X.num:
         if h.endswith(')') and ' (' in h: S[h.split(' (')[0]].add(h)
     for i,(L,F) in enumerate(zip(X.tok[id],X.fam[id])):
         for j,h in enumerate(F):
@@ -499,7 +574,8 @@ def main(a):
         if bad: pass
         elif extra: print('trial: cache/words.json is left as it is')
         else:
-            json.dump(X.out,open(CACHE+'/words.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); open(CACHE+'/words_report.txt','w',encoding='utf8').write(X.report())
+            store(CACHE+'/words.json',json.dumps(dict(X.out,inputs=fingerprints(X.B)),ensure_ascii=False,separators=(',',':')))
+            store(CACHE+'/words_report.txt',X.report())
         out=X.report().split('\n== never decided')[0].split('\n'); out=out[:next((i for i,x in enumerate(out) if x.startswith('== note')),len(out))]
         if bad: print('\n'.join(out)+f'\nSTOPPED: {bad} decisions made by hand do not hold for the present texts (see above). Nothing was written, cache/words.json is the old one.'); sys.exit(1)
     elif cmd=='show':
@@ -519,9 +595,7 @@ def main(a):
     elif cmd=='family':
         w=' '.join(a[1:])
         for h in [x for x in X.num if x==w] or [x for x in X.num if x.split(' (')[0].lower()==w.lower()]:
-            c=collections.Counter()
-            for b,F in X.fam.items():
-                for f,L in zip(F,X.tok[b]): c.update(strip(x[0]).lower() for g,x in zip(f,L) if g==h)
+            c=X.family_forms.get(h,collections.Counter())
             out+=[f'{h}  ({"the Bible" if h in X.BH else "new, "+X.R.new[h]}{", name" if (X.bfam[X.BH[h]]["p"] if h in X.BH else X.R.p.get(h)) else ""})  number {X.num[h]}',f'  in the books {X.total[h]}: '+' '.join(f'{b} {X.by[b][h]}' for b in X.by if X.by[b][h]),'  spellings: '+', '.join(f'{k} {n}' for k,n in c.most_common())]
             if h in X.BH: f=X.bfam[X.BH[h]]; out.append('  in the Bible: '+', '.join(f['f']+['('+x+')' for x in f.get('fo',[])])+'; linked: '+', '.join(X.bfam[i]['h'] for i in f.get('r',[])))
             out.append('  linked here: '+', '.join(X.rel.get(h,[])))
@@ -553,8 +627,8 @@ def main(a):
         A=senses(X); C=conf()['amb'].get(id,{}); forms=[x.lower() for x in a[1:] if x!=id]; here=collections.Counter(strip(x[0]).lower() for L in X.tok[id] for x in L); m=0
         for s in sorted(forms or [s for s in A if here[s]]):
             if s not in A: out.append(f'{s}: one sense only, {here[s]} places'); continue
-            if not forms and C.get(s)==signature(X,id,s): continue
-            D=doubt(X,s); G=collections.defaultdict(list); m+=1
+            if not forms and s in C and C[s]==signature(X,id,s): continue
+            D=doubt(X,s,id); G=collections.defaultdict(list); m+=1
             for p in places(X,[s],[id]): G[X.fam[id][p[1]][p[2]]].append(p)
             out.append(f'\n## {s} ({here[s]}); senses: '+', '.join(sorted(h or 'not counted' for h in A[s])))
             for h,P in sorted(G.items(),key=lambda x:(len(x[1]),x[0])):

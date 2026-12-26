@@ -1,9 +1,9 @@
-/* The loader of her books (src/library.js), without a browser: right files, damaged files, files of another version, a line that goes quiet, a server that has unpacked them, and that a failure can be tried again. */
+/* The loader of her books (src/library.js), without a browser: right files, damaged files, files of another version, a line that goes quiet, a server that has unpacked them, and that a failure can be tried again.   node tests/library-loader.mjs [SOURCE_DIR DATA_DIR] */
 import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), L = path.join(R, 'data/library'), LIB = JSON.parse(fs.readFileSync(path.join(L, 'index.json'), 'utf8')), J = JSON.parse(fs.readFileSync(path.join(R, 'data/data.json'), 'utf8'));
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), [, , SOURCE = path.join(R, 'src'), DATA = path.join(R, 'data')] = process.argv, L = path.join(DATA, 'library'), LIB = JSON.parse(fs.readFileSync(path.join(L, 'index.json'), 'utf8')), J = JSON.parse(fs.readFileSync(path.join(DATA, 'data.json'), 'utf8'));
 const doc = { els: {}, getElementById: id => doc.els[id] || null }, loc = { protocol: 'https:' }; let serve, asks = [];
 const fetchFake = async (url, { signal, cache } = {}) => { asks.push(url); return serve(url, signal, cache); };
-const { createLoader, createLayout } = new Function('document', 'location', 'fetch', fs.readFileSync(path.join(R, 'src/library.js'), 'utf8') + ';return { createLoader, createLayout }')(doc, loc, fetchFake);
+const { createLoader, createLayout } = new Function('document', 'location', 'fetch', fs.readFileSync(path.join(SOURCE, 'library.js'), 'utf8') + ';return { createLoader, createLayout }')(doc, loc, fetchFake);
 let n = 0, bad = 0; const ok = (x, what) => { n++; if (!x) { bad++; console.log('WRONG', what); } };
 const read = f => fs.readFileSync(path.join(L, path.basename(f))), body = (parts, signal, hang) => new Response(new ReadableStream({ start(c) { for (const p of parts) c.enqueue(new Uint8Array(p)); if (hang) signal?.addEventListener('abort', () => c.error(new DOMException('stopped', 'AbortError'))); else c.close(); } }));
 const kind = p => p.then(() => 'fine', e => e.kind), good = (u, s) => body([read(u)], s), small = LIB.vols.reduce((a, b) => a.bytes < b.bytes ? a : b).id, other = LIB.vols.find(v => v.id !== small).id, file = id => LIB.vols.find(v => v.id === id).file;

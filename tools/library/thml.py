@@ -386,7 +386,7 @@ MENDS=dict(
 # word shown here was printed in the United States before 1931. Read against SC: the printing of 1908 (that of 1898 agrees at each place); DA: 1898 and 1900; AA: 1911; PK: 1917.
 # In: words, their order, figures, references. Not in: spelling, words written as one or with a hyphen, capitals, points; there the text stays as ccel.org has it.
 # A reference that only the later printing gives is taken out. Kept against the early printing, as plain misprints of it that were put right later: DA 84 p. 803 “they give Him a piece”
-# (gave), DA 23 p. 234 “Luke 21:31, 34, 39” (36), AA 55 p. 566 “cannot be given without merit” (with merit), PK 54 p. 646 “Futhermore”.
+# (gave), DA 23 p. 234 “Luke 21:31, 34, 39” (36), PK 54 p. 646 “Futhermore”.
 EARLY=dict(
  SC=[
   ('My Father has so loved','My Father hath so loved','p. 14'),('attain, and cried out','attain, and he cried out','p. 19'),('Acts 2:37, 38. At','Acts 2:38. At','p. 23'),('which many may err','which many err','p. 26'),
@@ -426,6 +426,7 @@ EARLY=dict(
   ('for us He lives. “Wherefore He is able also to save them to the uttermost that come unto God by Him, seeing He ever liveth to make intercession for them.” Heb. 7:25.','for us He lives. “Wherefore He is able also to save them to the uttermost that come unto God by Him, seeing He ever liveth to make intercession for them.”','p. 835'),
  ],
  AA=[
+  ('cannot be given with merit','cannot be given without merit','p. 566, three early copies'),
   ('based on the Epistle to the Thessalonians','based on the Epistles to the Thessalonians','p. 255, three scans of 1911'),('current of evil, He desires','current of evil. He desires','p. 574, two of three scans'),('entrance into the city? Stricken','entrance into the city! Stricken','p. 118, three scans'),
   ('called an house','called a house','p. 9'),('no power.”—Merle d’Aubigne, History of the Reformation, b. 13, ch. 5.','no power.”—D’Aubigne, History of the Reformation, book 13, chap. 5.','p. 68'),
   ('not safe from','not saved from','p. 81'),('Ethiopian represented','Ethiopian represents','p. 109'),('the chief priest. To','the chief priests. To','p. 117'),

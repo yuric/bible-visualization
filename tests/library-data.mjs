@@ -38,5 +38,16 @@ export const FOUND = S.map(() => []), SPELT = S.map(() => []), COUNT = S.map(() 
 S.forEach((src, s) => { for (let star = src.from; star < src.to; star++) for (const [, , k, raw] of TOKENS(star)) { if (k < 0) { const l = raw.toLowerCase(); LOOSE[s].set(l, (LOOSE[s].get(l) || 0) + 1); continue; } COUNT[s]++; const M = FOUND[s][k] ||= new Map(); M.set(star, (M.get(star) || 0) + 1); (SPELT[s][k] ||= new Set()).add(root1(raw).toLowerCase()); } });
 export const sum = L => { let n = 0; for (const x of L) n += x; return n; }, uses = (k, on) => sum(on.map(s => FOUND[s][k] ? sum(FOUND[s][k].values()) : 0)), stars = (k, on) => sum(on.map(s => FOUND[s][k]?.size || 0));
 export const plainHead = h => h.replace(/ \(.*/, ''), fmt = n => String(n).replace(/\B(?=(\d{3})+$)/g, ','), flat = s => s?.replace(/\u00a0/g, ' ');
+export const names = L => L.length < 2 ? L.join('') : `${L.slice(0, -1).join(', ')} and ${L[L.length - 1]}`;
+/* Volumes of the catalogue as a sentence names them: those of one work together, “; ” between them where a name holds a comma. before: names that stand first; with more than `room` names only `few` volumes or works are named, then left(how many volumes are left) */
+export function naming(V, { before = [], room = 3, few = room - 1, left = n => `${fmt(n)} more` } = {}) {
+  const works = []; for (const v of V) { const m = v.t.match(/^(.*), (volume|vol\.) (\d+)$/i), w = m && works.find(w => w.key === `${m[1]}, ${m[2]}`); if (w) w.nos.push(+m[3]); else works.push({ key: m ? `${m[1]}, ${m[2]}` : '', nos: m ? [+m[3]] : [], t: v.t }); }
+  const said = works.map(w => { if (w.nos.length < 2) return w.t; let t = ` ${w.nos.sort((a, b) => a - b).join(' ')} `; for (let a = 0; a < Math.max(...w.nos); a++) for (let z = Math.max(...w.nos); z > a + 1; z--) t = t.replace(` ${Array.from({ length: z - a + 1 }, (_, i) => a + i).join(' ')} `, ` ${a}_to_${z} `); return `${w.key.replace(/(\.?)$/, 's$1')} ${names(t.trim().split(' ')).replace(/_/g, ' ')}`; });
+  const L = before.length + works.length > room ? [...before, ...said.slice(0, few), left(V.length - works.slice(0, few).reduce((a, w) => a + Math.max(1, w.nos.length), 0))] : [...before, ...said]; if (L.length === 2 && /, /.test(L[0])) return L.join(/\d$/.test(L[0]) ? ', and ' : '; and '); return L.length > 2 && L.some(x => /, /.test(x)) ? `${L.slice(0, -1).join('; ')}; and ${L.at(-1)}` : names(L);
+}
+/* the parts of a volume: one without a name, or the booklets it is made of. c to end: its chapters, a to z: its paragraphs, counted from the first of the volume */
+export const partsOf = v => { const at = c => sum(v.c.slice(0, c)), L = v.pt?.length && v.pt[0][0] === 0 ? v.pt : [[0, ''], ...v.pt || []]; return L.map(([c, n], i) => { const end = L[i + 1]?.[0] ?? v.c.length; return { n, c, end, a: at(c), z: at(end) }; }); };
+/* how many lines of her citations are drawn at most */
+export const drawn = on => Math.max(600, 1200 - 10 * Math.round(Math.max(0, on.filter(s => s > 1).length - 7) * 50 / 31));
 /* the same numbers every time */
 export const random = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
