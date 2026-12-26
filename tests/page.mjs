@@ -52,6 +52,38 @@ function paragraphText(s, star) {
 }
 
 const parts = {
+  async psalmsLabels() {
+    const site = await serve(), q = await open('', { site }), { p } = q;
+    try {
+      const ps = D.books.findIndex(b => b.n === 'Psalms'), ge = D.books.findIndex(b => b.n === 'Genesis');
+      const book = async name => {
+        await p.fill('#q', name);
+        await p.locator('#sug').getByText(name, { exact: true }).first().click();
+        await p.waitForFunction(() => __galaxy.st.view === 'book');
+      };
+      await p.fill('#q', 'Psalms');
+      ok('Psalms search result counts psalms', (await q.text('#sug')).includes('150 psalms'));
+      await book('Psalms');
+      ok('Psalms book summary counts psalms', (await q.text('#body .sub')).includes('150 psalms'));
+      ok('Psalms histogram groups use psalms', (await p.locator('#body .chs button').first().getAttribute('aria-label')).startsWith('Psalms 1 to 10'));
+      ok('Psalms axis says Psalm 1', (await q.text('#body .chs + .axis')).startsWith('Psalm 1'));
+      await p.fill('#q', 'Psalms 151');
+      ok('Out-of-range Psalm message says psalms', (await q.text('#sugmsg')).includes('150 psalms'));
+      await p.fill('#q', 'love');
+      await p.press('#q', 'Enter');
+      await p.waitForFunction(() => __galaxy.st.view === 'word');
+      await book('Psalms');
+      ok('Psalms word summary counts psalms', /in \d+ of 150 psalms/.test(await q.text('#body .sub')));
+      same('Psalms selected', (await q.st()).book, ps);
+      const control = await open('', { site });
+      try {
+        await control.p.evaluate(b => __galaxy.goBook(b), ge);
+        ok('Genesis still says chapters', (await control.text('#body .sub')).includes('50 chapters'));
+        same('Genesis selected', (await control.st()).book, ge);
+      } finally { await control.done(); }
+    } finally { await q.done(); site.close(); }
+  },
+
   /* 1. with only the Bible on: today's page, and nothing of the library is asked for */
   async bible() {
     const site = await serve(), love = head('love'), all = both, t = `${reach(love, all)}`;

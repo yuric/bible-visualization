@@ -416,7 +416,7 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     let L = findBooks(name, no, loose); if (!L.length && !no && (m[2] || books.some(b => b.no && b.n === name))) { L = [1, 2].flatMap(i => findBooks(name, i)); if (!m[2] && L.length) return { out: L.map(b => ({ type: 'book', b })), whole: false }; } if (!L.length) return null; // “Corinthians 13” and “Kings” offer both books
     if (!m[2]) { const b = books[L[0]], whole = !no && (b.n === name || D.books[L[0]].n.toLowerCase() === name); return { out: L.map(b => ({ type: 'book', b })), whole, weak: q !== m[1] || !(sure || b.n === name || name.length > 2 && b.also.has(name) || no && name.length > 3) }; }
     const at = L.map(b => { const C = D.books[b].c; let c = +m[2], v = x ? +x[1] : 0; if (C.length === 1 && !x && c > 1) { v = c; c = 1; }
-      if (c < 1 || c > C.length) return { bad: true, out: { type: 'book', b }, msg: `${D.books[b].n} has ${C.length === 1 ? 'only one chapter' : `${C.length} chapters`}.` };
+      if (c < 1 || c > C.length) return { bad: true, out: { type: 'book', b }, msg: `${D.books[b].n} has ${D.books[b].n === 'Psalms' ? `${C.length} psalms` : C.length === 1 ? 'only one chapter' : `${C.length} chapters`}.` };
       if (v > C[c - 1] || x && !v) return { bad: true, out: { type: 'chap', b, c }, msg: `${D.books[b].r}${C.length === 1 ? '' : ' ' + c} has ${C[c - 1]} verses.` };
       return { out: v ? { type: 'verse', v: D.verseStart[D.chapStart[b] + c - 1] + v - 1 } : { type: 'chap', b, c } }; }), good = at.filter(a => !a.bad);
     return good.length ? { out: good.map(a => a.out) } : { out: at.map(a => a.out), msg: at.map(a => a.msg).join(' ') };

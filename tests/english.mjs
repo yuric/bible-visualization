@@ -127,7 +127,7 @@ BOOKS.forEach((b, i) => { for (const s of [b.n, b.r, b.s, ...SHORT[i].split(' ')
 same('Jud 3 stays Judges, as it is typed towards', first('Jud 3'), 'Judges 3');
 BOOKS.forEach(b => {
   const n = b.c.length, over = IX.suggest(`${b.n} ${n > 1 ? n + 1 : b.c[0] + 1}`), last = IX.suggest(`${b.n} ${n}:${b.c[n - 1] + 1}`);
-  same(`${b.n}, one chapter too far`, [flat(over.msg), suggest(`${b.n} ${n > 1 ? n + 1 : b.c[0] + 1}`)], n > 1 ? [`${b.n} has ${n} chapters.`, [b.n]] : [`${b.r} has ${b.c[0]} verses.`, [`${b.r} 1`]]);
+  same(`${b.n}, one chapter too far`, [flat(over.msg), suggest(`${b.n} ${n > 1 ? n + 1 : b.c[0] + 1}`)], n > 1 ? [`${b.n} has ${n} ${b.n === 'Psalms' ? 'psalms' : 'chapters'}.`, [b.n]] : [`${b.r} has ${b.c[0]} verses.`, [`${b.r} 1`]]);
   same(`${b.n}, one verse too far`, [flat(last.msg), suggest(`${b.n} ${n}:${b.c[n - 1] + 1}`)], [`${b.r}${n > 1 ? ' ' + n : ''} has ${b.c[n - 1]} verses.`, [`${b.r} ${n}`]]); same(`${b.n}, last verse`, first(`${b.n} ${n}:${b.c[n - 1]}`), `${b.r} ${n}:${b.c[n - 1]}`); });
 same('John 99', message('John 99'), 'John has 21 chapters.'); same('John 3:99', message('John 3:99'), 'John 3 has 36 verses.'); same('Jude 5:3', message('Jude 5:3'), 'Jude has only one chapter.');
 /* the full name of a book opens the book, and the word stands right below it */
