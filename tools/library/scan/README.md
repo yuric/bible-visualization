@@ -1,7 +1,6 @@
 # From page pictures to a clean book
 
-This tool turns scans of an old book (Internet Archive) into the text format of `../common.py`. It never invents: every word comes from
-the picture of a printed page, read by several engines, and everything they do not agree on is decided by a reader who looks at the picture.
+This tool turns Internet Archive page scans into the text format of `../common.py`. It compares several OCR readings. Check disagreements against the printed page and record any editorial corrections in the book’s settings.
 The goal is fewer than 1 wrong word in 5,000, no invented text, right paragraphs, right Bible references.
 Measured on *The Ministry of Healing* (MH) and *Christ’s Object Lessons* (COL): see “Measure” below.
 
@@ -23,7 +22,9 @@ python3 -I scan.py sample ID 40             # random pages for the final measuri
 python3 -I scan.py clean  ID                # throws the page pictures away (about 0.3–1 GB a book); `read` makes them again and keeps the readings; `merge` stops without them
 ```
 
-For a book with settings in `../scans/`, begin with `python3 -I scan.py fetch MH`, replacing MH with its ID. The public Archive scans used for MH, COL, CT and GW are listed in `archive-inputs.json`. Fetch stores PDFs in `../sources/ID/pdf/` and gzipped OCR in `../sources/ID/`. It checks the PDF header and verifies the size and SHA-256 of the uncompressed XML, including previously downloaded XML. A changed XML checksum or a failed download stops the pinned fetch. Other books retain the existing local source-manifest workflow.
+For a book with settings in `../scans/`, begin with `python3 -I scan.py fetch MH`, replacing MH with its ID. The public Archive scans used for MH, COL, CT, GW, SP1 and SP2 are listed in `archive-inputs.json`. Fetch stores PDFs in `../sources/ID/pdf/` and gzipped OCR in `../sources/ID/`. It checks the PDF header and verifies the size and SHA-256 of the uncompressed XML, including previously downloaded XML. A changed XML checksum or a failed download stops the pinned fetch. Other books retain the existing local source-manifest workflow.
+
+For SP1, both title pages give Battle Creek, 1870. The accepted chapters cover pp. 17–414, after the introduction signed “J. W.” For SP2, both titles give Battle Creek, 1877. The accepted chapters cover pp. 9–396, after the publishers’ preface. Compare proposed corrections with both scans. The `text` entries keep the adopted reading and the reason, including the supplied “of” on SP2 pp. 216 and 356. [SP1 settings](../scans/SP1.json), [SP2 settings](../scans/SP2.json).
 
 The pinned XML and compound counts let a clean checkout use the same archive OCR and line-end evidence. A fresh OCR run also depends on the PDF supplied by the Archive, macOS Vision, Swift, Tesseract, Poppler, installed dictionaries and which of the seven finished books have been built in `../cache/`. These can change word votes. Compare fresh output with the published book and inspect differences against the printed pages.
 

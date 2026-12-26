@@ -1,0 +1,24 @@
+{
+"about": "Readings specific to The Spirit of Prophecy, volume 2.",
+"split": [
+  {"forms": "close", "to": "close", "re": "(?i)the <close> practical truths"},
+  {"forms": "ever", "to": "", "re": "(?i)no light had <ever> shone|were <ever> words so welcome|such persons would <ever> receive"},
+  {"forms": "ever", "to": "ever (always)", "re": "(?i)<ever> ready to speak|<ever> look to him|had <ever> been (faithful|fearful|strong)|have <ever> followed those"},
+  {"forms": "investing", "to": "invest", "re": "(?i)<investing> in the cause"},
+  {"forms": "lay", "to": "lay", "re": "(?i)<lay> the foundation of the"},
+  {"forms": "marked", "to": "mark", "re": "(?i)<marked> with bigotry"},
+  {"forms": "one", "to": "", "re": "(?i)superior <one> revealed|the <one> described by|<one> near who would|be <one> without blame|cannot raise <one> from"},
+  {"forms": "only", "to": "only (sole)", "re": "(?i)one angel <only> appears|themselves they have <only> to blame|last and <only> hope|your brethren <only>|for that nation <only>"},
+  {"forms": "only", "to": "", "re": "(?i)jesus <only> made the chief"},
+  {"forms": "refined", "to": "refine", "re": "(?i)clarified and <refined>"},
+  {"forms": "respect", "to": "respect", "re": "(?i)that <respect> and love"},
+  {"forms": "virtue", "to": "virtue", "re": "(?i)boast of no <virtue>"},
+  {"forms": "invests", "to": "invest", "re": "(?i)<invests> all his substance"},
+  {"forms": "lay", "to": "lie", "re": "(?i)(desecration <lay> upon|chief work <lay> among)"},
+  {"forms": "thought", "to": "think", "re": "(?i)some <thought> to prevent him|<thought> if she became the"},
+  {"forms": "thought", "to": "thought", "re": "(?i)read the unworthy <thought>"},
+  {"forms": "well", "to": "well", "re": "(?i)not among the <well>"},
+  {"forms": "will", "to": "will (purpose)", "re": "(?i)to his righteous <will>|of him what we <will>"},
+  {"forms": "would", "to": "will (purpose)", "re": "(?i)hearts if they <would> so that"}
+]
+}

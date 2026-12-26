@@ -42,5 +42,33 @@
       "bytes": 11648799,
       "sha256": "1e1f0f64f0541ed5e866860e063b83ce52addc9444b2f9052045d05813f70555"
     }
+  },
+  "SP1": {
+    "SpiritOfProphecyVolume1": {
+      "pdf": "https://archive.org/download/SpiritOfProphecyVolume1/SpiritOfProphecyVolume1.pdf",
+      "xml": "https://archive.org/download/SpiritOfProphecyVolume1/SpiritOfProphecyVolume1_djvu.xml",
+      "bytes": 8166209,
+      "sha256": "4df941b7b842744a960c786f5e57755539173dbe08244c1bdc09b12d54831b10"
+    },
+    "spirit-of-prophecy": {
+      "pdf": "https://archive.org/download/spirit-of-prophecy/Spirit%20of%20Prophecy.pdf",
+      "xml": "https://archive.org/download/spirit-of-prophecy/Spirit%20of%20Prophecy_djvu.xml",
+      "bytes": 9767819,
+      "sha256": "472734634d6132663ab2d6757cf24c1c2f47f7d10509d96c358f04564b5e9144"
+    }
+  },
+  "SP2": {
+    "WhiteE.TheGreatControversyBetweenChristAndSatanLifeTeachingAnd": {
+      "pdf": "https://archive.org/download/WhiteE.TheGreatControversyBetweenChristAndSatanLifeTeachingAnd/1877_white_great_controvercy_lifeTeachingAndMiraclesOfJesusChrist_spiritOfProphecy_v2.pdf",
+      "xml": "https://archive.org/download/WhiteE.TheGreatControversyBetweenChristAndSatanLifeTeachingAnd/1877_white_great_controvercy_lifeTeachingAndMiraclesOfJesusChrist_spiritOfProphecy_v2_djvu.xml",
+      "bytes": 6668614,
+      "sha256": "350a75cdc8064a6357ac9c38e5e071390583d1b8ca8a66006b8875e3ac12ea21"
+    },
+    "SpiritOfProphecyVolumeII": {
+      "pdf": "https://archive.org/download/SpiritOfProphecyVolumeII/Spirit%20OfProphecyVolumeII.pdf",
+      "xml": "https://archive.org/download/SpiritOfProphecyVolumeII/Spirit%20OfProphecyVolumeII_djvu.xml",
+      "bytes": 9382991,
+      "sha256": "c78367b87db93381b436cdc7744e46f2c8522b2f5340514446173809f9610aa9"
+    }
   }
 }

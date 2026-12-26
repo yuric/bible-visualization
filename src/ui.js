@@ -311,7 +311,7 @@
   function missing(f, k) { if (k != null || !bibleOnly()) toast(IX.suggest(cut(f, 60)).msg || `“${cut(f, 60)}” is not in the books you have turned on.`); }
   /* When the line is dead the texts still waiting for their turn will not come either. The visitor gets one message for all, and one button */
   function lost(s, kind) { early.delete(s); const miss = s => { if (srcOn[s]) { bad.set(s, kind); failed.push(s); } }; miss(s); if (kind === 'quiet' || kind === 'local' || navigator.onLine === false) for (const x of line.splice(0)) { busy.delete(x); miss(x); } if (!busy.size) allIn?.(); paintRow(s); clearTimeout(failT); failT = setTimeout(giveUp, 250); }
-  function giveUp() { if (!started) { failT = setTimeout(giveUp, 60); return; } const F = failed.filter(s => srcOn[s]), rest = ON.filter(s => !F.includes(s)); failed = []; if (!F.length) return; setOn(rest.length ? rest : [0, 1], { save: false, link: true }); if ($('shelf').hidden) toast(faultSay()); }
+  function giveUp() { if (!started) { failT = setTimeout(giveUp, 60); return; } const F = failed.filter(s => srcOn[s]), rest = ON.filter(s => !F.includes(s)); failed = []; if (!F.length) return; setOn(rest.length ? rest : [0, 1], { save: false, link: true }); if ($('shelf').hidden || $('shelf').classList.contains('browsing')) toast(faultSay()); }
   const faultOf = () => { const K = new Set(bad.values()); return K.has('gone') || K.has('broken') ? 'old' : K.has('local') ? 'local' : 'line'; };
   const faultSay = () => { const F = [...bad.keys()], k = faultOf(); return k === 'old' ? 'This page has been updated since you opened it. Reload it to open more books.' : k === 'local' ? 'Opened as a file, this page cannot load her books. Open it on the web.' : `${F.length === 1 ? SRC[F[0]].n : many(F.length, 'book')} could not be loaded. Check your connection.`; };
   /* the sky follows what is on and has come. true: it moves */
@@ -367,7 +367,11 @@
   const credit = () => !srcOn[0] && !srcOn[1] ? `<p class="small">Text: Ellen G. White, ${vols().length < 4 ? vols().map(s => `${esc(SRC[s].n)}, ${esc(edition(SRC[s].vol).slice(4))}`).join('. ') : many(vols().length, 'book')}. <button class="ln" data-shelf="about">About ${vols().length === 1 ? 'this book' : 'her books'}</button></p>` : `<p class="small">${english() ? 'Text: Berean Standard Bible, public domain.' : `${LG.name} text and word numbers: Berean Standard Bible tables, public domain.`} Verse links, ranked by readers’ votes: <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC\u00a0BY</a>.${vols().length ? ' <button class="ln" data-shelf="about">About Ellen White’s books</button>' : ''}</p>`;
   const waiting = () => { const L = ON.filter(s => busy.has(s)); return L.length ? `<div data-wait="${L.length}"><div class="wait"><i style="width:${share(L)}%"></i></div><p class="small">Loading ${L.length === 1 ? esc(SRC[L[0]].n) : many(L.length, 'book')}${wish?.find ? `, then “${esc(cut(wish.find, 60))}”.` : ''}</p></div>` : ''; }, share = L => Math.max(4, L.reduce((a, s) => a + (busy.get(s) || 0), 0) / L.length * 100);
   /* the line on the page about texts still on their way: it counts down, and goes when nothing is awaited any more */
-  function paintWait() { const e = $('body').querySelector('[data-wait]'); if (!e) return; const L = ON.filter(s => busy.has(s)); if (!L.length) e.remove(); else if (+e.dataset.wait !== L.length || wish?.find && !e.textContent.includes(cut(wish.find, 60))) e.outerHTML = waiting(); else e.querySelector('i').style.width = share(L) + '%'; }
+  function paintWait() {
+    const e = $('body').querySelector('[data-wait]'), shelf = $('shelf'), h = !shelf.hidden && shelf.querySelector('[data-loading]'); if (!e && !h) return;
+    const L = ON.filter(s => busy.has(s)); if (h) { const t = L.length ? `Loading ${many(L.length, 'book')}` : ''; if (h.textContent !== t) h.textContent = t; }
+    if (!e) return; if (!L.length) e.remove(); else if (+e.dataset.wait !== L.length || wish?.find && !e.textContent.includes(cut(wish.find, 60))) e.outerHTML = waiting(); else e.querySelector('i').style.width = share(L) + '%';
+  }
   const h2 = (t, style = '', id = '') => `<h2 class="h"${id ? ` id="${id}"` : ''}${style ? ` style="${style}"` : ''}>${t}</h2>`, back = to => `<button data-back aria-label="Back to ${esc(to)}">${chevron}${st.w && st.view === 'book' ? own(to) : esc(to)}</button>`;
   /* where the text on screen has no such book */
   const outside = (v, book) => { if (hers(v)) return `<div class="out-note"><p>Ellen White wrote in English, so her books are not part of the ${LG.name} view.</p><button data-lang="en">${book ? 'Search it in English' : 'Show the English page'}</button></div>`; const L = native(v), t = book ? tongueOf(D.bookOf[v]) : tongue(v); return `<div class="out-note"><p>This ${book ? 'part of the Bible' : 'verse'} was written in ${t}.</p>${has(L) ? `<button data-lang="${L.code}">Read it in ${book || v === TURN ? L.name : t}</button>` : ''}</div>`; };
@@ -393,8 +397,8 @@
   const mixed = () => english() && !bibleOnly(), inBible = w => w.ot + w.nt > 0 || w.fore.size > 0, tabs = () => { const w = st.w, V = english() && vols().length > 0, T = srcOn[0] + srcOn[1]; return [['books', 'Books'], both() && (!V || inBible(w)) && ['links', w.fore.size ? 'Foretold' : V ? 'Links' : 'Old to New'], V && T && ['cited', 'Citations'], ['orig', 'Words']].filter(Boolean); };
   /* total, then the share of each: gold, blue, rose, each with its name */
   function shares(n, part2) {
-    const w = st.w, told = w.fore.size && !w.ot && srcOn[0], P = [srcOn[0] && ['ot', n.ot, told ? `${w.fore.size} passages` : fmt(n.ot), told ? 'Foretold in the<br>Old Testament' : 'Old Testament'], srcOn[1] && ['nt', n.nt, told ? many(n.nt, 'time') : fmt(n.nt), told ? 'Named in the<br>New Testament' : 'New Testament'], vols().length && ['ew', n.ew, told ? many(n.ew, 'time') : fmt(n.ew), told ? 'Named by<br>Ellen White' : 'Ellen White']].filter(Boolean); if (P.length < 2) return '';
-    return `<div class="split three${st.side ? ' f' : ''}"${told ? ' style="height:66px"' : ''}>${P.map(([k, c, t, l]) => part2(k, t, l, !c && !(told && k === 'ot') || k === 'ew' && st.org >= 0)).join('')}</div>`;
+    const w = st.w, told = w.fore.size && !w.ot && srcOn[0], P = [srcOn[0] && ['ot', n.ot, told ? `${w.fore.size} passages` : fmt(n.ot), told ? 'Foretold in the Old Testament' : 'Old Testament'], srcOn[1] && ['nt', n.nt, told ? many(n.nt, 'time') : fmt(n.nt), told ? 'Named in the New Testament' : 'New Testament'], vols().length && ['ew', n.ew, told ? many(n.ew, 'time') : fmt(n.ew), told ? 'Named by Ellen White' : 'Ellen White']].filter(Boolean); if (P.length < 2) return '';
+    return `<div class="split three${st.side ? ' f' : ''}${told ? ' told' : ''}">${P.map(([k, c, t, l]) => part2(k, t, l, !c && !(told && k === 'ot') || k === 'ew' && st.org >= 0)).join('')}</div>`;
   }
   /* a phrase of hers that this translation puts in other words */
   const printedAs = w => w.bible?.q && w.bible.n ? `<p class="as">This translation says <button class="ln" data-phrase="${esc(w.bible.q)}">“${esc(w.bible.q)}”</button>, ${many(w.bible.n, 'time')}.</p>` : '';
@@ -815,7 +819,7 @@
       if (clash(x, y, a, b) || q && inRing(x, y)) { if (!q) continue; let ok = 0; for (let k = 1; k < 4 && !ok; k++) { const p = edge(o.edge, a, k); if (p && !clash(p[0], p[1], a, b) && !inRing(p[0], p[1])) { ok = k; [x, y] = p; } } if (!ok) continue; o.back = ok; }
       o.dx = q ? 0 : x - P[0]; if (o.cls.startsWith('bk')) bk++; seen++; used.push([x, y, a, b]); keep.push(o);
     }
-    const live = new Set(); for (const o of keep) { live.add(o.key); let e = pool.get(o.key); if (!e) { const el = document.createElement('div'); layer.append(el); e = { el, html: '', cls: '', px: 0 }; el.entry = e; pool.set(o.key, e); requestAnimationFrame(() => el.classList.add('v')); } if (e.html !== o.html) { e.el.innerHTML = o.html; e.html = o.html; } if (e.cls !== o.cls) { const v = e.el.classList.contains('v'); e.el.className = 'lb ' + o.cls + (v ? ' v' : ''); e.cls = o.cls; } if (o.word && e.lang !== o.lang) e.el.lang = e.lang = o.lang; if (e.px !== (o.px || 0)) { e.px = o.px || 0; e.el.style.fontSize = e.px ? e.px.toFixed(2) + 'px' : ''; } e.o = o; e.w = o.w; e.h = o.h; if (e.dead) { e.dead = 0; e.el.style.pointerEvents = ''; e.el.classList.add('v'); } }
+    const live = new Set(); for (const o of keep) { live.add(o.key); let e = pool.get(o.key); if (!e) { const el = document.createElement('div'); layer.append(el); e = { el, html: '', cls: '', px: 0 }; el.entry = e; pool.set(o.key, e); requestAnimationFrame(() => { if (!e.dead) el.classList.add('v'); }); } if (e.html !== o.html) { e.el.innerHTML = o.html; e.html = o.html; } if (e.cls !== o.cls) { const v = e.el.classList.contains('v'); e.el.className = 'lb ' + o.cls + (v ? ' v' : ''); e.cls = o.cls; } if (o.word && e.lang !== o.lang) e.el.lang = e.lang = o.lang; if (e.px !== (o.px || 0)) { e.px = o.px || 0; e.el.style.fontSize = e.px ? e.px.toFixed(2) + 'px' : ''; } e.o = o; e.w = o.w; e.h = o.h; if (e.dead) { e.dead = 0; e.el.style.pointerEvents = ''; e.el.classList.add('v'); } }
     for (const [k, e] of pool) if (!live.has(k)) { if (!e.dead) { e.dead = performance.now(); e.el.classList.remove('v'); e.el.style.pointerEvents = 'none'; } else if (performance.now() - e.dead > 350) { e.el.remove(); pool.delete(k); } }
   }
   const nearChap = () => { const A = S.layout.chap; let b = 0, m = 1e9; for (let i = 0; i < D.nChap; i++) { if (!srcOn[D.srcOf[D.verseStart[i]]]) continue; const q = (A[i * 4] - S.C.t[0]) ** 2 + (A[i * 4 + 1] - S.C.t[1]) ** 2 + (A[i * 4 + 2] - S.C.t[2]) ** 2; if (q < m) { m = q; b = i; } } return b; };
@@ -850,7 +854,7 @@
   }
   function buildShelf() {
     const all = sum(VOLS.map(s => SRC[s].vol.bytes || 0)) + (LIB?.words?.bytes || 0), shelf = $('shelf');
-    shelf.innerHTML = `<header><h2>Books</h2><button type="button" class="done" data-done>Done</button></header>
+    shelf.innerHTML = `<header><h2>Books</h2><small class="small" data-loading></small><button type="button" class="done" data-done>Done</button></header>
       <div class="quick" role="group" aria-label="Quick choices"><button type="button" data-quick="bible">Only the Bible</button>${VOLS.length ? `<button type="button" data-quick="all">Everything${all > 5e6 ? `<small>${size(all)}</small>` : ''}</button>` : ''}</div>
       <p class="say" role="status"></p><div class="fault" role="status" hidden><p></p><button type="button" data-again></button></div>
       ${VOLS.length ? '<input class="find" type="search" placeholder="Find a book" aria-label="Find a book" autocomplete="off" spellcheck="false">' : ''}
@@ -892,8 +896,8 @@
     if (active) (el.querySelector(`[data-book="${active}"]`) || $('shelf').querySelector('.done')).focus({ preventScroll: true });
   }
   function paintShelf() {
-    if ($('shelf').classList.contains('browsing')) { browseBooks(); return; }
-    paintWait(); SRC.forEach((_, s) => paintRow(s, false));
+    paintWait(); if ($('shelf').classList.contains('browsing')) { browseBooks(); return; }
+    SRC.forEach((_, s) => paintRow(s, false));
     { const e = $('shelf').querySelector('.fault'), k = faultOf(), t = bad.size ? faultSay() : '', b = e.querySelector('button'); e.hidden = !t; if (t && e.firstChild.textContent !== t) e.firstChild.textContent = t; b.hidden = k === 'local'; b.textContent = k === 'old' ? 'Reload' : 'Try again'; }
     for (const b of $('shelf').querySelectorAll('[data-quick]')) b.setAttribute('aria-pressed', b.dataset.quick === 'bible' ? bibleOnly() : ON.length === SRC.length);
     for (const e of $('shelf').querySelectorAll('[data-only]')) e.hidden = english();
@@ -908,7 +912,7 @@
   function openShelf(part) {
     const e = $('shelf'); if (!e.hidden) { const same = e.classList.contains('browsing') === (part === 'volumes'); closeShelf(true); if (same) return; }
     if (!e.firstChild) buildShelf(); e.classList.toggle('browsing', part === 'volumes'); const find = e.querySelector('.find'); if (find?.value) { find.value = ''; filterShelf(); }
-    opener = document.activeElement === $('show-vols') ? 'strip' : document.activeElement?.dataset?.shelf || null; untip(); say(''); e.hidden = false; $('books').setAttribute('aria-expanded', 'true'); paintShelf();
+    opener = document.activeElement === $('show-vols') ? 'strip' : document.activeElement?.dataset?.shelf || null; untip(); say(''); e.hidden = false; $('books').setAttribute('aria-expanded', 'true'); paintShelf(); e.scrollTop = 0;
     if (part === 'about') { e.querySelector('details').open = true; e.querySelector('details').scrollIntoView({ block: 'start' }); } else e.querySelector(part === 'volumes' ? '.browse' : '.list').scrollTop = 0; e.focus({ preventScroll: true }); if (small.matches) inset();
   }
   function closeShelf(back) { const e = $('shelf'); if (e.hidden) return; const had = e.contains(document.activeElement); e.hidden = true; $('books').setAttribute('aria-expanded', 'false'); if (back || had) (opener === 'strip' ? $('show-vols') : (opener && $('body').querySelector(`[data-shelf=${opener}]`)) || $('books')).focus({ preventScroll: true }); if (small.matches) inset(); }

@@ -81,7 +81,7 @@
   {"forms": "discovered", "to": "discover (uncover)", "re": "(?i)<discovered> iniquity to them"},
   {"forms": "record", "to": "record (witness)", "re": "(?i)this is the <record>", "not": "<record> now"},
   {"forms": "staying", "to": "stay (stop)", "re": "(?i)resulted in <staying>"},
-  {"forms": "rooms", "to": "room (stead)", "re": "(?i)uppermost <rooms>"},
+  {"forms": "rooms", "to": "room (seat)", "re": "(?i)uppermost <rooms>"},
   {"forms": "deeds deed", "to": "deed (document)", "re": "(?i)on <deeds> receipts|covenant <deed> was"},
   {"forms": "saying", "to": "saying", "re": "(?i)master[’]s <saying>|because of thy <saying>"},
   {"forms": "wealth", "to": "wealth (welfare)", "re": "(?i)another[’]s <wealth>"},

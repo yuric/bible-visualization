@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains eleven books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains thirteen books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -17,9 +17,11 @@
 | ED | Education | 75,212 | 438 |
 | CT | Counsels to Teachers, Parents, and Students | 138,725 | 259 |
 | GW | Gospel Workers | 131,309 | 333 |
-| Total | | 1,698,388 | 6,383 |
+| SP1 | The Spirit of Prophecy, Volume 1 | 117,397 | 4 |
+| SP2 | The Spirit of Prophecy, Volume 2 | 110,060 | 4 |
+| Total | | 1,925,845 | 6,391 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 16,944 paragraphs. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 700 chapters and 18,655 paragraphs. The word mapper splits some hyphenated words and processes 1,928,723 tokens. Of these, 827,263 count toward searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 ## Rebuild an electronic text
 
@@ -36,7 +38,7 @@ The scripts write `cache/<ID>.json`. Corrections to the typed texts are recorded
 
 ## Prepare one scan transcription
 
-The four scan transcriptions, MH, COL, CT and GW, use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
+MH, COL, CT, GW, SP1 and SP2 use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
 
 Work on one book at a time. First identify the exact edition and inspect its title, copyright and printer’s leaves. Record whether the scan is a dated printing, an undated copy of an early setting, or a later comparison witness. The selected scans have download addresses and OCR checksums in `scan/archive-inputs.json`. For a new book, record the archive metadata in `sources/<ID>/sources.json` before running `start`. An old copyright notice alone does not date a printing. Include only text traced to an eligible early edition. Exclude later editorial additions.
 
@@ -65,7 +67,7 @@ When the text and its selection are ready, run this from `tools/library/` to cop
 python3 -I scan/accept.py MH
 ```
 
-Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
+Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. SP1 omits the introduction signed “J. W.” and starts on p. 17. SP2 omits the publishers’ preface and starts on p. 9. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
 
 ## Map, pack and verify
 
@@ -89,6 +91,7 @@ python3 -I scan/test_scan.py
 Then run the project checks from the repository root.
 
 ```bash
+node tests/library-index.mjs
 npm test
 npm run build
 ```

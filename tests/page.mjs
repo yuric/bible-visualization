@@ -38,8 +38,8 @@ async function open(hash = '', { site = good, w = 1440, h = 900, touch = false, 
     st: () => p.evaluate(() => { const { st, on, S, lang } = __galaxy; return { view: st.view, word: st.w?.name ?? '', verse: st.verse, book: st.book, at: st.at, side: st.side, org: st.org, on: on.join(), sky: S.sources.join(), shape: S.shape, lang }; }), go: h => p.evaluate(h => { location.hash = h; }, h), set: L => p.evaluate(L => { __galaxy.setOn(L); }, L), turn: async s => { const sw = p.locator(`[data-src="${s}"]`); if (!await sw.isVisible()) await p.locator(`.collection:has([data-src="${s}"]) [data-fold]`).click(); await sw.click(); }, shelf: async on => { if (await p.isVisible('#shelf') !== on) await p.click(on ? '#books' : '[data-done]'); },
     done: async () => { same(`${q.name}: no errors on the page`, errs, []); await ctx.close(); } }; return q;
 }
-const ids = L => L.map(s => S[s].id).join('.'), title = s => S[s].n, small = HERS.slice().sort((a, b) => LIB.vols[a - 2].bytes - LIB.vols[b - 2].bytes), [s1, s2, s3 = s2] = small, file = s => LIB.vols[s - 2].file, vol = s => LIB.vols[s - 2], chapter = (s, c) => D.verseStart[D.chapStart[s + 64] + c], head = h => FAM.findIndex(f => f.h === h), both = [0, 1];
-/* a word of the smallest volume that nothing in the Bible resembles, nor the next volume */
+const ids = L => L.map(s => S[s].id).join('.'), title = s => S[s].n, small = HERS.slice().sort((a, b) => LIB.vols[a - 2].bytes - LIB.vols[b - 2].bytes), [s1, s2] = small.slice(0, 2).sort((a, b) => a - b), file = s => LIB.vols[s - 2].file, vol = s => LIB.vols[s - 2], chapter = (s, c) => D.verseStart[D.chapStart[s + 64] + c], head = h => FAM.findIndex(f => f.h === h), both = [0, 1];
+/* Of the two smallest volumes in catalogue order, a word in the first that nothing in the Bible resembles, nor the second */
 const rare = FAM.findIndex((f, k) => /^[a-z]{6,}$/.test(f.h) && uses(k, [s1]) > 1 && !uses(k, [0, 1, s2]) && !FAM.some((g, j) => j !== k && uses(j, both) && [g.h, ...g.f].some(x => x.toLowerCase().startsWith(f.h.slice(0, 5))))), word = FAM[rare]?.h; if (!word) throw new Error('no word to try');
 const total = (k, L) => `${fmt(uses(k, L))} ${uses(k, L) === 1 ? 'time' : 'times'}`, reach = (k, L) => { const v = stars(k, L.filter(s => s < 2)), p = stars(k, L.filter(s => s > 1)), n = (x, w) => `${fmt(x)} ${w}${x === 1 ? '' : 's'}`; return `${total(k, L)} in ${[v && n(v, 'verse'), p && n(p, 'paragraph')].filter(Boolean).join(' and ')}`; };
 
@@ -130,9 +130,11 @@ const parts = {
     try {
       await q.go(`#${ids([0, 1, wanted, other])}-${S[wanted].id}.1.1`);
       await q.p.waitForFunction(() => __galaxy.st.view === 'verse' && __galaxy.busy.size === 2);
-      await q.shelf(true); await q.turn(wanted);
+      await q.shelf(true); same('pending books in the shelf heading', await q.text('[data-loading]'), 'Loading 2 books');
+      await q.turn(wanted); same('only books still on count as pending', await q.text('[data-loading]'), 'Loading 1 book');
       const hash = await q.hash(); same('turning off the pending paragraph goes home', [(await q.st()).view, (await q.st()).on], ['home', `0,1,${other}`]);
       a.release(); await q.p.waitForFunction(s => __galaxy.EN.has(s), wanted); b.release(); await q.idle(450);
+      same('the shelf count clears when ready', await q.text('[data-loading]'), '');
       const st = await q.st(), keep = [0, 1, other];
       same('a late download cannot reopen a dismissed paragraph or save it again', [st.view, st.on, st.sky, await q.hash(), await q.p.evaluate(() => localStorage.getItem('galaxy-books'))], ['home', keep.join(), keep.join(), hash, ids(keep)]);
     } finally { a.release(); b.release(); await q.done(); site.close(); }
@@ -148,6 +150,27 @@ const parts = {
       hold.release(); await q.idle();
       same('the count replaces loading without moving focus', [await q.text(pending), await p.evaluate(() => +document.activeElement.dataset.book)], [fmt(uses(head('love'), [s])), chosen]);
     } finally { hold.release(); await q.done(); site.close(); }
+  },
+  /* In a short window a long error message must leave both the list and the retry button within reach. */
+  async fault() {
+    const s = HERS.reduce((a, b) => title(a).length >= title(b).length ? a : b), id = S[s].id;
+    let sick = true; const site = await serve(f => sick && f === file(s) ? { code: 503 } : null), q = await open(`#ot.nt.${id}-${id}.1.1`, { site, w: 568, h: 320, touch: true }), { p } = q;
+    try {
+      await q.idle(600); await q.shelf(true); ok('the failed book is named', (await q.text('.fault')).includes(title(s)));
+      await p.tap('#shelf .find', { timeout: 3000 }); await p.fill('#shelf .find', id);
+      const row = p.locator(`[data-src="${s}"]`); await row.scrollIntoViewIfNeeded({ timeout: 3000 });
+      ok('a touch can reach the failed book', await row.evaluate(e => { const r = e.getBoundingClientRect(); return e.closest('.list').clientHeight >= r.height && e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }));
+      await p.tap('#books'); await p.tap('#books');
+      same('reopening the shelf starts at the top', await p.evaluate(() => document.querySelector('#shelf').scrollTop), 0);
+      sick = false; await p.tap('[data-again]', { timeout: 3000 }); await q.idle(500);
+      same('retry on the short screen opens the requested book', [(await q.st()).view, (await q.st()).book, await p.isVisible('.fault')], ['verse', s + 64, false]);
+    } finally { await q.done(); site.close(); }
+    if (HERS.length <= 8) return;
+    const hold = gate(), lost = await serve(f => f === file(s) ? { gate: hold.gate, code: 503 } : null), drawer = await open('#love', { site: lost });
+    try {
+      await drawer.set([...both, ...HERS]); await drawer.p.click('#show-vols'); hold.release(); await drawer.idle(600);
+      ok('Show all explains why a book disappeared', await drawer.p.isVisible('#shelf .browse') && (await drawer.toast()).includes(title(s)));
+    } finally { hold.release(); await drawer.done(); lost.close(); }
   },
   /* Headings belong above the text, without being counted. A page number can recur in several booklets. */
   async headings() {
@@ -244,8 +267,12 @@ const parts = {
   },
   /* 8. small and odd screens: the top row in one line, tabs and boxes inside the panel */
   async screens() {
-    const q = await open(`#${ids(S.map((_, s) => s))}-love`); await q.idle(); for (const [w, h] of [[320, 568], [360, 740], [390, 844], [560, 400], [568, 320], [667, 375], [720, 450], [768, 1024], [821, 900], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) { await q.p.setViewportSize({ width: w, height: h });
-      const flaws = () => q.p.evaluate(() => { const bad = [], R = e => e.getBoundingClientRect(), ink = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, top = ['books', 'lang', 'shape'].map(i => R(document.getElementById(i))), side = R(document.querySelector('#side')); if (document.documentElement.scrollWidth > innerWidth) bad.push('page'); top.forEach((r, i) => { if (r.left < 0 || r.right > innerWidth || i && r.left < top[i - 1].right) bad.push('top row ' + i); }); const tabs = [...document.querySelectorAll('#body .seg button')].map(ink); tabs.forEach((r, i) => { if (r.right > side.right || i && r.left < tabs[i - 1].right + 4) bad.push('tab ' + i); }); document.querySelectorAll('#body .split button').forEach((b, i) => { for (const e of b.children) if (ink(e).right > R(b).right || R(b).right > side.right) bad.push('box ' + i); }); return bad; }); let bad; for (let i = 0; i < 20; i++) { await wait(150); if (!(bad = await flaws()).length) break; } same(`${w}×${h}: nothing sticks out or overlaps`, bad, []); } await q.done();
+    const q = await open(`#${ids(S.map((_, s) => s))}-love`); await q.idle(); for (const word of ['love', 'Jesus']) {
+      if (word === 'Jesus') { await q.go('#all--Jesus'); await q.p.waitForFunction(() => __galaxy.st.w?.name === 'Jesus'); }
+      for (const [w, h] of [[320, 568], [360, 740], [390, 844], [560, 400], [568, 320], [667, 375], [720, 450], [768, 1024], [821, 900], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) { await q.p.setViewportSize({ width: w, height: h });
+        const flaws = () => q.p.evaluate(() => { const bad = [], R = e => e.getBoundingClientRect(), ink = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, top = ['books', 'lang', 'shape'].map(i => R(document.getElementById(i))), side = R(document.querySelector('#side')); if (document.documentElement.scrollWidth > innerWidth) bad.push('page'); top.forEach((r, i) => { if (r.left < 0 || r.right > innerWidth || i && r.left < top[i - 1].right) bad.push('top row ' + i); }); const tabs = [...document.querySelectorAll('#body .seg button')].map(ink); tabs.forEach((r, i) => { if (r.right > side.right || i && r.left < tabs[i - 1].right + 4) bad.push('tab ' + i); }); document.querySelectorAll('#body .split button').forEach((b, i) => { for (const e of b.children) if (ink(e).right > R(b).right || ink(e).bottom > R(b).bottom + 1 || R(b).right > side.right) bad.push('box ' + i); }); return bad; }); let bad; for (let i = 0; i < 20; i++) { await wait(150); if (!(bad = await flaws()).length) break; } same(`${word} at ${w}×${h}: nothing sticks out or overlaps`, bad, []);
+      }
+    } await q.done();
   },
 };
 /* several pages side by side, but not so many that a slow machine runs out of time */
