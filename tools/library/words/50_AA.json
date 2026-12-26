@@ -111,6 +111,7 @@
   "hardly (with difficulty)": "with much trouble, as in the King James Bible"
 },
 "split": [
+  {"forms": "god", "to": "god (other gods)", "re": "(?i)there was no <god> formed"},
   {"forms": "meat meats", "to": "meat", "re": "(?i)<meats?> offered to idols|otherwise the <meat> would"},
   {"forms": "sore", "to": "sore", "re": "(?i)\\bfoot- <sore>|\\b(his own|whatsoever) <sore>|<sore> upon the men"},
   {"forms": "stay stayed staying", "to": "stay (support)", "re": "(?i)<stay(ed|ing)?> (up|upon|on (god|thee)|(his|their) (feet|human heart|soul|minds?) )|\\bkeep his soul <stayed>|<stay> (and the staff|of (bread|water|god’s people))|\\b(were|was|guide and|what) a <stay>|\\bwere his <stay>", "not": "(?i)<stayed> upon his lips|comfort were <stayed>"},

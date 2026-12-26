@@ -70,5 +70,33 @@
       "bytes": 9382991,
       "sha256": "c78367b87db93381b436cdc7744e46f2c8522b2f5340514446173809f9610aa9"
     }
+  },
+  "SP3": {
+    "WhiteE.TheGreatControversyBetweenChristAndSatanTheDeath": {
+      "pdf": "https://archive.org/download/WhiteE.TheGreatControversyBetweenChristAndSatanTheDeath/1878_white_greatControversy_deathAndRessuirectionOfChrist_spiritOfPropecy_3.pdf",
+      "xml": "https://archive.org/download/WhiteE.TheGreatControversyBetweenChristAndSatanTheDeath/1878_white_greatControversy_deathAndRessuirectionOfChrist_spiritOfPropecy_3_djvu.xml",
+      "bytes": 6693839,
+      "sha256": "957e281fac1082ac869fef16a3e731f15a0c566dce871fe38207730fc138948a"
+    },
+    "SpiritOfProphecyVolumeIII": {
+      "pdf": "https://archive.org/download/SpiritOfProphecyVolumeIII/SpiritOfProphecyVolumeIII.pdf",
+      "xml": "https://archive.org/download/SpiritOfProphecyVolumeIII/SpiritOfProphecyVolumeIII_djvu.xml",
+      "bytes": 7622437,
+      "sha256": "e38d2bb54deb3efa5d3d0aa02ac446754510850fa249173c4e0b7fdc92e5fef0"
+    }
+  },
+  "SP4": {
+    "SpiritOfProphecyVolumeIV": {
+      "pdf": "https://archive.org/download/SpiritOfProphecyVolumeIV/SpiritOfProphecyVolumeIV.pdf",
+      "xml": "https://archive.org/download/SpiritOfProphecyVolumeIV/SpiritOfProphecyVolumeIV_djvu.xml",
+      "bytes": 9107382,
+      "sha256": "19f02ef4963bedbceb51784eac05dcb32d81a60deae840aca66c4a4cc75e5e01"
+    },
+    "WhiteE.g.TheGreatControversyBetweenChristAndSatan.1884": {
+      "pdf": "https://archive.org/download/WhiteE.g.TheGreatControversyBetweenChristAndSatan.1884/White_greatControversy_1884_1stEd.pdf",
+      "xml": "https://archive.org/download/WhiteE.g.TheGreatControversyBetweenChristAndSatan.1884/White_greatControversy_1884_1stEd_djvu.xml",
+      "bytes": 7816224,
+      "sha256": "e925dd579dcc216b91fc47cfa98f7cb40d32f0723fe0d3d751240d99e144d223"
+    }
   }
 }

@@ -24,4 +24,14 @@ IX.use([0, 1]); ok('with only the Bible on, no title of hers is offered', HEADS.
 { const v = LIB.vols[0], ct = [['', 'Introduction'], ['1', 'Psalm 23'], ['2', 'The Law'], ['3', 'Law and Gospel'], ['4', 'The Year 1844'], ['5', '“Isn’t It Time?”'], ['6', 'Ruth']], n = VOLS[0].t.length - 6, c = [n, 1, 1, 1, 1, 1, 1], made = [1, 2, 3, 4, 5].map(i => ({ ...v, id: `T${i}`, t: `Testimonies for the Church, vol. ${i}`, s: `Testimonies ${i}`, c, ct })), { IX: I, D } = makeFrom(made, made.map(() => VOLS[0])), b = D.sources.slice(2).map(s => s.books[0]); I.use(D.sources.map((_, s) => s)); const L = q => I.suggest(q).out, C = q => L(q).filter(o => o.type === 'chap' && o.b > 65).map(line);
   same('one title in five volumes: four rows, in the order of the volumes', C('introduction'), b.slice(0, 4).map(x => `${x}/1`)); same('the volume named by its sign, either way', [C('T5 introduction'), C('5T introduction'), C('testimonies vol. 5 introduction')], Array(3).fill([`${b[4]}/1`])); same('Psalm 23 of the Bible first', [L('Psalm 23')[0], C('Psalm 23')[0]], [{ type: 'chap', b: 18, c: 23 }, `${b[0]}/2`]); same('Ruth: the book first', [line(L('Ruth')[0]), C('Ruth')[0]], ['book 7', `${b[0]}/7`]);
   same('fewer than four letters', [C('law'), C('the law')], [[], []]); same('the title before those that begin so', C('law and gospel')[0], `${b[0]}/4`); same('a number in a title', C('the year 1844')[0], `${b[0]}/5`); for (const q of ["isn't it time", 'Isn’t it time?', 'isnt it time', '“isn’t it ti']) same(q, C(q)[0], `${b[0]}/6`); }
+/* Printed punctuation in a part name still distinguishes two paragraphs with the same printed page. */
+{ const pt = [[0, 'Important Facts of Faith: Laws of Health'], [1, 'Testimonies Nos. 1–10']], ct = [['22', 'The Sanctuary'], ['42', 'Remarks'], ['43', 'The East']], text = VOLS[0], n = text.t.length;
+  const v = { ...LIB.vols[0], id: 'SG4', t: 'Spiritual Gifts, Volume 4', s: 'Spiritual Gifts 4', pt, ct, c: [1, 1, n - 2] }, { D, IX: I } = makeFrom([v], [{ ...text, pg: [10, 0, ...Array(n - 2).fill(10)] }]), a = D.sources[2].from; I.use([0, 1, 2]);
+  const pages = q => I.suggest(q).out.filter(x => x.page).map(x => x.v);
+  same('page numbers restart in the new part', pages('SG4 p 10'), [a, a + 2]); same('an unnumbered page has no page link', pages('SG4 p 0'), []);
+  for (const [i, name] of pt) {
+    same(name, I.suggest(name).out[0]?.c, i + 1);
+    same(`${name} with a printed page`, pages(`SG4 ${name} p 10`), [a + i * 2]);
+  }
+}
 finish(`${HEADS.length} titles.`);

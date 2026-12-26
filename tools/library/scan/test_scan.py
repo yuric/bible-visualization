@@ -198,6 +198,28 @@ class Decisions(Case):
         s.assertEqual(c,[row,[0,0,'Jude 9.',rev]])
         put(cfg,dict(id='X',citation_fixes=[['3',1,2,'Jude 8.','Revelation 12:10']]))
         s.assertRaises(AssertionError,accept.book,'X')
+    def test_prose_links(s):
+        cfg=s.t+'/scans/X.json'
+        p=dict(t='Read the seventh chapter.',c=[])
+        a='the seventh chapter'
+        row=['4',1,a,'2 Corinthians 7']
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=[dict(no='4',paras=[p])]))
+        put(cfg,dict(id='X',prose_links=[row]))
+        para=accept.book('X')['chapters'][0]['paras'][0]
+        s.assertEqual(para['t'],p['t'])
+        s.assertEqual(para['c'],[[5,len(a),a,common.parse('2 Corinthians 7')[0]]])
+        for links in [[row,row],[['4',1,'sixth chapter','2 Corinthians 7']],[['4',1,a,'2 Corinthians 109']]]:
+            put(cfg,dict(id='X',prose_links=links))
+            s.assertRaises(AssertionError,accept.book,'X')
+    def test_prose_reference_crossing_chapters(s):
+        label='John in chapters fifteen, sixteen, and seventeen'
+        text='As recorded by '+label+'.'
+        term=[len(text),0,'Luke 1:1.',common.parse('Luke 1:1')[0]]
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=[dict(no='6',paras=[dict(t=text,c=[term])])]))
+        put(s.t+'/scans/X.json',dict(id='X',prose_links=[['6',1,label,'John 15-17']]))
+        v=accept.book('X')['chapters'][0]['paras'][0]
+        s.assertEqual(v['t'],text)
+        s.assertEqual(v['c'],[[text.index(label),len(label),label,common.parse('John 15:1-17:26')[0]],term])
     def test_ids(s):
         put(s.t+'/scans/T5B.json',dict(id='T5A')); s.assertRaises(AssertionError,scan.settings,'T5B'); s.assertRaises(AssertionError,accept.accept,'T5B')
         put(s.t+'/scans/T5.json',dict(id='T5',parts=[['T5B','x']])); put(s.t+'/cache_scan/T5B.json',dict(id='T5A',chapters=[])); s.assertEqual(scan.settings('T5')['id'],'T5')

@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains thirteen books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains fifteen books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -19,9 +19,11 @@
 | GW | Gospel Workers | 131,309 | 333 |
 | SP1 | The Spirit of Prophecy, Volume 1 | 117,397 | 4 |
 | SP2 | The Spirit of Prophecy, Volume 2 | 110,060 | 4 |
-| Total | | 1,925,845 | 6,391 |
+| SP3 | The Spirit of Prophecy, Volume 3 | 108,347 | 4 |
+| SP4 | The Spirit of Prophecy, Volume 4 | 127,498 | 347 |
+| Total | | 2,161,690 | 6,742 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 700 chapters and 18,655 paragraphs. The word mapper splits some hyphenated words and processes 1,928,723 tokens. Of these, 827,263 count toward searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 768 chapters and 20,622 paragraphs. The word mapper splits some hyphenated words and processes 2,164,868 tokens. Of these, 930,605 count toward searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 ## Rebuild an electronic text
 
@@ -38,7 +40,7 @@ The scripts write `cache/<ID>.json`. Corrections to the typed texts are recorded
 
 ## Prepare one scan transcription
 
-MH, COL, CT, GW, SP1 and SP2 use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
+MH, COL, CT, GW and SP1–SP4 use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
 
 Work on one book at a time. First identify the exact edition and inspect its title, copyright and printer’s leaves. Record whether the scan is a dated printing, an undated copy of an early setting, or a later comparison witness. The selected scans have download addresses and OCR checksums in `scan/archive-inputs.json`. For a new book, record the archive metadata in `sources/<ID>/sources.json` before running `start`. An old copyright notice alone does not date a printing. Include only text traced to an eligible early edition. Exclude later editorial additions.
 
@@ -67,7 +69,7 @@ When the text and its selection are ready, run this from `tools/library/` to cop
 python3 -I scan/accept.py MH
 ```
 
-Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. SP1 omits the introduction signed “J. W.” and starts on p. 17. SP2 omits the publishers’ preface and starts on p. 9. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
+Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. SP1 omits the introduction signed “J. W.” and starts on p. 17. SP2 and SP3 start on p. 9 after the publishers’ prefaces. SP3 omits the unsigned note on Luke 23:43 on p. 157. SP4 starts on p. 17 and ends before the appended material. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
 
 ## Map, pack and verify
 
@@ -96,13 +98,13 @@ npm test
 npm run build
 ```
 
-The scanner tests use local fixtures without PDFs, OCR engines or network access. They need Python, NumPy and Pillow. The JavaScript suite independently recounts words, checks references and notes, and checks library loading and indexing. Its browser checks need `playwright-core`, and its original-language source comparison needs the download described in [tools/index](../index/README.md). Check the output for skipped tests. Review the resulting book in the page before proceeding to another book.
+The 22 scanner tests use local fixtures without PDFs, OCR engines or network access. They need Python, NumPy and Pillow. The JavaScript suite independently recounts words, checks references and notes, and checks library loading and indexing. Its browser checks need `playwright-core`, and its original-language source comparison needs the download described in [tools/index](../index/README.md). Check the output for skipped tests. Review the resulting book in the page before proceeding to another book.
 
 `pack.py` writes the catalogue and book files in `data/library/`. Each book filename contains a content hash. `sources/`, `cache_scan/` and `cache/` are working inputs and are not committed with the packed library.
 
 ## Printed references and editorial choices
 
-A printed reference label stays visible even when its link is corrected to the verse whose words are quoted. Seven packed link records represent six printed labels with such corrections. The Genesis label occupies two records because its target crosses a chapter boundary.
+A printed reference label stays visible even when its link is corrected to the verse whose words are quoted. Nine packed link records represent eight printed labels with such corrections. The Genesis label occupies two records because its target crosses a chapter boundary.
 
 | Book and printed page | Printed label | Linked verses |
 |---|---|---|
@@ -112,6 +114,10 @@ A printed reference label stays visible even when its link is corrected to the v
 | MH 287 | Matt. 5:42, 43 | Matthew 25:42 and 25:43 |
 | ED 68 | Prov. 8:8 | Proverbs 8:18 |
 | CT 282 | Matt. 11:28 | Matthew 11:29 |
+| SP4 80 | Matt. 11:23 | Matthew 11:28 |
+| SP4 285 | Isa. 58:12, 13 | Isaiah 58:12–14 |
+
+Two chapter references are spelled out in the prose. SP3 p. 89 links to John 15–17. SP4 p. 189 links to Revelation 22 and retains the nearby note pointing to Revelation 22:18–19. The scanner’s acceptance step adds the whole-chapter links to the original wording.
 
 GW follows the 1915 revised and enlarged compilation, not the 1892 volume. Its printed p. 398 attributes the Acts 10:34 quotation to Paul, although Peter speaks that verse. The printed attribution and reference label remain, and the link continues to Acts 10:34. This source inconsistency does not add another corrected link record. The [source credits](../../THIRD-PARTY.md) describe its editorial punctuation readings and corrected misprints.
 

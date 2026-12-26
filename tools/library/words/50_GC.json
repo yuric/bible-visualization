@@ -92,6 +92,7 @@
   "furthers": "further (advance)"
 },
 "split": [
+  {"forms": "god", "to": "god (other gods)", "raw": "(?i)thine heart as the heart of <god>"},
   {"forms": "second", "to": "second (support)", "re": "(?i)and <second> the testimony"},
   {"forms": "state", "to": "state (nation)", "re": "(?i)dreaded in a <state>"},
   {"forms": "several", "to": "several (separate)", "re": "(?i)(the|its|their|his) <several> (writers|parishes|passages|congregations|mothers)"},

@@ -1,0 +1,31 @@
+{
+"about": "Readings specific to The Spirit of Prophecy, volume 3.",
+"split": [
+  {"forms": "just", "to": "", "re": "(?i)<just> in the midst of"},
+  {"forms": "just", "to": "just (right)", "re": "(?i)resurrection of the <just>|the <just> from their graves"},
+  {"forms": "kind", "to": "kind", "re": "(?i)some <kind> persons"},
+  {"forms": "lay", "to": "lay", "re": "(?i)wilt thou <lay> down thy life|<lay> the matter before the"},
+  {"forms": "lay", "to": "lie", "re": "(?i)linen clothes <lay> by themselves"},
+  {"forms": "lord", "to": "lord (master)", "re": "(?i)<lord> of the vineyard had"},
+  {"forms": "meat", "to": "meat", "re": "(?i)healthful <meat>"},
+  {"forms": "another", "to": "", "re": "(?i)unto one of <another> nation"},
+  {"forms": "ever", "to": "", "re": "(?i)should <ever> authorize"},
+  {"forms": "ever", "to": "ever (always)", "re": "(?i)counsel has <ever> been rejected|god’s truth have <ever>|had <ever> (regarded jesus|been to him|been open|rested with pity|been ready to|before protected)|jesus <ever> carried|thus he <ever> identifies|because he <ever> remained|reproach have <ever> been|has <ever> hated his servants|assurance has <ever> been|fallen foe <ever> work|had <ever> been the great sin"},
+  {"forms": "one", "to": "one", "re": "(?i)in breaking <one> the whole|twelve but that <one> was a devil|(angels|guarding the sepulcher) <one> of whom could"},
+  {"forms": "one", "to": "", "re": "(?i)in stephen <one> as highly|meet <one> so powerful|position but <one> on an equality|question and <one> which affected|<one> was in command whom"},
+  {"forms": "only", "to": "only (sole)", "re": "(?i)(great|last) and <only> (remedy|appeal)|communicate to him <only>|faith in him <only>|by works <only>|in word <only>|their judgment <only> was"},
+  {"forms": "professions", "to": "profession", "re": "(?i)all <professions> of christianity"},
+  {"forms": "refined", "to": "refine", "re": "(?i)fitted and <refined> for the"},
+  {"forms": "save", "to": "save", "re": "(?i)<save> thyself and come down"},
+  {"forms": "save", "to": "", "re": "(?i)<save> new applications|offense <save> their faith|from all <save> their own nation"},
+  {"forms": "striking", "to": "strike", "re": "(?i)<striking> terror and anguish"},
+  {"forms": "one", "to": "", "re": "(?i)<one> would expect to find|the <one> following the crucifixion|the scene was <one> of the greatest confusion|<one> with so little stamina"},
+  {"forms": "well", "to": "well", "re": "(?i)<well> -disciplined family"},
+  {"forms": "while", "to": "while (a time)", "re": "(?i)conversing with them the <while>"},
+  {"forms": "subject", "to": "subject", "re": "(?i)unpromising <subject>|the <subject> was so well known"},
+  {"forms": "subjects", "to": "subject", "re": "(?i)heal these <subjects>"},
+  {"forms": "will", "to": "will (purpose)", "re": "(?i)his individual <will>|ill- <will> of the people|he should <will> this to be so"},
+  {"forms": "would", "to": "will (purpose)", "re": "(?i)and ye <would> not$"},
+  {"forms": "wouldest", "to": "will (purpose)", "re": "(?i)whither thou <wouldest>"}
+]
+}

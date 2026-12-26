@@ -70,6 +70,18 @@ const parts = {
     const groups = (LIB.groups || []).filter(g => LIB.vols.some(v => v.g === g.id)), g = groups.find(g => HERS.filter(s => vol(s).g === g.id).length > 1);
     const total = LIB.vols.reduce((a, v) => a + v.bytes, LIB.words.bytes);
     if (total > 5e6) ok('Everything gives its size before loading', (await q.text('[data-quick=all]')).includes(`${+(total / 1e6).toFixed(1)} MB`));
+    for (const s of HERS) {
+      const v = vol(s), m = /^([A-Z]+)(\d+)$/.exec(v.id); if (!m) continue;
+      for (const query of [m[2] + m[1], ...(/\d$/.test(v.s) ? [v.s] : [])]) {
+        await p.fill('#shelf .find', query);
+        same(`${query} in the picker identifies one volume`, await p.locator('#shelf .src:visible').evaluateAll(A => A.map(e => +e.dataset.row)), [s]);
+      }
+    }
+    const prefix = String(vol(HERS[0]).y).slice(0, 3);
+    await p.fill('#shelf .find', prefix);
+    const matches = await p.locator('#shelf .src:visible').evaluateAll(A => A.map(e => +e.dataset.row));
+    ok('partial years still find matching editions', HERS.filter(s => String(vol(s).y).startsWith(prefix)).every(s => matches.includes(s)));
+    await p.fill('#shelf .find', '');
     if (g) {
       same('group names and order', await p.locator('[data-fold] span').allTextContents(), groups.map(g => g.n));
       const L = HERS.filter(s => vol(s).g === g.id), i = groups.indexOf(g), fold = p.locator(`[data-fold="${i}"]`), all = p.locator(`[data-many="${i}"]`), state = () => all.getAttribute('aria-checked');
@@ -264,6 +276,13 @@ const parts = {
     { const site = await serve(f => f === file(s1) ? { wait: 1800 } : null), q = await open('', { site }); q.name = 'typing while a book comes'; await q.set([0, 1, s1]); await q.p.click('#q'); await q.p.keyboard.type(word); await wait(150); ok('typing: it says that the book is loading', /^Loading .* found in a moment\.$/.test(await q.text('#sugmsg')), await q.text('#sugmsg')); await q.p.fill('#q', ''); await q.p.keyboard.type('mercy s'); await q.idle(600); same('typing: what was typed is still there, and so is the cursor', await q.p.evaluate(() => [document.querySelector('#q').value, document.activeElement.id]), ['mercy s', 'q']); await q.done(); site.close(); }
     { const site = await serve(f => f === file(s1) ? { wait: 1200 } : f === file(s2) ? { wait: 2800 } : null), q = await open('', { site }); q.name = 'a book turned off while another loads'; await q.set([0, 1, s1, s2]); await wait(200); await q.set([0, 1, s1]); await q.p.waitForFunction(s => __galaxy.EN.has(s), s1, { timeout: T }); await wait(700); ok('turned off while loading: nothing waits any more', !/Loading/.test(await q.text()) && !await q.p.evaluate(() => document.querySelector('[data-wait]')), (await q.text()).slice(0, 200)); await q.idle(300); same('turned off while loading: it does not come on by itself', [(await q.st()).on, (await q.st()).sky], [`0,1,${s1}`, `0,1,${s1}`]); await q.done(); site.close(); }
     { const q = await open('', { before: () => { const no = () => { throw new DOMException('no', 'SecurityError'); }; Object.defineProperty(window, 'localStorage', { get: no }); } }); q.name = 'a browser that stores nothing'; await q.p.click('[data-shape=twin]'); await wait(300); await q.p.click('[data-shape=milkyway]'); await wait(300); await q.set([0, 1, s1]); await q.idle(700); same('nothing stored: a shape chosen by hand holds', (await q.st()).shape, 'milkyway'); await q.done(); }
+  },
+  /* A long title beside the two buttons must leave space to move to the next paragraph. */
+  async arrows() {
+    const s = HERS.reduce((a, b) => title(a).length >= title(b).length ? a : b), q = await open(`#${S[s].id}.${vol(s).ct[0][0] || 'intro'}.1`, { w: 568, h: 320, touch: true });
+    await q.idle(); const next = q.p.locator('[data-step="1"]');
+    ok('the next paragraph button fits beside the title', await next.evaluate(e => e.getBoundingClientRect().right <= document.querySelector('#side').getBoundingClientRect().right));
+    await next.tap({ timeout: 3000 }); same('the next paragraph opens', (await q.st()).verse, S[s].from + 1); await q.done();
   },
   /* 8. small and odd screens: the top row in one line, tabs and boxes inside the panel */
   async screens() {

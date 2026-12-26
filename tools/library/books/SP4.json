@@ -1,0 +1,22 @@
+{
+"about": "Readings specific to The Spirit of Prophecy, volume 4.",
+"split": [
+  {"forms": "ever", "to": "ever (always)", "re": "(?i)he <ever> believed that the lord|had <ever> been dark to"},
+  {"forms": "kind", "to": "kind (sort)", "re": "(?i)of no ordinary <kind>"},
+  {"forms": "nobility", "to": "nobility", "re": "(?i)the <nobility> of england"},
+  {"forms": "noted", "to": "note (distinction)", "re": "(?i)was <noted> for her carefulness"},
+  {"forms": "novel", "to": "novel (book)", "re": "(?i)<novel> -reader"},
+  {"forms": "one", "to": "one", "re": "(?i)when <one> witness was forced|injured <one> human being|favored any <one> denomination"},
+  {"forms": "one", "to": "", "re": "(?i)must <one> day come to be|with <one> competent to discuss|the <one> brought to view in"},
+  {"forms": "only", "to": "only (sole)", "re": "(?i)ancient israel <only>"},
+  {"forms": "prosecute", "to": "prosecute", "re": "(?i)<prosecute> and reduce him to"},
+  {"forms": "seeing", "to": "", "re": "(?i)<seeing> it is a question"},
+  {"forms": "state", "to": "state (condition)", "re": "(?i)the <state> and corruption of the|the <state> denoted in the parable"},
+  {"forms": "subject", "to": "subject (topic)", "re": "(?i)every <subject> to which he"},
+  {"forms": "subject", "to": "subject", "re": "(?i)the <subject> of its authority"},
+  {"forms": "would", "to": "will (purpose)", "re": "(?i)and ye <would> not oh"},
+  {"forms": "thought", "to": "thought", "re": "(?i)a distant <thought> of disturbing"},
+  {"forms": "train", "to": "train (of a robe)", "re": "(?i)<train> of his glory filled"},
+  {"forms": "owned", "to": "own (acknowledge)", "re": "(?i)<owned> and approved of god"}
+]
+}

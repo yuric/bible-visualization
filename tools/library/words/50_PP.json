@@ -63,6 +63,7 @@
   "aggravates": "aggravate (make worse)"
 },
 "split": [
+  {"forms": "only", "to": "only (sole)", "re": "(?i)infinite love and wisdom <only> could devise|not smooth things <only> that are spoken|not for pardon <only> that he prayed"},
   {"forms": "let", "to": "rent", "re": "(?i)<let> (it out to husbandmen|out his vineyard)"},
   {"forms": "study studied", "to": "study (strive)", "re": "(?i)that ye <study> to be quiet|<study> to show thyself|plan and <study> to please|constantly <studied> to devise"},
   {"forms": "grace graces", "to": "grace (charm)", "re": "(?i)natural <grace> and radiant|quiet <graces> of the flowers|modesty and <grace> of jesus|freshness and <grace> of|<grace> and (dignity|beauty)|<graces> of oratory|an unconscious <grace>"},

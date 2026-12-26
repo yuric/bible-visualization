@@ -866,11 +866,12 @@
   /* Search opens just the groups that match. Clearing it restores the reader’s own folds. Never switch invisible books from a filtered list. */
   function filterShelf() {
     const shelf = $('shelf'), flat = t => t.normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g, ''), terms = flat(shelf.querySelector('.find').value).split(' ').filter(Boolean);
-    const exact = terms.length === 1 && SRC.find(o => o.id === terms[0]);
+    /* A sign also reads in reverse (1T). A single digit identifies a volume. Two or more can also be part of an edition year. */
+    const sign = terms.join('').replace(/^(\d+)([a-z]+)$/, '$2$1'), exact = SRC.find(o => o.id === sign);
     let any = false;
     for (const x of shelf.querySelectorAll('.src')) {
       const s = +x.dataset.row, o = SRC[s], t = flat(`${o.n} ${o.id} ${o.vol?.y || 'bible'} ${groupOf(s)?.n || ''}`);
-      x.hidden = exact ? o !== exact : !terms.every(w => t.includes(w)); if (!x.hidden) any = true;
+      x.hidden = exact ? o !== exact : !terms.every(w => /^\d$/.test(w) ? t.split(' ').includes(w) : t.includes(w)); if (!x.hidden) any = true;
     }
     for (const el of shelf.querySelectorAll('section')) {
       el.hidden = !el.querySelector('.src:not([hidden])');

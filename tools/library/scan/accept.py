@@ -16,6 +16,17 @@ def book(id):
         ranges,_,junk=common.parse(target)
         assert k>0 and j>0 and cite[2]==printed and ranges and all(ranges) and not junk,(id,chapter,k,j,printed,target)
         cite[3]=ranges
+    # A reference may use a spelled-out chapter or depend on the preceding paragraph.
+    # Keep the printed phrase visible and require a unique, unlinked location.
+    for chapter,k,phrase,target in S.get('prose_links',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        p=ch['paras'][k-1]
+        ranges,_,junk=common.parse(target)
+        assert k>0 and phrase and p['t'].count(phrase)==1 and ranges and all(ranges) and not junk,(id,chapter,k,phrase,target)
+        a=p['t'].index(phrase); z=a+len(phrase)
+        assert all(pos+n<=a or pos>=z for pos,n,*_ in p['c']),(id,chapter,k,phrase,'overlap')
+        p['c'].append([a,len(phrase),phrase,ranges])
+        p['c'].sort(key=lambda r:r[0])
     # Exclude a standalone closing contribution by a different writer.
     # Check both ends so a later OCR or paragraph change cannot drop author text.
     for chapter,start,end in S.get('omit_closing',[]):

@@ -617,6 +617,7 @@
   "ills": "ill (bad)"
 },
 "split": [
+  {"forms": "only", "to": "only (sole)", "re": "(?i)with secular interests <only> legislative halls"},
   {"forms": "patient", "to": "patient (sick person)", "re": "(?i)\\b(a|the|that|his|her|both) <patient([’']s)?>|suffering <patient>", "not": "(?i)<patient>(, [\\w-]+(ing|ful|ed|ous)\\b|, (kind|meek|gentle|humble|calm|quiet|earnest|protracted|reverent)\\b|,? (endurance|toil|teacher|sufferer|animals|perseverance|instruction|leader|waiting|beasts|sadness|tenderness|shepherd|effort|continuance|love|courageous|labor|service|forbearance|working|and (loving|kind|gentle|humble|tender|persevering|forbearing))\\b)"},
   {"forms": "draft", "to": "draught (strain)", "re": "(?i)strong <draft> upon"},
   {"forms": "corn", "to": "corn (maize)", "re": "(?i)wheat <corn> and oats"},
