@@ -1,8 +1,8 @@
 {
   "name": "bible-visualization",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "The whole Bible as an interactive 3D galaxy: every verse is a star, every word is searchable.",
+  "description": "The whole Bible as an interactive 3D galaxy: every verse is a star, every word is searchable. Books by Ellen G. White can be added as galaxies of their own.",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs data dist/index.html https://bible-visualization.yuric.workers.dev",

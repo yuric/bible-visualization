@@ -2,7 +2,7 @@
    createOriginal(D, X, buf, EN, code) -> the same shape as createIndex in words.js
    buf = the unzipped heb.gz or grk.gz (layout in tools/index/README.md), EN = the English index, code = 'heb' or 'grk'. */
 function createOriginal(D, X, buf, EN, code) {
-  const grk = code === 'grk', N = D.n || D.bookOf.length, u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), dec = new TextDecoder(), up4 = x => (x + 3) & ~3;
+  const grk = code === 'grk', N = D.bible || D.n || D.bookOf.length, u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), dec = new TextDecoder(), up4 = x => (x + 3) & ~3;
   let at = 4, len = dv.getUint32(0, true); const J = JSON.parse(dec.decode(u8.subarray(at, at + len))); at = up4(at + len); len = dv.getUint32(at, true); at += 4;
   const { first, n: count } = J, end = first + count, lex = J.lex, F = lex.length, lines = dec.decode(u8.subarray(at, at + len)).split('\n'); at = up4(at + len);
   const n = (u8.byteLength - at) >> 1, id = (u8.byteOffset + at) % 2 ? new Uint16Array(u8.slice(at).buffer, 0, n) : new Uint16Array(u8.buffer, u8.byteOffset + at, n);
