@@ -113,6 +113,18 @@ for (const s of HERS) { let bad = 0; const by = new Map(); VOLS[s - 2].c.forEach
 /* notes that name a book of history: each at its paragraph, at the end of a word or a sentence; the number the README gives */
 { for (const s of HERS) { const M = VOLS[s - 2].n || []; same(`${S[s].id}: notes`, Array.from({ length: S[s].to - S[s].from }, (_, p) => IX.notes(S[s].from + p).map(x => [p, x.at, x.note])).flat(), M); ok(`${S[s].id}: notes stand after a word`, M.every(([p, at]) => at > 0 && /[\p{L}.,;:!?’”—)]/u.test(VOLS[s - 2].t[p][at - 1]) && !/^\p{L}/u.test(VOLS[s - 2].t[p].slice(at)))); ok(`${S[s].id}: Ibid. and Idem are written out`, M.filter(x => /^(See )?(Ibid|Idem)/.test(x[2]) && !/\(.+\)$/.test(x[2])).length <= 1); }
   const said = /the ([\d,]+) notes in \*The Great Controversy\*/.exec(fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8')), gc = LIB.vols.findIndex(v => v.id === 'GC'); if (gc >= 0) same('the README gives their number', said?.[1], fmt(VOLS[gc].n.length)); same('a verse has no notes', IX.notes(5), []); }
+// Testimonies 1: a printed abbreviation stays visible, and the contributor note
+// sits before, not after, the whitespace at the excluded excerpt's boundary.
+{
+  const at = LIB.vols.findIndex(v => v.id === 'T1');
+  if (at !== -1) {
+    IX.use(ALL);
+    ok('T1: Saint Albans is searched by its full name', ask('Saint Albans').L.includes('Saint Albans 2'));
+    const book = VOLS[at], note = book.n.find(row => row[2].startsWith('The two quoted sentences by James White'));
+    ok('T1: omission note anchors at the end of the preserved lead-in', !!note && book.t[note[0]].slice(note[1]-7,note[1]+6) === 'stated, While');
+    ok('T1: printed St. Albans spelling is unchanged', book.t.join(' ').split('St. Albans').length === 3);
+  }
+}
 for (const [a, z] of [[0, 0], [5, 16], [5, 17], [100, 2000]]) same(`verses ${a} to ${z}, a long passage?`, IX.wide(a, z), z - a + 1 > 12); same('a verse prints no references', IX.cites(0), []); for (const on of [ALL, [0, 1, first], [1, last]]) { IX.use(on); const R = refs.filter(r => on.includes(r.s)), V = new Set([any(refs).a, 0, N - 1, 26136]); for (let i = 0; i < 250; i++) { const r = any(refs); V.add(r.a + Math.floor(rnd() * (r.b - r.a + 1))); }
   for (const v of V) { const here = R.filter(r => r.a <= v && v <= r.b), near = [...new Set(here.filter(r => !r.wide).map(r => r.star))], far = [...new Set(here.map(r => r.star))].filter(x => !near.includes(x)), got = IX.citedBy(v); same(`who cites ${place(v)}, with ${on}`, got.map(c => [c.star, c.wide]), [...near.map(x => [x, false]), ...far.map(x => [x, true])]); ok(`labels at ${place(v)}`, got.every(c => here.some(r => r.star === c.star && r.label === c.label && r.wide === c.wide && r.right === c.right)) && IX.citedN(v) === got.length); } }
 

@@ -68,14 +68,17 @@ def book(id):
         p['t']=text
         p.setdefault('n',[]).append([len(text),note+(f' ({source[0]})' if source else '')])
     # Move a printed editorial gloss or label outside the author's words.
-    for chapter,k,phrase,note in S.get('edition_notes',[]):
+    for chapter,k,phrase,note,*placement in S.get('edition_notes',[]):
         ch,=[c for c in b['chapters'] if c['no']==chapter]
         p=ch['paras'][k-1]
         assert k>0 and phrase and note and p['t'].count(phrase)==1,(id,chapter,k,phrase,'gloss shifted')
         left,_,right=p['t'].partition(phrase)
         assert left and not p.get('n') and all(a+n<=len(left) for a,n,*_ in p['c']),(id,chapter,k,'check offset')
         p['t']=left+right
-        p['n']=[[len(left),note]]
+        assert placement in ([], ['before-space']), (id, chapter, k, 'unknown edition-note placement')
+        at=len(left.rstrip()) if placement else len(left)
+        assert at>0, (id, chapter, k, 'missing edition-note anchor')
+        p['n']=[[at,note]]
     # Note a visible break in the witness without altering words or their offsets.
     for chapter,k,anchor,note in S.get('source_break_notes',[]):
         ch,=[c for c in b['chapters'] if c['no']==chapter]

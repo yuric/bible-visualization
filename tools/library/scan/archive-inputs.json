@@ -257,5 +257,13 @@
       "bytes": 5743999,
       "sha256": "7f2652e47e6c874b16397c28477089b2cbd044d55ecae3f128133c913b9416e0"
     }
+  },
+  "T1": {
+    "EllenG.WhiteTestimoniesForTheChurchWithABiographicalSketchOfThe": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimoniesForTheChurchWithABiographicalSketchOfThe/1885_testimoniesForTheChurch_v1_n1-14.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimoniesForTheChurchWithABiographicalSketchOfThe/1885_testimoniesForTheChurch_v1_n1-14_djvu.xml",
+      "bytes": 14286074,
+      "sha256": "ff07558a3cd13a9a4913a2e6dfed60f6015409f5a7d0bbbbf4efe3b891e01c65"
+    }
   }
 }
