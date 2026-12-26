@@ -87,7 +87,7 @@
   {"forms": "wealth", "to": "wealth (welfare)", "re": "(?i)another[’]s <wealth>"},
   {"forms": "letters", "to": "letter (learning)", "re": "(?i)knoweth this man <letters>|men of <letters>|<letters> flourished"},
   {"forms": "translated", "to": "translate (transfer)", "re": "(?i)hath <translated> us into"},
-  {"forms": "whole", "to": "whole (healthy)", "re": "(?i)\\b(made|maketh|make) (me |thee |you |him |them |her )?<whole>|\\bbe <whole>( need|$| as| and without)|\\bwhit <whole>|\\bbecame <whole>|before you <whole>|maimed to be <whole>|every sufferer <whole>|spiritually <whole>|restored <whole> as|them that are <whole>|heart is <whole>", "not": "(?i)cannot be made <whole>|made <whole> (a|the|chapters|nations|cities|families|villages)\\b"},
+  {"forms": "whole", "to": "whole (healthy)", "re": "(?i)\\b(made|maketh|make) (me |thee |you |him |them |her )?<whole>|\\bbe <whole>( need|$| as| and without)|\\bwhit <whole>|\\bbecame <whole>|before you <whole>|maimed to be <whole>|every sufferer <whole>|spiritually <whole>|restored <whole> as|them that are <whole>|heart is <whole>", "not": "(?i)priest was to be <whole>|cannot be made <whole>|made <whole> (a|the|chapters|nations|cities|families|villages)\\b"},
   {"forms": "compass compassed", "to": "compass (bring about)", "re": "(?i)\\bto <compass> (his death|the (destruction|ruin))|had <compassed> (his death|the destruction)"},
   {"forms": "fan", "to": "fan (winnowing)", "re": "(?i)whose <fan> (is|was) in his hand"},
   {"forms": "will", "to": "will (purpose)", "re": "(?i)whomsoever i <will>|whensoever ye <will>|<will> to serve him( |$)|whom <will> ye that i|\\bif he <will> have him\\b|^(christ|side of christ|of christ) <will>|(^| )<will> ye that i release", "not": "(?i)christ <will> impart"},

@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains ten books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains eleven books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -16,9 +16,10 @@
 | MH | The Ministry of Healing | 119,539 | 565 |
 | ED | Education | 75,212 | 438 |
 | CT | Counsels to Teachers, Parents, and Students | 138,725 | 259 |
-| Total | | 1,567,079 | 6,050 |
+| GW | Gospel Workers | 131,309 | 333 |
+| Total | | 1,698,388 | 6,383 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 15,457 paragraphs. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 16,944 paragraphs. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 ## Rebuild an electronic text
 
@@ -35,7 +36,7 @@ The scripts write `cache/<ID>.json`. Corrections to the typed texts are recorded
 
 ## Prepare one scan transcription
 
-The three new books, MH, COL and CT, use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
+The four scan transcriptions, MH, COL, CT and GW, use the [scan tool](scan/README.md). It uses macOS Vision through a compiled Swift helper, Tesseract 5, Poppler’s PDF tools, Python, NumPy and Pillow. The detailed guide describes the source layout, settings and review sheets. Use `python3 -I` for that tool because it reads downloaded files.
 
 Work on one book at a time. First identify the exact edition and inspect its title, copyright and printer’s leaves. Record whether the scan is a dated printing, an undated copy of an early setting, or a later comparison witness. The selected scans have download addresses and OCR checksums in `scan/archive-inputs.json`. For a new book, record the archive metadata in `sources/<ID>/sources.json` before running `start`. An old copyright notice alone does not date a printing. Include only text traced to an eligible early edition. Exclude later editorial additions.
 
@@ -52,7 +53,7 @@ python3 -I scan.py whole MH
 python3 -I scan.py sample MH 40
 ```
 
-`read` and `merge` use several processes. `JOBS=4` limits their concurrency. `alone` compares the result with the primary scan alone when a second scan is available. CT has only one scan witness. Multiple OCR readings of one copy do not provide independent printed evidence, and two scans can photograph the same copy.
+`read` and `merge` use several processes. `JOBS=4` limits their concurrency. `alone` compares the result with the primary scan alone when a second scan is available. CT and GW each have only one scan witness. Multiple OCR readings of one copy do not provide independent printed evidence, and two scans can photograph the same copy.
 
 Review every work-list item against the page image. Put decisions in `scans/<ID>.json`, or use `python3 -I scan.py answer ID answers.txt`, then rebuild and rerun the checks. Never edit `cache_scan/<ID>.json` by hand. Read the whole text for sense, inspect the whole-book report and compare a fresh sample with the printed pages. Check page coverage and paragraph boundaries as well as words and punctuation. A clean sample is useful evidence but cannot establish that the whole text is error-free.
 
@@ -64,7 +65,7 @@ When the text and its selection are ready, run this from `tools/library/` to cop
 python3 -I scan/accept.py MH
 ```
 
-Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
+Acceptance checks chapter identifiers and preserves source credits outside the word map. CT’s 35 source credits and GW’s 102 source credits are notes. Titles, subheadings, mottoes and publishers’ prefaces are not counted as prose. The scan settings hold page selections, exclusions and reading decisions. Do not accept the next book yet. `words.py` processes every book it finds in `cache/`.
 
 ## Map, pack and verify
 
@@ -109,4 +110,6 @@ A printed reference label stays visible even when its link is corrected to the v
 | ED 68 | Prov. 8:8 | Proverbs 8:18 |
 | CT 282 | Matt. 11:28 | Matthew 11:29 |
 
-The source credits describe remaining OCR uncertainties and the limits of each witness. Spelling and punctuation are normalized in places, and a few documented plain misprints are corrected. Historical citations in GC and source notes in CT are displayed separately from the word map. The project’s bracketed expansions of repeated GC citations are editorial additions.
+GW follows the 1915 revised and enlarged compilation, not the 1892 volume. Its printed p. 398 attributes the Acts 10:34 quotation to Paul, although Peter speaks that verse. The printed attribution and reference label remain, and the link continues to Acts 10:34. This source inconsistency does not add another corrected link record. The [source credits](../../THIRD-PARTY.md) describe its editorial punctuation readings and corrected misprints.
+
+The source credits describe remaining OCR uncertainties and the limits of each witness. Spelling and punctuation are normalized in places, and a few documented plain misprints are corrected. Historical citations in GC and source notes in CT and GW are displayed separately from the word map. The project’s bracketed expansions of repeated GC citations are editorial additions.

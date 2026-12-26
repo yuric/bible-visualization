@@ -34,5 +34,13 @@
       "bytes": 12202313,
       "sha256": "82677ead51964e203a5cf4e04a5e4fe7e5d7a94260bf6366dc61bab1b95e474f"
     }
+  },
+  "GW": {
+    "gospelworkersins00whit": {
+      "pdf": "https://archive.org/download/gospelworkersins00whit/gospelworkersins00whit.pdf",
+      "xml": "https://archive.org/download/gospelworkersins00whit/gospelworkersins00whit_djvu.xml",
+      "bytes": 11648799,
+      "sha256": "1e1f0f64f0541ed5e866860e063b83ce52addc9444b2f9052045d05813f70555"
+    }
   }
 }

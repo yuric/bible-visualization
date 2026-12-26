@@ -181,6 +181,23 @@ class Merge(Case):
     def test_tie(s):
         s.patch(pages,'leaves',lambda b,q:1 if q=='a' else 3); s.patch(merge,'plain',lambda b,q,n:'nothing like it' if (q,n)==('b',1) else 'one two three four five six seven eight'); s.assertEqual(merge.partners('X',dict(scans=['a','b'])),{1:2})
 class Decisions(Case):
+    def test_title_words(s):
+        F=object.__new__(finish.Finished)
+        F.S={}; F.stops=lambda:{}; F.holes=lambda:{}; F.opening={}
+        # A title line can carry tentative marks, but is never used as paragraph text.
+        F.pars=[dict(kind='X',first=1,T=[types.SimpleNamespace(kind='w',t='Heading')])]
+        F.suspect()
+    def test_reference_swap(s):
+        # The same printed label appears twice. Change the second destination only.
+        jude=common.parse('Jude 9')[0]; rev=common.parse('Revelation 12:10')[0]
+        row=[0,0,'Jude 9.',jude]
+        put(s.t+'/cache_scan/X.json',dict(id='X',chapters=[dict(no='3',paras=[dict(c=[row,row])])]))
+        cfg=s.t+'/scans/X.json'
+        put(cfg,dict(id='X',citation_fixes=[['3',1,2,'Jude 9.','Revelation 12:10']]))
+        c=accept.book('X')['chapters'][0]['paras'][0]['c']
+        s.assertEqual(c,[row,[0,0,'Jude 9.',rev]])
+        put(cfg,dict(id='X',citation_fixes=[['3',1,2,'Jude 8.','Revelation 12:10']]))
+        s.assertRaises(AssertionError,accept.book,'X')
     def test_ids(s):
         put(s.t+'/scans/T5B.json',dict(id='T5A')); s.assertRaises(AssertionError,scan.settings,'T5B'); s.assertRaises(AssertionError,accept.accept,'T5B')
         put(s.t+'/scans/T5.json',dict(id='T5',parts=[['T5B','x']])); put(s.t+'/cache_scan/T5B.json',dict(id='T5A',chapters=[])); s.assertEqual(scan.settings('T5')['id'],'T5')

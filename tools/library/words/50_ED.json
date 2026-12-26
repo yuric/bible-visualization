@@ -90,7 +90,6 @@
   {"forms": "current", "to": "current (prevalent)", "re": "(?i)<current> (methods|interpretations|religious|theory|in (our|society))"},
   {"forms": "compass", "to": "compass (extent)", "re": "(?i)a narrow <compass>|within the <compass>|the whole <compass>"},
   {"forms": "tax taxed", "to": "tax (strain)", "re": "(?i)<taxed> to the utmost|equally <taxed>|heaviest <tax> upon their powers|<tax> his resources"},
-  {"forms": "taxation", "to": "tax (strain)", "re": "(?i)mental <taxation>"},
   {"forms": "application", "to": "application (diligence)", "re": "(?i)untiring <application>|genius and <application>|energy(,| and)? ?<application>|power of <application>|without <application>|closest <application>"},
   {"forms": "measures", "to": "measure", "re": "(?i)(twenty|two|three|six) <measures>|lord <measures>|that <measures> with"},
   {"forms": "measure", "to": "measure (step)", "re": "(?i)precautionary <measure>|this <measure> (passed|had been)|passing of the <measure>|every <measure> which they|first public <measure>"},

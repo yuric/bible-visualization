@@ -144,7 +144,7 @@
   {"forms": "entreated", "to": "treat", "re": "(?i)\\b(evil|spitefully|courteously|shamefully) <entreated>"},
   {"forms": "charges charge", "to": "charge (expense)", "re": "(?i)\\bown <charges?>|\\bbe at <charges>|\\bpaid the <charges>", "not": "their own <charge>"},
   {"forms": "preferred preferring", "to": "prefer (bring forward)", "re": "(?i)<prefer(red|ring)> their charges"},
-  {"forms": "relation", "to": "relate", "re": "(?i)<relation> of (his experience|events)"},
+  {"forms": "relation", "to": "relation (narration)", "re": "(?i)<relation> of (his experience|events)"},
   {"forms": "breakers breaker", "to": "breaker (transgressor)", "re": "(?i)<breakers?> of the law|truce- ?<breakers>"},
   {"forms": "prosecute", "to": "prosecute", "re": "(?i)(apprehend and <prosecute>|<prosecute> and constrain)"},
   {"forms": "conviction", "to": "conviction (of guilt)", "re": "(?i)trial and <conviction>|<conviction> for high treason"},

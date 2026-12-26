@@ -161,6 +161,7 @@ class Finished(Book):
                 if re.fullmatch(r'[A-Z][a-z]*',w) and p.kind==t.kind=='w' and re.search(r'[a-z]$',p.t): inside[w.lower()]+=1
                 elif re.fullmatch('[a-z]+',w): small[w]+=1
         for q in s.pars:
+            if q['kind']=='X': continue # the chapter title comes from settings, never from these OCR words
             T=q['T']
             for i,t in enumerate(T):
                 if t.kind!='w' or q['first'] in s.opening and t is s.opening[q['first']][0]: continue # asked with the first words

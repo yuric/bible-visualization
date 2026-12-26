@@ -554,7 +554,7 @@
   {"forms": "term", "to": "term (time)", "re": "(?i)<term> after|after <term> and|school <term>"},
   {"forms": "thought", "to": "thought", "re": "(?i)up all <thought> of|tender <thought> for|time and <thought> to|cost <thought> effort|worldly <thought> into|keen <thought> and"},
   {"forms": "title", "to": "title (claim)", "re": "(?i)a <title> to the"},
-  {"forms": "tract", "to": "tract (pamphlet)", "re": "(?i)<tract> society"},
+  {"forms": "tract", "to": "tract (pamphlet)", "re": "(?i)(?<!American )<tract> society"},
   {"forms": "tragedies", "to": "tragedy (drama)", "re": "(?i)greek <tragedies>"},
   {"forms": "translation", "to": "translation (to heaven)", "re": "(?i)for <translation>"},
   {"forms": "trying", "to": "trying (hard)", "re": "(?i)most <trying> dispens|heavy and <trying>|for <trying> emerg|how <trying> are|the <trying> nature|into <trying> respons"},

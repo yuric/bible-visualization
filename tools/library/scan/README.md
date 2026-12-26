@@ -23,7 +23,7 @@ python3 -I scan.py sample ID 40             # random pages for the final measuri
 python3 -I scan.py clean  ID                # throws the page pictures away (about 0.3–1 GB a book); `read` makes them again and keeps the readings; `merge` stops without them
 ```
 
-For MH, COL and CT the settings already exist. Begin with `python3 -I scan.py fetch MH` (substitute COL or CT). `archive-inputs.json` identifies the five selected public Archive scans. Fetch stores PDFs in `../sources/ID/pdf/` and gzipped OCR in `../sources/ID/`. It checks the PDF header and verifies the size and SHA-256 of the uncompressed XML, including previously downloaded XML. A changed XML checksum or a failed download stops the pinned fetch. Other books retain the existing local source-manifest workflow.
+For a book with settings in `../scans/`, begin with `python3 -I scan.py fetch MH`, replacing MH with its ID. The public Archive scans used for MH, COL, CT and GW are listed in `archive-inputs.json`. Fetch stores PDFs in `../sources/ID/pdf/` and gzipped OCR in `../sources/ID/`. It checks the PDF header and verifies the size and SHA-256 of the uncompressed XML, including previously downloaded XML. A changed XML checksum or a failed download stops the pinned fetch. Other books retain the existing local source-manifest workflow.
 
 The pinned XML and compound counts let a clean checkout use the same archive OCR and line-end evidence. A fresh OCR run also depends on the PDF supplied by the Archive, macOS Vision, Swift, Tesseract, Poppler, installed dictionaries and which of the seven finished books have been built in `../cache/`. These can change word votes. Compare fresh output with the published book and inspect differences against the printed pages.
 
