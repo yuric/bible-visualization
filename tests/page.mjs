@@ -201,6 +201,19 @@ const parts = {
       ok('T2 incoming reply is excluded while the surviving text and source note are visible', /dated at Denmark, April 11, 1868/i.test(await body.innerText()) && !/Yours of the 23d ult/i.test(await body.innerText()) && /separately authored incoming letter/i.test(await q.text('.fns')));
     } finally { await q.done(); }
   },
+  async t3office() {
+    if (!LIB.vols.some(v => v.id === 'T3')) return;
+    const q = await open('#t3.1.28');
+    try {
+      await q.idle();
+      const body = q.p.locator('.read.ew');
+      const office = body.locator(`[data-fam="${head('office (place of business)')}"]`).filter({ hasText: /^Office$/ });
+      same('T3 publishing office has three corrected visible controls', await office.count(), 3);
+      ok('T3 printing office remains printed in context', /Office, in Rochester/.test(await body.innerText()));
+      await q.go('#t3.53.47'); await q.idle();
+      ok('T3 Black Hawk dateline remains a reader note', /Black Hawk, Colorado, Aug\. 12, 1873/.test(await q.text('.fns')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

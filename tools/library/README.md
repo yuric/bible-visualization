@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains twenty-nine books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains thirty books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -35,9 +35,10 @@
 | CET | Christian Experience and Teachings of Ellen G. White | 54,092 | 68 |
 | T1 | Testimonies for the Church, Volume 1 | 237,660 | 125 |
 | T2 | Testimonies for the Church, Volume 2 | 240,106 | 24 |
-| Total | | 3,318,582 | 7,226 |
+| T3 | Testimonies for the Church, Volume 3 | 209,074 | 3 |
+| Total | | 3,527,656 | 7,229 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 1,344 chapters and 29,448 paragraphs. The word mapper splits some hyphenated words. Of the 3,323,338 tokens it identifies, 1,415,131 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 1,437 chapters and 30,941 paragraphs. The word mapper splits some hyphenated words. Of the 3,532,718 tokens it identifies, 1,501,787 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
@@ -153,3 +154,5 @@ CET retains 40 chapters and 591 author passages on pp. 13–236. Acceptance remo
 T1 uses the collected 1885 third edition. Acceptance retains 119 chapters and 1,680 author paragraphs; 11 reader notes remain outside the word map. Run `python3 -I scan/accept.py T1` after the prepared scan review to apply the guarded contributor exclusions. See the [preparation guide](scan/PREPARATION.md) and [source credits](../../THIRD-PARTY.md).
 
 T2 retains 84 chapters and 1,581 author paragraphs. Its guarded acceptance removes an incoming reply while preserving White’s introduction and a separate reader note. Use the two checked grayscale crops of one witness for preparation, followed by `python3 -I scan/accept.py T2`. See the [preparation guide](scan/PREPARATION.md) and [source credits](../../THIRD-PARTY.md).
+
+T3 retains 93 chapters and 1,493 paragraphs from the consulted 1887 printing, with the Black Hawk dateline preserved as a separate reader note. Follow the guarded T3 column reread in the [preparation guide](scan/PREPARATION.md), then run `python3 -I scan/accept.py T3`.

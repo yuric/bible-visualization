@@ -276,3 +276,7 @@ T1 uses the 1885 third edition: biographical sketch and testimony nos. 1–14. U
 ### Testimonies for the Church, Volume 2
 
 T2 uses the collected 1885 edition of testimony nos. 15–20. Follow the [T2 preparation recipe](PREPARATION.md) for the two crop and OCR passes of the same physical witness. Review `check`, `whole`, and a fresh `sample`; then run `python3 -I accept.py T2` from this directory. Acceptance limits the indexed text to pp. 9–711 and guards the incoming-letter exclusion at T2 2.19. The text before the quoted reply and the separate source note remain. [T2 settings](../scans/T2.json).
+
+### Testimonies for the Church, Volume 3
+
+T3 uses the consulted 1887 collected printing of testimony nos. 21–25. The [T3 preparation recipe](PREPARATION.md) specifies the comparison PDF leaves and guarded Vision column reread. After review, run `python3 -I accept.py T3` from this directory. This keeps pp. 9–575 and moves the separately set Black Hawk dateline to a reader note without changing the adjacent text. [T3 settings](../scans/T3.json).
