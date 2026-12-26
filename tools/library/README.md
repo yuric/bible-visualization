@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains thirty-one books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains thirty-two books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -37,9 +37,10 @@
 | T2 | Testimonies for the Church, Volume 2 | 240,106 | 24 |
 | T3 | Testimonies for the Church, Volume 3 | 209,074 | 3 |
 | T4 | Testimonies for the Church, Volume 4 | 237,765 | 12 |
-| Total | | 3,765,421 | 7,241 |
+| T5 | Testimonies for the Church, Volume 5 | 263,480 | 1 |
+| Total | | 4,028,901 | 7,242 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 1,530 chapters and 32,834 paragraphs. The word mapper splits some hyphenated words. Of the 3,770,927 tokens it identifies, 1,602,569 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 1,620 chapters and 34,900 paragraphs. The word mapper splits some hyphenated words. Of the 4,034,899 tokens it identifies, 1,712,449 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
@@ -159,3 +160,5 @@ T2 retains 84 chapters and 1,581 author paragraphs. Its guarded acceptance remov
 T3 retains 93 chapters and 1,493 paragraphs from the consulted 1887 printing, with the Black Hawk dateline preserved as a separate reader note. Follow the guarded T3 column reread in the [preparation guide](scan/PREPARATION.md), then run `python3 -I scan/accept.py T3`.
 
 T4 retains 93 chapters and 1,893 paragraphs, with five reader notes outside the word map. After guarded column reread, use the exact [T4 print replay recipe](scan/PREPARATION.md) and `python3 -I scan/accept.py T4`.
+
+T5 joins the 1882, 1885 and 1889 pamphlets, with 90 chapters and 2,066 paragraphs. See the [T5 preparation and verification recipe](scan/PREPARATION.md) for the separate source page sequences and guarded contributor exclusions.

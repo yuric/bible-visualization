@@ -54,3 +54,20 @@ A different scanner result is not approved by this recipe. Inspect it against
 the photographed printing rather than changing the expected digest. The
 following acceptance step applies the separately recorded contributor, dateline
 and edition-note boundaries.
+
+## Joining the three T5 pamphlets
+
+Keep the independently reviewed T5A, T5B and T5C scan caches under
+`cache_scan/`. Those inputs represent testimony nos. 31 (1882), 32 (1885)
+and 33 (1889) and each has its own printed page sequence. From this
+directory, run:
+
+```sh
+python3 -I -B accept.py T5
+python3 -B verify_t5_source.py
+```
+
+The verifier checks the exact author selection against the three inputs
+and the accepted hash. It verifies that only three separately credited
+verse paragraphs are withheld, that two reader credits are inserted,
+and that the running chapter numbers preserve all other text and notes.

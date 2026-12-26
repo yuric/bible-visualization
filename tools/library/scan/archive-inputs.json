@@ -301,5 +301,35 @@
       "bytes": 36564261,
       "sha256": "67b86ac2738cbde9c9da08668133ddbeb70f789ee5a664b09d3e4d5459a5d3df"
     }
+  },
+  "T5A": {
+    "EllenWhiteTestimonyForTheChurch.No.311882": {
+      "pdf": "https://archive.org/download/EllenWhiteTestimonyForTheChurch.No.311882/WhiteE_testimonyForTheChurch_no31_1882.pdf",
+      "xml": "https://archive.org/download/EllenWhiteTestimonyForTheChurch.No.311882/WhiteE_testimonyForTheChurch_no31_1882_djvu.xml",
+      "bytes": 6714346,
+      "sha256": "c1b67f7f932219d37de3895866f31c4c59df31fc634e592abed2d3be7b1f4115"
+    },
+    "EllenG.WhiteTestimonyForTheChurchNo.31": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimonyForTheChurchNo.31/1882_white_testimonyForTheChurch_n31.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimonyForTheChurchNo.31/1882_white_testimonyForTheChurch_n31_djvu.xml",
+      "bytes": 6723378,
+      "sha256": "b8681330c75a44a2b0f1d1831c8e3ed80a86195d05f3188c0ad07bf43c81119e"
+    }
+  },
+  "T5B": {
+    "EllenG.WhiteTestimonyForTheChurchNo.321885": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimonyForTheChurchNo.321885/1885_white_testimonyForTheChurch_n32.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimonyForTheChurchNo.321885/1885_white_testimonyForTheChurch_n32_djvu.xml",
+      "bytes": 7161589,
+      "sha256": "8a99da6d88941a75807bdbf11af83ca3f1a2a378bfea527f6b69ea9d2d27fb5d"
+    }
+  },
+  "T5C": {
+    "EllenG.WhiteTestimonyForTheChurchNo.33": {
+      "pdf": "https://archive.org/download/EllenG.WhiteTestimonyForTheChurchNo.33/1889_white_testimonyForTheChurch_n33.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteTestimonyForTheChurchNo.33/1889_white_testimonyForTheChurch_n33_djvu.xml",
+      "bytes": 8195194,
+      "sha256": "d840b0226437f11e5b77cc8262cb5597b5e3f0901f195875ced94cacca324144"
+    }
   }
 }

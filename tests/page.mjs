@@ -253,6 +253,21 @@ const parts = {
       ok('T4 preserves the separately printed stanza attribution as a reader note', /Thomas Kelly/i.test(await q.text('.fns')));
     } finally { await q.done(); }
   },
+  async t5source() {
+    if (!LIB.vols.some(v => v.id === 'T5')) return;
+    const q = await open('#t5.54.18');
+    try {
+      await q.idle();
+      const par = q.p.locator('.read.ew');
+      ok('T5 causal seeing remains visible but not indexed', /seeing that ye know these things before/i.test(await par.innerText()) && await par.locator('[data-fam]').filter({ hasText: /^seeing$/i }).count() === 0);
+      await q.go('#t5.32.21'); await q.idle();
+      ok('T5 Wilcox credit stays visible as a reader note', /Carlos Wilcox/i.test(await q.text('.fns')));
+      await q.go('#t5.73.25'); await q.idle();
+      ok('T5 Sawyer credit stays visible as a reader note', /Caroline M\. Sawyer/i.test(await q.text('.fns')));
+      await q.go('#t5.63.1'); await q.idle();
+      ok('T5 Your Reasonable Service remains a public paragraph route', /Your Reasonable Service/i.test(await q.text()));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

@@ -284,3 +284,7 @@ T3 uses the consulted 1887 collected printing of testimony nos. 21–25. The [T3
 ### Testimonies for the Church, Volume 4
 
 T4 follows the collected 1885 printing of testimony nos. 26–30. Use the [T4 preparation recipe](PREPARATION.md), including the guarded column reread and the precise text-replay step after comparing the print. Run `python3 -I accept.py T4` to apply the separate contribution, dateline and edition-note boundaries. The final selection is pp. 9–657 and has five note records outside the word map. [T4 settings](../scans/T4.json).
+
+### Testimonies for the Church, Volume 5
+
+Review T5A, T5B and T5C as the distinct 1882, 1885 and 1889 pamphlets. [Accept and verify the joined selection](PREPARATION.md), which retains their separate page runs and adds two credit notes for the omitted verse passages. [Join settings](../scans/T5.json), [No. 31 settings](../scans/T5A.json), [No. 32 settings](../scans/T5B.json), [No. 33 settings](../scans/T5C.json).
