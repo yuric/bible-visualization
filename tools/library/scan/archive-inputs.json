@@ -150,5 +150,24 @@
       "bytes": 3166985,
       "sha256": "85255a66fc528c1ea32d190417cdc63efc29a8053e88288d6b82fe8bf1490569"
     }
+  },
+  "LS": {
+    "lifesketchesofel00whitrich": {
+      "pdf": "https://archive.org/download/lifesketchesofel00whitrich/lifesketchesofel00whitrich.pdf",
+      "xml": "https://archive.org/download/lifesketchesofel00whitrich/lifesketchesofel00whitrich_djvu.xml",
+      "bytes": 11021235,
+      "sha256": "92369268e1a7f887d993f6a938a96858910030b1c303a8e96d9e5b19049b458f"
+    },
+    "lifesketchesell00whitgoog": {
+      "pdf": "https://archive.org/download/lifesketchesell00whitgoog/lifesketchesell00whitgoog.pdf"
+    }
+  },
+  "BS": {
+    "EllenG.WhiteBibleSanctificationAContrastOfTrueAndFalseTheories": {
+      "pdf": "https://archive.org/download/EllenG.WhiteBibleSanctificationAContrastOfTrueAndFalseTheories/White_bibleSanctification_contrastOfTrueAndFalseTheories_1882.pdf",
+      "xml": "https://archive.org/download/EllenG.WhiteBibleSanctificationAContrastOfTrueAndFalseTheories/White_bibleSanctification_contrastOfTrueAndFalseTheories_1882_djvu.xml",
+      "bytes": 1926934,
+      "sha256": "bebab622454d290e41447d313ada71be5d3583e0b2ed08bb0db12c5f92635f1b"
+    }
   }
 }

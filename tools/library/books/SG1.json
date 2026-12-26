@@ -3,7 +3,6 @@
 "split": [
   {"forms": "train", "to": "train (railway)", "re": "(?i)<train> of cars|eyes upon the <train>"},
   {"forms": "train", "to": "train (of a robe)", "re": "(?i)<train> of the glory filled"},
-  {"forms": "fashion", "to": "fashion", "re": "(?i)<fashion> of Jesus countenance"},
   {"forms": "fold", "to": "tenfold", "re": "(?i)ten <fold> greater"},
   {"forms": "lives", "to": "live", "re": "(?i)slain yet <lives> again"},
   {"forms": "lower", "to": "lower", "re": "(?i)them <lower> their banner|rather than <lower> it|company <lower> the banner"},

@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains nineteen books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains twenty-one books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -25,9 +25,11 @@
 | SP2 | The Spirit of Prophecy, Volume 2 | 110,060 | 4 |
 | SP3 | The Spirit of Prophecy, Volume 3 | 108,347 | 4 |
 | SP4 | The Spirit of Prophecy, Volume 4 | 127,498 | 347 |
-| Total | | 2,459,036 | 6,833 |
+| LS | Life Sketches of Ellen G. White (author section) | 64,459 | 44 |
+| BS | Bible Sanctification | 21,545 | 1 |
+| Total | | 2,545,040 | 6,878 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 921 chapters and 22,694 paragraphs. The word mapper splits some hyphenated words. Of the 2,462,536 tokens it identifies, 1,055,080 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 973 chapters and 23,649 paragraphs. The word mapper splits some hyphenated words. Of the 2,548,583 tokens it identifies, 1,092,177 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 ## Rebuild an electronic text
 
