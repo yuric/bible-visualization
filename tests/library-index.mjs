@@ -70,6 +70,19 @@ for (const q of ['John 3:16', 'jn 3 16', 'Romans 8', '1 cor 13:4', 'Genesis']) {
 // ---------- 3. words: hers alone, spellings of the King James Bible, accents, slips
 const mine = FAM.map((f, k) => k).filter(k => k >= nBible && uses(k, HERS) > 0), bare = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/gi, 'ae').replace(/œ/gi, 'oe');
 for (let i = 0; i < 150; i++) { const k = any(mine), w = `${FAM[k].h} ${uses(k, ALL)}`; ok(`${FAM[k].h}: a word of hers is found`, ask(plainHead(FAM[k].h)).L.includes(w), JSON.stringify(ask(plainHead(FAM[k].h)).L)); const row = ask(FAM[k].h).out.find(o => o.k === k); ok(`${FAM[k].h}: all of it in her books`, row?.her === uses(k, HERS) && IX.her[k] === row.her); }
+const t9DashName = head('Mason–Dixon line');
+if (t9DashName >= 0) {
+  const t9 = HERS.find(s => idOf(s) === 'T9');
+  IX.use([t9]);
+  for (const q of ['Mason–Dixon line', 'Mason-Dixon line', 'Mason Dixon line']) {
+    const exact = IX.suggest(q).out.find(o => o.type === 'word' && o.k === t9DashName);
+    ok(`${q}: dash variants keep the same named family and selection count`, IX.look(q) === t9DashName && exact?.n === uses(t9DashName, [t9]) && exact?.top === true);
+  }
+  IX.use([0, 1]);
+  ok('the dash-name family does not appear with T9 off', IX.look('Mason–Dixon line') !== t9DashName && !IX.suggest('Mason–Dixon line').out.some(o => o.k === t9DashName));
+  IX.use(ALL);
+}
+
 {
   const k = head('St. Kilda Road');
   if (k >= 0) for (const q of ['St. Kilda Road', 'St Kilda Road']) {

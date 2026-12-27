@@ -298,3 +298,5 @@ TM follows the 1923 Pacific Press edition, undated printing, pp. 15–520. [Sour
 FE follows the 1923 Southern Publishing Association setting from two undated impressions, pp. 15–549. [Source acceptance and limits](PREPARATION.md#accepting-fe), [scan settings](../scans/FE.json).
 
 MYP follows the 1930 Southern Publishing Association edition, undated printing, pp. 15–466. [Source acceptance and limits](PREPARATION.md#accepting-myp), [scan settings](../scans/MYP.json).
+
+AFU is a separate 1912 supplemental title with two addresses. [Source acceptance and overlap limits](PREPARATION.md#accepting-afu), [scan settings](../scans/AFU.json).

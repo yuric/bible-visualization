@@ -233,3 +233,34 @@ the entire object. Accepted SHA-256
 `8e8ba998136581cf260999af9b3e26f8cf353829f070fe81825f79ca1dbb517b`:
 157 numbered articles plus 15 Roman section entries, 1,173 paragraphs,
 103,046 printed words and 21 references, zero page warnings.
+
+## Accepting AFU
+
+*Appeals for Unity* is a separate supplemental 1912 College Press pamphlet,
+catalogued PH014, not one of the original 37 volumes. The linked bound
+scan’s title photograph is leaf n410; the reviewed derivative uses PDF
+spreads 412–419. See [afu-source.json](afu-source.json) for exact upstream
+PDF/XML and prepared-derivative pins. Accept the reviewed cache offline;
+the bound-volume preparation adapter and page-transcription evidence are
+separate source-review materials, not prerequisites to this acceptance.
+
+Keep White’s March 28 address “Growth in Grace Essential” (pp. 3–8) and
+April 16 address “An Appeal for Unity and Confidence” (pp. 8–16). Exclude
+title matter and mottoes, the separate meeting footnotes, and the second
+address reporter’s introduction through “Mrs. White said:”. White’s
+own Matthew 6 reference on p. 13 is retained independently of the earlier
+reporter’s reference. The alternate B17A business report quotes a shorter
+March 28 address with differing wording; no text from that setting is
+used here. One physical AFU copy underlies the photographic review.
+
+From `tools/library`, verify the reviewed raw cache first and never fill in
+from the overlapping witness:
+
+```sh
+python3 -I -B scan/accept.py AFU
+python3 -I -B scan/verify_afu_source.py
+```
+
+Raw and accepted cache must be byte-identical, SHA-256
+`ad63b70e4cef66eedd6d0e51c7f2de64c804d05793513230ad7c4db951364f18`:
+2 chapters, 35 paragraphs, 3,978 printed words, one citation, no page warnings.

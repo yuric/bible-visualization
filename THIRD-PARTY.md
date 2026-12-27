@@ -115,6 +115,8 @@ This project is not made by, approved by or tied to the Ellen G. White Estate or
 
 *Messages to Young People* follows the Southern Publishing Association 1930 underlying edition from an undated primary printing, not a verified first impression. The later comparison printing supplies no substitute text. The selection keeps White’s attributed essays and section introductions on pp. 15–466. The Missionary Volunteer Department’s headings do not count as prose; M. E. Kern’s signed preface, the compiler’s separate footnotes, and indexes are excluded. The 272 printed source credits remain readable beside the relevant text, outside the word map.
 
+*Appeals for Unity* is a separate supplemental title, not one of the original thirty-seven volumes. It follows the 1912 College Press pamphlet and preserves Ellen G. White’s two Loma Linda addresses on March 28 and April 16, printed pp. 3–16. The title matter, separate meeting notes and reporter’s third-person lead-ins are outside the index. The short March 28 extract in the business-meeting pamphlet is a distinct witness with different wording and does not replace or supply this text.
+
 ## License of Three.js
 
 The MIT License

@@ -1,0 +1,33 @@
+{
+  "book": "AFU",
+  "raw": {
+    "item": "EllenG.WhiteSpecialTestimoniesSeriesb-AFU",
+    "archive_id": "EllenG.WhiteSpecialTestimoniesSeriesb",
+    "one_based_spreads": [
+      412,
+      419
+    ],
+    "pdf": {
+      "url": "https://archive.org/download/EllenG.WhiteSpecialTestimoniesSeriesb/White_specialTestimonies_serB_n1-21_.pdf",
+      "bytes": 85842204,
+      "sha256": "257d41b86f53ff3383dfbe52a1a04dcd25d196df2ccb5a1875657e9fe728383b"
+    },
+    "xml": {
+      "url": "https://archive.org/download/EllenG.WhiteSpecialTestimoniesSeriesb/White_specialTestimonies_serB_n1-21__djvu.xml",
+      "bytes": 17816955,
+      "sha256": "dcd856567ccc2310c49f296d958b2dde6a51bfb84bd4d914415f22393fd6252a"
+    }
+  },
+  "prepared": {
+    "EllenG.WhiteSpecialTestimoniesSeriesb-AFU": {
+      "source": "EllenG.WhiteSpecialTestimoniesSeriesb",
+      "spreads": [
+        412,
+        419
+      ],
+      "xml_sha256": "aa7323575ef8491529b40d7ed98ee645283636fcc1761ed6dd65d2e59895f62d",
+      "pdf_sha256": "b2faddca1eb043955ef99232b05e781393bcb78c64fb0f1740eeae30f1338b6f",
+      "xml_gzip_sha256": "de53de22b514e53445401b8f2a7146f57aa6a98b130594ed47923c49a9ee6cb9"
+    }
+  }
+}

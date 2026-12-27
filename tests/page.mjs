@@ -381,6 +381,41 @@ const parts = {
       ok('MYP final printed author text and its separate source credit both remain', /will be only its beginning/i.test(await q.text('.read.ew')) && /Patriarchs and Prophets/i.test(await q.text('.fns')));
     } finally { await q.done(); }
   },
+  async afuSource() {
+    if (!LIB.vols.some(v => v.id === 'AFU')) return;
+    const q = await open('#afu.1.1');
+    try {
+      await q.idle();
+      ok('AFU starts the March address with White’s own words', /^As we were coming from Los Angeles/i.test(await q.text('.read.ew')));
+      await q.go('#afu.1.13'); await q.idle();
+      ok('AFU March address retains its witnessed closing quotation', /unto the end of the world/i.test(await q.text('.read.ew')));
+      await q.go('#afu.2.1'); await q.idle();
+      ok('AFU April address starts after the separate reporter introduction', /^There are lessons in this chapter that we have not yet learned/i.test(await q.text('.read.ew')));
+      await q.go('#afu.2.15'); await q.idle();
+      const ref=q.p.locator('.read.ew button.cite').filter({hasText:/sixth chapter of Matthew/i});
+      ok('AFU retains the reference in White’s own address', await ref.first().isVisible() && /open Matthew\s+6\b/i.test(await ref.first().getAttribute('aria-label')));
+      await ref.first().click(); await q.idle();
+      ok('AFU visible reference opens Matthew 6 in the reader', /^Matthew\s+6:1$/i.test(await q.text('#body h1')));
+      await q.go('#afu.2.22'); await q.idle();
+      ok('AFU April address preserves the final prayer', /May God bless you every one, is my prayer/i.test(await q.text('.read.ew')));
+      await q.shelf(true);
+      ok('AFU is shelved separately under Supplemental Pamphlets', LIB.vols.find(v => v.id === 'AFU').g === 'supp' && /Supplemental Pamphlets/i.test(await q.text('#shelf')));
+
+    } finally { await q.done(); }
+  },
+  async masonDash() {
+    if (!LIB.vols.some(v => v.id === 'T9')) return;
+    const q = await open('#t9-');
+    try {
+      await q.idle();
+      for (const term of ['Mason–Dixon line', 'Mason-Dixon line', 'Mason Dixon line']) {
+        await q.p.fill('#q', term);
+        const option = q.p.locator('#sug [role="option"] b').filter({hasText: /^Mason–Dixon line$/i}).first();
+        await option.waitFor({state:'visible',timeout:6000});
+        ok(`${term}: search shows the named head with printed punctuation`, await option.isVisible());
+      }
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;
