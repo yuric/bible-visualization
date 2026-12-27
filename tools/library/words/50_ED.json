@@ -84,7 +84,7 @@
   {"forms": "attributes", "to": "attribute", "re": "(?i)<attributes> to an"},
   {"forms": "attribute", "to": "attribute (quality)", "re": "(?i)(every|heavenly|chief) <attribute>"},
   {"forms": "peculiar", "to": "peculiar (own)", "re": "(?i)<peculiar> (treasure|people)( |$)", "not": "(?i)indeed a <peculiar>"},
-  {"forms": "prove", "to": "prove (test)", "re": "(?i)<prove> (me now|you and|thee to|your own selves|his people|and develop)|\\b(to|would) <prove> (whether|them by|him with)|prophesyings <prove> all"},
+  {"forms": "prove", "to": "prove (test)", "re": "(?i)ye may <prove> what is that good|<prove> (me now|you and|thee to|your own selves|his people|and develop)|\\b(to|would) <prove> (whether|them by|him with)|prophesyings <prove> all"},
   {"forms": "proving", "to": "prove (test)", "re": "(?i)for the <proving> of|in the <proving> of|really <proving> or|by <proving> his promises"},
   {"forms": "proved", "to": "prove (test)", "re": "(?i)god had <proved> his servant|matters <proved> the heart|have not <proved> them|faith has <proved> them|tested and <proved>"},
   {"forms": "firm", "to": "firm (business)", "re": "(?i)the home <firm>"},

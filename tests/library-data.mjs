@@ -28,7 +28,7 @@ export function makeFrom(catalogue, texts) { const D = createLayout(INFO, { vols
 export const FAM = [...WORDS.fam, ...MORE.fam], nBible = WORDS.fam.length, hers = new Map(), bible = new Map(), twice = [];
 WORDS.fam.forEach((f, k) => f.f.forEach(s => { bible.set(s, k); hers.set(s, k); })); MORE.stop.forEach(s => hers.delete(s));
 const join = (s, k) => { if (hers.has(s) && hers.get(s) !== k) twice.push(s); hers.set(s, k); }; for (const k in MORE.add) MORE.add[k].forEach(s => join(s, +k)); MORE.fam.forEach((f, i) => f.f.forEach(s => join(s, nBible + i)));
-export const WORD = /[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[’\-][A-Za-zÀ-ÖØ-öø-ɏ]+)*/g, root1 = s => s.replace(/’s$/, ''), find = (M, raw) => { const s = root1(raw); for (const t of [s, s.toLowerCase(), s[0].toUpperCase() + s.slice(1).toLowerCase()]) if (M.has(t)) return M.get(t); return -1; };
+export const WORD = /[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[’\-][A-Za-zÀ-ÖØ-öø-ɏ]+)*/g, root1 = s => ['it’s', 'there’s', 'their’s'].includes(s.toLowerCase()) ? s : s.replace(/’s$/, ''), find = (M, raw) => { const s = root1(raw); for (const t of [s, s.toLowerCase(), s[0].toUpperCase() + s.slice(1).toLowerCase()]) if (M.has(t)) return M.get(t); return -1; };
 /* every word and part of one text: [start, end, family or -1, as written] */
 export function* wordsOf(t, M, over) { let i = 0; for (const m of t.matchAll(WORD)) { let at = m.index; for (const raw of m[0].includes('-') && find(M, m[0]) < 0 ? m[0].split('-') : [m[0]]) { yield [at, at + raw.length, over?.get(i++) ?? find(M, raw), raw]; at += raw.length + 1; } } }
 const listed = over => { const M = new Map(); for (let i = 0; i < over.length; i += 3) (M.get(over[i]) || M.set(over[i], new Map()).get(over[i])).set(over[i + 1], over[i + 2]); return M; };

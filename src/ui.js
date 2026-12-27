@@ -452,8 +452,9 @@
     orig() { const w = st.w, M = IX.together(w), chips = (L, f) => `<div class="chips" style="padding:0 10px 10px">${L.map(f).join('')}</div>`, chip = (k, n) => `<button data-word="${k}">${own(IX.name(k))}${english() ? '' : ` <i class="tr">${esc(IX.fam[k].tr)}</i>`}<small>${fmt(n)}</small></button>`, src = english() ? behind(w) : [];
       const list = w.orig.map((o, i) => { const key = src[i], b = `<button class="org" data-org="${i}" aria-pressed="${st.org === i}"><b>${o.name === 'other' ? 'Other' : own(o.name)}</b><span>${fmt(o.n)}</span>${o.lang || o.d ? `<small>${o.lang ? o.lang + '. ' : ''}${esc(o.d)}</small>` : ''}</button>`; if (!key || !has(LANGS[key.code])) return b; const P = key.parts, to = LANGS[key.code].name;
         return P.length < 2 ? `<div class="orow">${b}<button class="map" data-map="${P[0][0]}" aria-label="Map every use of ${esc(P[0][1])} in ${to}">Map every use</button></div>` : `${b}<div class="chips" role="group" aria-label="Map every use of one of these in ${to}" style="padding:2px 10px 12px;align-items:center"><span class="small">Map every use of</span>${P.map(([no, tr]) => `<button data-map="${no}" aria-label="Map every use of ${esc(tr)} in ${to}">${esc(tr)}</button>`).join('')}</div>`; }).join('');
-      const say = english() ? [`In Hebrew and Greek`, `The original words behind ${w.q}. Choose one to see only its stars. “Map every use” opens the word itself, with every place it stands, however it is translated.`] : ['Spellings in the text', w.spellings === 1 ? 'Always written this way.' : 'Choose one to see only its stars.'];
-      return `${w.orig.length ? `${h2(say[0], 'padding:6px 10px 0')}<p class="small" style="padding:0 10px 4px">${say[1]}</p>${list}` : ''}${w.en?.length ? `${h2('In English', 'padding:14px 10px 0')}<p class="small" style="padding:0 10px 8px">What this word becomes in the Berean Standard Bible.${w.twice ? ' One place can count under two English words.' : ''}</p>${chips(w.en, ([k, name, n]) => `<button data-en="${k}">${esc(name)}<small>${fmt(n)}</small></button>`)}` : ''}${w.kin.length ? `${h2('Related words', 'padding:14px 10px 6px')}${chips(w.kin, k => chip(k, IX.total[k]))}` : ''}${M.length ? `${h2(`Often in the same ${!w.lw ? 'verse' : inBible(w) ? 'verse or paragraph' : 'paragraph'}`, 'padding:14px 10px 0')}<p class="small" style="padding:0 10px 8px">With the number of ${!w.lw ? 'verses' : inBible(w) ? 'verses and paragraphs' : 'paragraphs'} they share</p>${chips(M, ([k, n]) => chip(k, n))}` : ''}${!w.orig.length && !w.kin.length && !M.length ? '<p class="small" style="padding:6px 10px">Too rare to compare with other words.</p>' : ''}`; } };
+      const grammarOnly = english() && IX.fam[w.k]?.grammar && w.orig.length && w.orig.every(o => o.name === 'other');
+      const say = grammarOnly ? ['English word', 'This word is mapped in English. Individual uses have no Hebrew or Greek alignment.'] : english() ? [`In Hebrew and Greek`, `The original words behind ${w.q}. Choose one to see only its stars. “Map every use” opens the word itself, with every place it stands, however it is translated.`] : ['Spellings in the text', w.spellings === 1 ? 'Always written this way.' : 'Choose one to see only its stars.'];
+      return `${w.orig.length ? `${h2(say[0], 'padding:6px 10px 0')}<p class="small" style="padding:0 10px 4px">${say[1]}</p>${grammarOnly ? '' : list}` : ''}${w.en?.length ? `${h2('In English', 'padding:14px 10px 0')}<p class="small" style="padding:0 10px 8px">What this word becomes in the Berean Standard Bible.${w.twice ? ' One place can count under two English words.' : ''}</p>${chips(w.en, ([k, name, n]) => `<button data-en="${k}">${esc(name)}<small>${fmt(n)}</small></button>`)}` : ''}${w.kin.length ? `${h2('Related words', 'padding:14px 10px 6px')}${chips(w.kin, k => chip(k, IX.total[k]))}` : ''}${M.length ? `${h2(`Often in the same ${!w.lw ? 'verse' : inBible(w) ? 'verse or paragraph' : 'paragraph'}`, 'padding:14px 10px 0')}<p class="small" style="padding:0 10px 8px">With the number of ${!w.lw ? 'verses' : inBible(w) ? 'verses and paragraphs' : 'paragraphs'} they share</p>${chips(M, ([k, n]) => chip(k, n))}` : ''}${!w.orig.length && !w.kin.length && !M.length ? '<p class="small" style="padding:6px 10px">Too rare to compare with other words.</p>' : ''}`; } };
   /* how often the lit word (or how many verses) each chapter of the open book has */
   const chapters = b => books[b].c.map((n, c) => { if (!st.w || !bookIn(b)) return n; if (st.told) return 0; const ci = D.chapStart[b] + c; let k = 0; for (let v = D.verseStart[ci]; v < D.verseStart[ci + 1]; v++) k += nOf(v); return k; });
   /* every verse of a chapter, to read */
@@ -515,14 +516,41 @@
   const passages = c => { const R = []; for (const [a, z] of c.ranges) { const e = R[R.length - 1]; if (e && e.z + 1 === a && D.chapOf[e.z] === D.chapOf[a]) { e.z = z; e.n++; } else R.push({ a, z, n: 1 }); } return R; }, shorn = t => { const end = /[.;,]*$/.exec(t)[0], s = t.slice(0, t.length - end.length); return /\b(?:R\. ?V|Ver|Ibid)$/.test(s) ? [s + '.', end.replace('.', '')] : [s, end]; }, printed = c => c.right ? `printed as ${shorn(c.label)[0]}` : ''; // “Rom. 16:25, R. V.” keeps the stop of its abbreviation
   /* Her printed references: small links in their places, one for each passage where the label can be parted. Where the book has a misprint, the right reference stands here. */
   function citeHTML(c, tab = '') {
+    if (c.prose) return passages(c).map(({ a, z }) => {
+      const name = span(a, z);
+      return `<button class="cite" data-ref="${a}" data-to="${z}" ${tab} aria-label="${esc(c.label)}, open ${esc(name)}" title="${esc(name)}">${c.label.includes(name) ? '↗' : esc(glue(name))}</button>`;
+    }).join(' ');
     const txt = c.right || c.label, pre = /^This chapter is based on (?:the )?/i.exec(txt)?.[0] || '', R = passages(c), was = printed(c), parts = txt.slice(pre.length).split(/(?<=[;,])\s+/), out = [];
     const put = (t, r) => { const [s0, end] = shorn(t), s = glue(s0); out.push(`<button class="cite" data-ref="${r.a}" data-to="${r.z}"${was ? ` data-was="${esc(was)}"` : ''} ${tab} aria-label="${esc(s)}, open ${esc(span(r.a, r.z))}${was && ', ' + esc(was)}">${esc(s)}</button>${end}`); };
     if (R.length < 2 || parts.filter(p => /\d/.test(p)).length !== c.ranges.length) put(txt.slice(pre.length), R[0]);
     else { let i = 0, n = 0, t = ''; for (const p of parts) { if (/\d/.test(p) && n === R[i].n) { put(t, R[i++]); n = 0; t = ''; } if (/\d/.test(p)) n++; t += (t && ' ') + p; } put(t, R[i]); }
     return esc(pre) + out.join(' ');
   }
+  // Keep instructions like “Read” and conjunctions outside the verse buttons.
+  function inlineCites(c) {
+    if (!c.len || c.right) return [c];
+    const prefix = /^(?:Read|See)\s+/i.exec(c.label)?.[0].length || 0;
+    const label = c.label.slice(prefix), at = c.at + prefix;
+    if (c.ranges.length === 2 && /\d+:\d+/.test(label)) {
+      const pair = label.split(' and ');
+      if (pair.length === 2 && pair.every(s => /\d/.test(s))) {
+        return pair.map((s, i) => ({ at: at + (i ? pair[0].length + 5 : 0), len: s.length, label: s, ranges: [c.ranges[i]] }));
+      }
+    }
+    return [{ ...c, at, label, len: c.len - prefix }];
+  }
   function words(v, w) {
-    const her = hers(v), t = her ? textOf(v) : TXT[v], C = her ? [...citesOf(v).filter(c => c.at >= 0), ...notesOf(v)].sort((a, b) => a.at - b.at) : [], free = k => !C.some(c => c.len && k[0] < c.at + c.len && k[1] > c.at), cur = w?.cnt.has(v) ? spans(v, w).filter(free) : [], inside = (s, e) => cur.some(c => s < c[1] && e > c[0]), all = [...(her && !english() ? [] : IX.tokens(v)).filter(k => !inside(k[0], k[1]) && free(k)), ...cur.map(c => [...c, -1])].sort((a, b) => a[0] - b[0]), stop = Math.max(0, all.findIndex(k => k[2] < 0)); let out = '', at = 0, ci = 0, done = 0;
+    const her = hers(v), t = her ? textOf(v) : TXT[v], visible = her && !english() ? [] : IX.tokens(v, true);
+    // When a reference is also prose, preserve all its word buttons and put
+    // the passage link immediately after it, before any closing punctuation.
+    const cites = her ? citesOf(v).filter(c => c.at >= 0).flatMap(inlineCites).map(c => {
+      if (!c.len || c.right || !visible.some(([s, e]) => s < c.at + c.len && e > c.at)) return c;
+      return { ...c, at: c.at + shorn(c.label)[0].length, len: 0, prose: true };
+    }) : [];
+    const C = her ? [...cites, ...notesOf(v)].sort((a, b) => a.at - b.at) : [],
+      free = k => !C.some(c => c.len && k[0] < c.at + c.len && k[1] > c.at),
+      cur = !w?.cnt.has(v) ? [] : her && english() && !w.phrase && Number.isInteger(w.k) ? visible.filter(k => k[2] === w.k && free(k)).map(([s, e]) => [s, e]) : spans(v, w).filter(free),
+      inside = (s, e) => cur.some(c => s < c[1] && e > c[0]), all = [...visible.filter(k => !inside(k[0], k[1]) && free(k)), ...cur.map(c => [...c, -1])].sort((a, b) => a[0] - b[0]), stop = Math.max(0, all.findIndex(k => k[2] < 0)); let out = '', at = 0, ci = 0, done = 0;
     /* the plain text from i to j, with the references that stand in it. nb: inside a piece that must not break, which a reference may do */
     const raw = (i, j, last, nb) => { let o = ''; i = Math.max(i, done); for (; ci < C.length && (C[ci].at < j || last && C[ci].at <= j); ci++) { const c = C[ci], p = Math.max(i, c.at); if (c.no) { o += poem(esc(t.slice(i, p)), true) + `<sup class="fn" aria-hidden="true">${c.no}</sup>`; done = i = p; continue; } const x = citeHTML(c, 'tabindex="-1"'), gap = !c.len && p && !/[\s(]/.test(t[p - 1]) ? ' ' : '', gap2 = !c.len && /[A-Za-z“‘]/.test(t[p] || '') ? ' ' : ''; o += poem(esc(t.slice(i, p)), true) + (nb ? `</span>${gap}${x}${gap2}<span class="nb">` : gap + x + gap2); done = i = p + c.len; } return o + poem(esc(t.slice(i, Math.max(i, j))), true); };
     all.forEach(([s, e, k], i) => { const g = t.slice(at, s), tail = i ? /^[^\s—–־-]*[—–־-]?/.exec(g)[0] : '', rest = g.slice(tail.length), lead = /[^\s—–־-]*$/.exec(rest)[0], x = t.slice(s, e), f = IX.fam[k], tab = i === stop ? '' : 'tabindex="-1"', m = s - lead.length;

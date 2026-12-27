@@ -1,0 +1,12 @@
+{
+ "book":"STB3",
+ "source":"https://archive.org/details/EllenG.WhiteSpecialTestimoniesSeriesb/page/n62/mode/1up",
+ "settings_sha256":"981ca70ca4c0c72711a045ca1569fe4ccbd7a8c26b340dcfa35b07eb39e8c855",
+ "raw_input_manifest_sha256":"6a6d7b3981c4ad2f99fb6529d400e0cadcf7f1eaaa3df5af482104f5db90c355",
+ "reviewed_prepared_sha256":"b96331fcf374172513a6e211e435e2f612147b3391fd2735fae4f747803b294d",
+ "accepted_sha256":"369c208570227cf4ee08489e5206f6912a5566d8d183d60fcd21705c6d397cfb",
+ "archive_pdf_sha256":"257d41b86f53ff3383dfbe52a1a04dcd25d196df2ccb5a1875657e9fe728383b",
+ "archive_xml_sha256":"dcd856567ccc2310c49f296d958b2dde6a51bfb84bd4d914415f22393fd6252a",
+ "one_based_prepared_spreads":[64,85],
+ "selected_print_pages":[2,44]
+}

@@ -112,7 +112,25 @@ function createOriginal(D, X, buf, EN, code) {
     if (/\d/.test(q) || !roman(q)) return -1; const L = [...latin(q).L].sort(rank)[0]; return L && L[1].s > 2 ? L[0] : -1;
   }
   /* English spellings -> the English words that have them */
-  let says = null; const saying = () => { if (says) return says; const M = new Map(), low = EN.fam.map(f => [[f.h.replace(/ \(.*/, '')], f.f, f.fo || []].map(L => L.map(s => s.toLowerCase()))); for (const n of [0, 1, 2]) { const has = new Set(M.keys()); low.forEach((f, i) => { for (const s of f[n]) if (!has.has(s)) { const L = M.get(s); if (!L) M.set(s, [i]); else if (!L.includes(i)) L.push(i); } }); } return says = M; }; // the headword first, then its forms, then forms that are its own in single places only
+  let says = null;
+  function saying() {
+    if (says) return says;
+    const M = new Map(), forms = EN.fam.map(f => [[f.h.replace(/ \(.*/, '')], f.f, f.fo || []]);
+    // Resolve lexical headwords, forms and local spellings before indexing grammar families.
+    for (const grammar of [false, true]) for (const n of [0, 1, 2]) {
+      const has = new Set(M.keys());
+      forms.forEach((f, i) => {
+        if (Boolean(EN.fam[i].grammar) !== grammar) return;
+        for (const form of f[n]) {
+          const s = form.toLowerCase();
+          if (has.has(s)) continue;
+          const L = M.get(s);
+          if (!L) M.set(s, [i]); else if (!L.includes(i)) L.push(i);
+        }
+      });
+    }
+    return says = M;
+  }
   /* names and church words that this translation does not write: word -> [number, what to say of it] */
   const KNOWN = grk ? { charity: ['G26', 'older Bibles write “charity”'], 'holy ghost': ['G4151', 'older Bibles write “Holy Ghost”'], messiah: ['G5547', 'Greek for “Messiah”'] }
     : { lovingkindness: ['H2617', 'older Bibles write “lovingkindness”'], 'loving kindness': ['H2617', 'older Bibles write “lovingkindness”'], jehovah: ['H3068', 'older Bibles write “Jehovah”'], christ: ['H4899', 'the Hebrew word behind “Christ”'], alleluia: ['H1984', 'part of “Hallelujah”, praise the LORD'], halleluyah: ['H1984', 'part of “Hallelujah”, praise the LORD'] };
@@ -125,7 +143,8 @@ function createOriginal(D, X, buf, EN, code) {
     const q = String(raw).trim(); if (memo.q === q) return memo; const L = new Map(), l = q.toLowerCase().normalize('NFC').replace(/[-\s]+/g, ' ').replace(/['‘`´]/g, '’').replace(/’s$/, ''), one = seg(l), marks = /[^\x00-\x7f’]/.test(l), said = `“${q}”`;
     const put = (k, s, n, how, note, via) => { const o = L.get(k); if (!o || s > o.s || s === o.s && n > o.n) L.set(k, { s, n, how, note: note || '', via: via || '' }); };
     // the meaning
-    let e = marks ? [] : saying().get(l) || saying().get(one) || saying().get(one.replace(/our/, 'or')) || saying().get(one.replace(/ /g, '-')) || []; const C = new Map(), M = new Map(), old = KNOWN[l] || KNOWN[one];
+    const spellings = marks ? [] : [l, one, one.replace(/our/, 'or'), one.replace(/ /g, '-')].map(s => saying().get(s)).filter(Boolean);
+    const e = spellings.find(ids => !EN.fam[ids[0]].grammar) || spellings[0] || [], C = new Map(), M = new Map(), old = KNOWN[l] || KNOWN[one];
     if (old && byKey.has(old[0])) { const k = byKey.get(old[0]); put(k, 5, total[k], 'meaning', old[1]); }
     if (!marks) {
       fam.forEach((f, k) => { f.m.split(/\s*[,;:()]\s*/).forEach((x, i) => { if (seg(x) === one && !M.has(k) && !(i && f.p)) M.set(k, i ? .05 : .5); }); for (const [t, c] of f.ph) if (ones(t.toLowerCase()) === ones(one)) C.set(k, [c, -1, t]); for (const [i, c] of f.en) if (e.includes(i)) { const o = C.get(k); if (!o || c > o[0]) C.set(k, [c, i, EN.name(i).replace(/ \(.*/, '')]); } });

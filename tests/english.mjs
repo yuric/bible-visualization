@@ -43,7 +43,7 @@ const buildTime = Math.min(...[1, 2, 3].map(() => timed(make))), IX = make();
 
 // ---------- an independent count of every word, following the data format literally
 const forms = new Map(); WORDS.fam.forEach((f, i) => f.f.forEach(s => forms.set(s, i)));
-const lookup = raw => { const s = raw.replace(/’s$/, ''); return [s, s.toLowerCase(), s[0].toUpperCase() + s.slice(1).toLowerCase()].map(t => forms.get(t)).find(k => k !== undefined) ?? -1; };
+const lookup = raw => { const s = raw.toLowerCase() === 'it’s' ? raw : raw.replace(/’s$/, ''); return [s, s.toLowerCase(), s[0].toUpperCase() + s.slice(1).toLowerCase()].map(t => forms.get(t)).find(k => k !== undefined) ?? -1; };
 const single = new Map(); for (let i = 0; i < WORDS.over.length; i += 3) single.set(`${WORDS.over[i]} ${WORDS.over[i + 1]}`, WORDS.over[i + 2]);
 const FOUND = WORDS.fam.map(() => new Map()); // family -> verse -> times
 const loose = new Set(); // uncounted words
@@ -72,6 +72,29 @@ WORDS.fam.forEach((f, k) => { if (IX.total[k] !== totalOf(k) || IX.df[k] !== FOU
 const bare = (rx, skip = 0) => sum(TEXT.map(t => (t.match(rx) || []).length)) - skip;
 same('Jesus, from the text alone', IX.total[head('Jesus')], bare(/(?<![A-Za-z-])Jesus(?![A-Za-z-])/gi, 1)); // one is Jesus called Justus
 same('mercy, from the text alone', IX.total[head('mercy')], bare(/\bmerc(?:y|ies)\b/gi));
+for (const [ref, family, spelling] of [
+  ['Matthew 14:26', 'it’s', 'It’s'], ['Acts 17:29', 'being (creature)', 'Being'], ['2 Kings 24:18', 'one', 'one']
+]) {
+  const v = AT.get(ref);
+  ok(`${ref} maps ${spelling} to ${family}`, IX.word(head(family)).spans(v).some(([a, b]) => TEXT[v].slice(a, b) === spelling));
+}
+for (const q of ["it's", 'it’s']) same(`${q} is a contraction`, IX.look(q), head('it’s'));
+for (const s of ['the', 'and', 'not', 'whether']) {
+  const k = head(s), rx = new RegExp(`\\b${s}\\b`, 'gi');
+  same(`${s}: every occurrence in the Bible`, IX.total[k], bare(rx));
+  same(`${s}: every verse in the Bible`, IX.df[k], TEXT.filter(t => t.toLowerCase().search(rx) >= 0).length);
+}
+for (const [ref, h, want] of [
+  ['Genesis 13:9', 'will (auxiliary)', ['will', 'will']],
+  ['Matthew 6:10', 'will (purpose)', ['will']],
+  ['Hebrews 9:16', 'will (testament)', ['will']],
+]) {
+  const v = AT.get(ref), k = head(h);
+  same(`${ref}: the text marks ${h}`, k < 0 ? [] : IX.word(k).spans(v).map(([a, b]) => TEXT[v].slice(a, b)), want);
+  for (const other of ['will (auxiliary)', 'will (purpose)', 'will (testament)']) {
+    if (other !== h) same(`${ref}: no use of ${other}`, FOUND[head(other)]?.get(v) || 0, 0);
+  }
+}
 
 // ---------- 2. search
 const suggest = q => IX.suggest(q).out.map(o => o.type === 'word' ? `${WORDS.fam[o.k].h} ${o.n}` : o.type === 'phrase' ? `“${o.q}” ${o.n}` : o.type === 'verse' ? REF[o.v] : o.type === 'chap' ? `${BOOKS[o.b].r} ${o.c}` : BOOKS[o.b].n);
@@ -96,8 +119,18 @@ for (const s of ['lie', 'left', 'well', 'one', 'kind', 'right', 'spring', 'scale
 for (const f of WORDS.fam) if (/\(/.test(f.h)) same(`${f.h} by its full name`, [first(f.h), IX.look(f.h)], [word(f.h), head(f.h)]);
 for (const f of WORDS.fam) if (/ /.test(plainHead(f.h))) ok(`${f.h}, a headword of two words`, suggest(f.h).includes(word(f.h)) && suggest(f.h.slice(0, -2)).includes(word(f.h)), show(suggest(f.h)));
 ok('lie has two senses', senses('lie').length === 2);
-for (const s of ['on', 'the', 'and', 'he', 'is', 'am', 'so', 'nowhere', 'somebody', 'whatsoever', 'unto', 'don’t']) { ok(`“${s}” is a small word`, loose.has(s)); same(`message for ${s}`, message(s), `Small linking words such as “${s}” are not mapped.${suggest(s).length ? ' These begin the same way:' : ' Try a word such as love, sin or mercy.'}`); }
-for (const [s, b] of [['he', 'Hebrews'], ['is', 'Isaiah'], ['am', 'Amos'], ['so', 'Song of Solomon']]) same(`${s} still offers the book`, first(s), b);
+for (const s of ['on', 'the', 'and', 'he', 'is', 'am', 'so', 'nowhere', 'somebody', 'whatsoever', 'unto', 'don’t', 'not', 'whether', 'will']) {
+  const r = IX.suggest(s), exact = senses(s);
+  ok(`${s}: every written occurrence has a word family`, !loose.has(s));
+  ok(`${s}: an exact word suggestion with its count`, r.out.some(o => o.type === 'word' && o.top && exact.includes(o.k) && o.n === totalOf(o.k)));
+  same(`${s}: no search message`, flat(r.msg), undefined);
+}
+for (const h of ['will (auxiliary)', 'will (purpose)', 'will (testament)']) {
+  const k = head(h);
+  ok(`will offers the distinct sense ${h}`, IX.suggest('will').out.some(o => o.type === 'word' && o.top && o.k === k && o.n === totalOf(k)));
+  ok(`${h} opens directly`, k >= 0 && IX.look(h) === k);
+}
+for (const [s, b] of [['he', 'Hebrews'], ['is', 'Isaiah'], ['am', 'Amos'], ['so', 'Song of Solomon']]) ok(`${s} still offers ${b}`, suggest(s).includes(b));
 /* two words that differ only by a capital */
 for (const [typed, ...want] of [['mark', 'mark', 'Mark (person)'], ['Lot', 'Lot (person)', 'lot'], ['lot', 'lot', 'Lot (person)'], ['Ram', 'Ram (person)', 'ram'], ['ram', 'ram', 'Ram (person)'], ['God', 'God', 'god (other gods)'], ['god', 'God', 'god (other gods)'], ['Lord', 'Lord', 'lord (master)'], ['lord', 'Lord', 'lord (master)'], ['Put', 'put', 'Put (nation)']]) { same(`typing ${typed}`, suggest(typed).slice(0, 2), want.map(word)); same(`look ${typed}`, IX.look(typed), head(want[0])); }
 same('typing Mark', suggest('Mark').slice(0, 3), ['Mark', word('Mark (person)'), word('mark')]);
@@ -108,9 +141,9 @@ same('Jésus', [first('Jésus'), IX.look('Jésus')], [word('Jesus'), head('Jesus
 for (const [q, full] of [['son of m', 'son of man'], ['son of ma', 'son of man'], ['fear of the Lo', 'fear of the LORD'], ['14', '144,000']]) same(`${q}, unfinished`, first(q), `“${full}” ${countPhrase(full)[0]}`);
 for (const q of ['3:16', '3 16', '3:', '3:16-18']) same(q, [message(q), suggest(q)], ['Add a book, such as John 3:16.', []]);
 for (const q of ['lovingkindness', 'loving kindness', 'loving-kindness']) same(q, [message(q), first(q)], [`“${q}” is not in this translation. Did you mean:`, word('kindness')]);
-/* nothing flashes up on the way to a hit; only a small word by itself has its own message */
+/* nothing flashes up on the way to a hit */
 for (const q of ['son of man', 'fear of the Lord', '1 cor 13', '1st John 1', '2nd Samuel 7', 'II Kings 2', 'I Corinthians 13', 'first corinthians 13', 'john chapter 3 verse 16', 'jn 3 16', 'song of songs 2', 'jude 5', '3 john 4', 'love one another', 'lamb of God', 'book of job 3', 'letter to the romans 8', 'son-in-law', 'burnt-offering', 'burnt offering', '144,000', '7000', 'psalm 23', 'kingdom of heaven', 'holy spirit', 'first love', 'Baal-peor', 'double-edged sword', 'Jésus', 'loving devotion'])
-  for (let i = 1; i <= q.length; i++) { const part = q.slice(0, i), m = message(part); if (m && !loose.has(part.trim().toLowerCase())) ok(`${q}, typed as far as “${part}”`, false, m); } 
+  for (let i = 1; i <= q.length; i++) { const part = q.slice(0, i), m = message(part); if (m) ok(`${q}, typed as far as “${part}”`, false, m); }
 
 // ---------- 4. references
 const refs = { 'John 3:16': 'John 3:16', 'jn 3 16': 'John 3:16', 'jn3:16': 'John 3:16', 'John 3.16': 'John 3:16', 'John 3v16': 'John 3:16', 'john chapter 3 verse 16': 'John 3:16', 'John 3:16-18': 'John 3:16', 'John 3:16–18': 'John 3:16', 'John 3:16—18': 'John 3:16', 'John 3:16.': 'John 3:16', 'John 3:16,': 'John 3:16', '(John 3:16)': 'John 3:16', '“John 3:16”': 'John 3:16', 'John 3:': 'John 3', 'John 3-4': 'John 3', 'mt 5:3, 5': 'Matthew 5:3', 'mt 5:3b': 'Matthew 5:3',

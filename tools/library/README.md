@@ -1,6 +1,6 @@
 # How the books by Ellen G. White are made
 
-`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains thirty-two books. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
+`data/library/` is ready to use. Use these tools to correct a text, a word group or a reference, or to prepare one additional book. The catalogue currently contains 41 books and selections. A downloaded scan or a draft transcription does not make another book ready for the catalogue.
 
 ## The current books
 
@@ -47,9 +47,10 @@
 | AFU | Appeals for Unity (separate supplement) | 3,978 | 1 |
 | HS | Historical Sketches: White’s attributed selections (separate supplement) | 79,854 | 13 |
 | STB1 | Letters to Physicians and Ministers (Series B, No. 1; separate supplement) | 7,851 | 24 |
-| Total with supplements | 40 titles | 4,670,387 | 7,819 |
+| STB3 | To Sanitarium Workers (enlarged 1905 Series B, No. 3; White-only supplement) | 13,042 | 2 |
+| Total with supplements | 41 titles | 4,683,429 | 7,821 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 2,016 chapter addresses (including section entries) and 40,603 paragraphs. The word mapper splits some hyphenated words. Of the 4,677,577 tokens it identifies, 1,983,255 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+The catalogue counts printed words, including common words. There are 2,022 chapter addresses (including section entries) and 40,791 paragraphs. The word mapper splits some hyphenated words. Of the 4,690,672 tokens it identifies, 4,686,955 belong to searchable word families. Another 1,232 parts of names and compounds link to a counted word through the paragraph’s `joins` entries. The remaining 2,485 pieces include initials, reference labels and numerical notation. See [the counting rules](words/README.md). A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
@@ -187,3 +188,5 @@ AFU is a supplemental 1912 pamphlet with two addresses. See the [AFU source reci
 HS is an author-only selection from the 1886 collective book on a separate supplemental shelf. See the [HS source recipe and attribution](scan/PREPARATION.md#accepting-hs).
 
 STB1 separately indexes all six communications from the 1903 Series B No. 1 pamphlet. See the [STB1 source recipe and attribution](scan/PREPARATION.md#accepting-stb1).
+
+STB3 is the White-only selection from the enlarged 1905 Series B No. 3, on the same supplemental shelf as STB1. [Source recipe and attribution](scan/PREPARATION.md#accepting-stb3).

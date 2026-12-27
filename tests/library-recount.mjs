@@ -1,6 +1,6 @@
 /* Counts every word of Ellen G. White's books again from their text, volume by volume, and compares every family with the index: for each volume alone and for several choices of books.
    Also checks the shape of all her data.   node tests/library-recount.mjs [SOURCE_DIR DATA_DIR] */
-import { ok, same, finish, INFO, LIB, MORE, VOLS, WORDS, FAM, nBible, N, D, S, ALL, HERS, make, bible, twice, stamp, wordsOf, hers, WORD, TOKENS, FOUND, SPELT, COUNT, uses, stars, sum, plainHead, fmt, textOf, partsOf } from './library-data.mjs';
+import { root1, ok, same, finish, INFO, LIB, MORE, VOLS, WORDS, FAM, nBible, N, D, S, ALL, HERS, make, bible, twice, stamp, wordsOf, hers, WORD, TOKENS, FOUND, SPELT, COUNT, uses, stars, sum, plainHead, fmt, textOf, partsOf } from './library-data.mjs';
 
 // ---------- 1. the shape of the data
 const add = L => L.reduce((a, x) => a + x, 0), whole = (x, a, b) => Number.isInteger(x) && x >= a && x < b, K = FAM.length;
@@ -23,7 +23,7 @@ for (const k in MORE.rel || {}) ok(`related to ${FAM[k]?.h}`, whole(+k, 0, K) &&
 // ---------- 2. every family in every volume alone: how often, in which paragraphs, in which spellings
 const IX = make(), list = m => [...m].flat().join(), low = s => s.toLowerCase(); let compared = 0;
 for (const s of HERS) { IX.use([s]); const { id, from, to, books: [b] } = { ...S[s], id: LIB.vols[s - 2].id }; same(`${id}: counted words`, IX.count, COUNT[s]); same(`${id}: families`, IX.families, FOUND[s].filter(Boolean).length);
-  const PER = new Map(); for (let v = from; v < to; v++) for (const [, , k, raw] of TOKENS(v)) if (k >= 0) { const x = low(raw.replace(/’s$/i, '')).replace(/-/g, ' '), c = PER.get(x) || PER.set(x, new Map()).get(x); c.set(k, (c.get(k) || 0) + 1); }
+  const PER = new Map(); for (let v = from; v < to; v++) for (const [, , k, raw] of TOKENS(v)) if (k >= 0) { const x = low(root1(raw)).replace(/-/g, ' '), c = PER.get(x) || PER.set(x, new Map()).get(x); c.set(k, (c.get(k) || 0) + 1); }
   const { total, her, df } = IX; for (let k = 0; k < K; k++) { const M = FOUND[s][k]; if (!M) { if (total[k] || df[k]) ok(`${id}: ${FAM[k].h}`, false, `index ${total[k]}, text 0`); continue; } const n = sum(M.values()), w = IX.word(k); compared++;
     if (total[k] !== n || her[k] !== n || df[k] !== M.size || w.total !== n || w.lw !== n || w.ot + w.nt + w.verses + w.books || w.paras !== M.size || w.per[b] !== n || w.vols !== 1 || JSON.stringify(w.bySource) !== JSON.stringify([{ s, total: n, verses: M.size }]) || list(w.cnt) !== list(M)) ok(`${id}: ${FAM[k].h}`, false, `index ${w.total} in ${w.paras}, text ${n} in ${M.size}`);
     const raw = w.forms ? w.forms.split(', ') : [plainHead(FAM[k].h)], shown = raw.map(x => low(x.replace(/ \([\d,]+ of [\d,]+ uses\)$/, ''))).sort(), here = [...SPELT[s][k]].sort(); if (String([...new Set(shown)]) !== String(here)) ok(`${id}: spellings of ${FAM[k].h}`, false, `shown ${shown}, in the text ${here}`);

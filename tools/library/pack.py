@@ -3,7 +3,7 @@ import glob,hashlib
 from common import *
 GROUPS=[('coa','Conflict of the Ages','PP PK DA AA GC'),('life','Life With Christ','SC MB COL BS'),('health','Health and Education','MH CTBH ED CT FE MYP'),('church','Testimonies and Ministry','T1 T2 T3 T4 T5 T9 TM GW WES BCC'),
         ('story','Her Life and Visions','EW LS CET SG2'),('early','Earlier Tellings','SG1 SG3 SG4 SP1 SP2 SP3 SP4 LP'),
-        ('supp','Supplemental Pamphlets','AFU'),('suppear','Supplemental Early Selections','HS'),('suppseries','Supplemental Series B Pamphlets','STB1')] # the shelf: id, name, volumes in their order
+        ('supp','Supplemental Pamphlets','AFU'),('suppear','Supplemental Early Selections','HS'),('suppseries','Supplemental Series B Pamphlets','STB1 STB3')] # the shelf: id, name, volumes in their order
 RX=re.compile(r'[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[’\-][A-Za-zÀ-ÖØ-öø-ɏ]+)*'); OUT=DATA+'/library'
 def put(name,obj):
     """the name of the file holds a sum of its content: an old page never gets a newer text, and a file once fetched may be kept for good"""
@@ -50,8 +50,8 @@ if __name__=='__main__':
         b=texts[id]; P=[p for ch in b['chapters'] for p in ch['paras']]
         for p in P: p['c']=named(p['t'],p['c'])
         cites=[[i,pos,n,label if n else shown(label),[x for r in R for x in r]]+([s] if (s:=slip(label,R)) else []) for i,p in enumerate(P) for pos,n,label,R in p['c']]; slips+=[(id,P[c[0]]['pg'],c[3],c[5]) for c in cites if len(c)>5]
-        f=put(id,dict(id=id,t=[p['t'] for p in P],pg=[p['pg'] for p in P],c=cites,over=W['over'].get(id,[]),**(dict(n=notes) if (notes:=[[i,at,x] for i,p in enumerate(P) for at,x in p.get('n',())]) else {}),**(dict(h=heads) if (heads:=[[i,p['h']] for i,p in enumerate(P) if 'h' in p]) else {})))
-        vols.append(dict(id=id,g=g,t=b['title'],s=b['short'],y=b['year'],ed=b['edition'],**(dict(pn=b['pages']) if 'pages' in b else {}),**(dict(pt=b['parts']) if 'parts' in b else {}),src=b['source'],c=[len(ch['paras']) for ch in b['chapters']],ct=[[ch['no'],ch['title']] for ch in b['chapters']],words=sum(len(RX.findall(p['t'])) for p in P),cites=len(cites),**f))
+        f=put(id,dict(id=id,t=[p['t'] for p in P],pg=[p['pg'] for p in P],c=cites,over=W['over'].get(id,[]),**(dict(joins=links) if (links:=W['parts'].get(id)) else {}),**(dict(n=notes) if (notes:=[[i,at,x] for i,p in enumerate(P) for at,x in p.get('n',())]) else {}),**(dict(h=heads) if (heads:=[[i,p['h']] for i,p in enumerate(P) if 'h' in p]) else {})))
+        vols.append(dict(id=id,g=g,t=b['title'],s=b['short'],y=b['year'],ed=b['edition']+(', White-only selection from the enlarged issue' if id=='STB3' else ''),**(dict(pn=b['pages']) if 'pages' in b else {}),**(dict(pt=b['parts']) if 'parts' in b else {}),src=b['source'],c=[len(ch['paras']) for ch in b['chapters']],ct=[[ch['no'],ch['title']] for ch in b['chapters']],words=sum(len(RX.findall(p['t'])) for p in P),cites=len(cites),**f))
     f=put('words',{k:W[k] for k in ('fam','add','stop','rel')})
     open(OUT+'/index.json','w',encoding='utf8').write(json.dumps(dict(groups=[dict(id=g,n=n) for g,n,_ in GROUPS if any(v['g']==g for v in vols)],vols=vols,words=f),ensure_ascii=False,separators=(',',':')))
     for x in glob.glob(OUT+'/*.gz'):

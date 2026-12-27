@@ -8,7 +8,7 @@
   python3 words.py new ID               spellings of this book that nobody has confirmed yet, with the proposed family and one place each
   python3 words.py amb ID [FORM …]      spellings with more than one sense in this book: every place under its sense, the doubtful ones first
   python3 words.py ok ID [FORM …]       confirm: without FORM everything that `new ID` lists; with FORM these spellings, in `new` and in `amb`
-  python3 words.py sample ID            for the final check: 400 random counted words (-n) and a quarter as many not counted, each in its sentence; -s N another choice
+  python3 words.py sample ID            for the final check: 400 lexical uses (-n), plus up to a quarter each for grammar and other tokens, each in its sentence; -s N another choice
   python3 words.py refs ID [chapter]    every Bible reference: the words before it, and the text of its verses
   python3 words.py few ID [10]          families that the Bible has at most 10 times: Bible places beside a place of this book (finds blade of a sword / blade of grass)
                                         with -n 5: up to five places of this book for each, taken at random, not only the first one
@@ -27,6 +27,8 @@ sys.dont_write_bytecode=True
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.normpath(HERE+'/../index')]
 from common import WORD,DATA,CACHE,fingerprints,store
 from guess import cands
+import grammar
+from components import attachments
 _a,sys.argv=sys.argv,sys.argv[:1]; import english as E; sys.argv=_a      # the Bible's builder: its STOP list and its rules for related words
 CONF=HERE+'/words/confirmed.json'
 ORDER='PP PK DA AA GC SC ED MH COL MB EW GW LS CT TM FE CET CH CS MYP SG1 SG2 SG3 SG4 SP1 SP2 SP3 SP4 T1 T2 T3 T4 T5 T6 T7 T8 T9'.split()
@@ -119,9 +121,38 @@ def archaic(s):
 class Index:
     def __init__(S,extra=()):
         W=json.loads(gzip.open(DATA+'/words.gz').read()); S.bfam=W['fam']; S.BH={f['h']:i for i,f in enumerate(S.bfam)}; assert len(S.BH)==len(S.bfam)
-        S.bform={s:f['h'] for f in S.bfam for s in f['f']}; S.R=R=Rules(S.BH,extra); S.B=books(); S.log=R.log
+        S.bform={s:f['h'] for f in S.bfam if not f.get('grammar') for s in f['f']}; S.R=R=Rules(S.BH,extra); S.B=books(); S.log=R.log
         S.K={}; S.guessed={}; S.T={**S.bform,**{k:h for k,(h,_) in R.form.items()}}; S.plain=set(E.STOP)|{k for k,(h,_) in R.form.items() if not h}
-        S.read(); S.unknown(); S.assign(); S.loosen(); S.publish()
+        S.read(); S.unknown(); S.assign(); S.loosen(); S.connectors(); S.publish()
+    def connectors(S):
+        """Fill the grammatical senses after the book-specific lexical decisions."""
+        forms = grammar.table(E.STOP)
+        forms.update(grammar.LIBRARY)
+        S.grammar = {f['h'] for f in S.bfam if f.get('grammar')}
+        S.R.p['Te Deum'] = 1
+        for id, paragraphs in S.tok.items():
+            for i, tokens in enumerate(paragraphs):
+                f, why, text = S.fam[id][i], S.why[id][i], S.para[id][i]
+                for j,(raw,left,right,q) in enumerate(tokens):
+                    if f[j] or why[j] == 'citation':
+                        continue
+                    key = grammar.stem(raw).lower()
+                    if (key in grammar.ABBREVIATIONS and raw[:1].isupper()
+                            and text.startswith('.', q+len(raw))):
+                        f[j] = grammar.ABBREVIATIONS[key]
+                        continue
+                    h = 'ex (former)' if key == 'ex' and right else forms.get(key)
+                    if not h or grammar.component(raw, key, text, q, left, right):
+                        continue
+                    f[j] = h
+                    S.grammar.add(h)
+        # Unrelated senses from a lexical rule must never be folded into a new family.
+        overlap = S.grammar & (S.R.new.keys() | {f['h'] for f in S.bfam if not f.get('grammar')})
+        if overlap:
+            raise ValueError(f'Overlapping word families: {sorted(overlap)}')
+    def sense(S, h):
+        """The lexical review tracks non-lexical uses together across editions."""
+        return '' if h in S.grammar else h
     def key(S,raw):
         """the entry of the table that this spelling meets"""
         if raw in S.K: return S.K[raw]
@@ -231,8 +262,9 @@ class Index:
             for i,p in enumerate(p for ch in S.B[id]['chapters'] for p in ch['paras']):
                 for at,n,label,_ in p['c']:
                     if not n or not re.search(r'\d+:\d+',label): continue
-                    for j,(_,_,_,q) in enumerate(P[i]):
-                        if at<=q<at+n: F[i][j]=''; Y[i][j]='citation'
+                    for j,(raw,_,_,q) in enumerate(P[i]):
+                        if at<=q<at+n and raw.lower() not in ('see', 'read', 'and'):
+                            F[i][j]=''; Y[i][j]='citation'
             seen={}
             for c,p,w,n,h,x,f in b['token']:
                 d=f'{id} {c}.{p} {w} > {h or "not counted"} ({f})'
@@ -296,25 +328,27 @@ class Index:
             c=S.by[id]=collections.Counter()
             for f,L in zip(F,S.tok[id]):
                 for h,x in zip(f,L):
-                    use[S.key(x[0])][h]+=1
+                    spelling = grammar.stem(x[0])
+                    use[spelling.lower() if spelling != strip(x[0]) else S.key(x[0])][h]+=1
                     if h:
                         c[h]+=1
-                        S.family_forms[h][fold(x[0])]+=1
+                        S.family_forms[h][spelling.lower()]+=1
             n.update(c)
         S.total=n; new=sorted((h for h in n if h not in S.BH),key=lambda h:(-n[h],h)); S.num={**S.BH,**{h:len(S.BH)+i for i,h in enumerate(new)}}; S.newh=new
-        pub=dict(S.bform); stop=[]; add=collections.defaultdict(list); ff=collections.defaultdict(list)
+        defaults={s:f['h'] for f in S.bfam for s in f['f']}
+        pub=dict(defaults); stop=[]; add=collections.defaultdict(list); ff=collections.defaultdict(list)
         for k in sorted(use):
             c=use[k]; h=max(sorted(c),key=lambda x:(c[x],x==S.T.get(k)))
             if not h and '-' in k: h=max((x for x in sorted(c) if x),key=c.get,default='') # a hyphenated spelling must stay in the table, or the page would take it apart
             if pub.get(k,'')==h: continue
-            if k in S.bform: stop.append(k); del pub[k]
+            if k in defaults: stop.append(k); del pub[k]
             if h: pub[k]=h; (add if h in S.BH else ff)[h].append(k)
         for w in S.plain:
             if w in S.bform and w not in use: stop.append(w); pub.pop(w,None)
         memo={}
         def look(raw):
             if raw in memo: return memo[raw]
-            s=strip(raw); memo[raw]=h=next((pub[x] for x in (s,s.lower(),title(s)) if x in pub),''); return h
+            s=grammar.stem(raw); memo[raw]=h=next((pub[x] for x in (s,s.lower(),title(s)) if x in pub),''); return h
         over={}
         for id,F in S.fam.items():
             o=over[id]=[]
@@ -332,15 +366,22 @@ class Index:
             for h in c: met[h].add(k)
         for h in new:
             o=dict(h=h,f=sorted(ff[h],key=lambda k:(-use[k][h],k)),p=int(S.R.p.get(h,0)))
+            if h in S.grammar: o['grammar']=True
             if rel.get(h): o['r']=[num[x] for x in rel[h]]
             if h in S.R.note: o['note']=S.R.note[h]
             if met[h]-set(o['f']): o['fo']=sorted(met[h]-set(o['f']))
             fam.append(o)
         S.use=use; S.out=dict(fam=fam,add={str(num[h]):sorted(v,key=lambda k:(-use[k][h],k)) for h,v in sorted(add.items(),key=lambda x:num[x[0]])},stop=sorted(stop),
                    rel={str(num[h]):[num[x] for x in rel[h]] for h in sorted(rel,key=num.get) if h in S.BH},over=over)
+        # A name can have several clickable parts but contributes only once.
+        S.out['parts'] = {
+            id: {i: links for i, heads in enumerate(F)
+                 if (links := attachments(S.tok[id][i], heads, S.para[id][i]))}
+            for id, F in S.fam.items()
+        }
     def related(S):
         """links of new families: made from the spelling as the Bible's builder makes them, and by hand. A Bible family lists only what is new for it."""
-        heads=set(S.num); no={frozenset(x) for x in E.NOT_RELATED}; hand={}
+        heads=set(S.num)-S.grammar; no={frozenset(x) for x in E.NOT_RELATED}; hand={}
         for q,(on,near) in S.R.rel.items():
             for h in q-heads:
                 if h not in S.R.new: S.R.say('UNKNOWN HEADWORD, entry skipped','link '+' / '.join(sorted(q))+f' ({h})')
@@ -423,6 +464,7 @@ def senses(X):
     """spellings (lower case) that can mean more than one family: {form: {headwords, '' = not counted}}"""
     out=collections.defaultdict(set)
     for f in X.bfam:
+        if f.get('grammar'): continue
         for s in f['f']+f.get('fo',[]): out[s.lower()].add(f['h'])
     for s in list(out):
         if len(out[s])<2: del out[s]
@@ -477,11 +519,11 @@ def moved(X):
     for id,A in conf()['amb'].items():
         c=collections.defaultdict(collections.Counter)
         for L,F in zip(X.tok.get(id,[]),X.fam.get(id,[])):
-            for x,h in zip(L,F): c[strip(x[0]).lower()][h or '-']+=1
+            for x,h in zip(L,F): c[strip(x[0]).lower()][X.sense(h) or '-']+=1
         for k,was in A.items():
             now=' '.join(f'{h}:{n}' for h,n in sorted(c[k].items()))
             if id in X.B and now!=was: X.R.say('CONFIRMED BEFORE, now with other counts: look with `amb ID FORM`, then `ok ID FORM`',f'{id} {k}: was {was}, is {now or "gone"}')
-def signature(X,id,form): return ' '.join(f'{h or "-"}:{n}' for h,n in sorted(collections.Counter(X.fam[i][a][b] for i,a,b in places(X,[form],[id])).items()))
+def signature(X,id,form): return ' '.join(f'{h or "-"}:{n}' for h,n in sorted(collections.Counter(X.sense(X.fam[i][a][b]) for i,a,b in places(X,[form],[id])).items()))
 
 ONE={}
 @lru_cache(maxsize=1)
@@ -596,7 +638,7 @@ def main(a):
         w=' '.join(a[1:])
         for h in [x for x in X.num if x==w] or [x for x in X.num if x.split(' (')[0].lower()==w.lower()]:
             c=X.family_forms.get(h,collections.Counter())
-            out+=[f'{h}  ({"the Bible" if h in X.BH else "new, "+X.R.new[h]}{", name" if (X.bfam[X.BH[h]]["p"] if h in X.BH else X.R.p.get(h)) else ""})  number {X.num[h]}',f'  in the books {X.total[h]}: '+' '.join(f'{b} {X.by[b][h]}' for b in X.by if X.by[b][h]),'  spellings: '+', '.join(f'{k} {n}' for k,n in c.most_common())]
+            out+=[f'{h}  ({"the Bible" if h in X.BH else "new, "+X.R.new.get(h,"grammar")}{", name" if (X.bfam[X.BH[h]]["p"] if h in X.BH else X.R.p.get(h)) else ""})  number {X.num[h]}',f'  in the books {X.total[h]}: '+' '.join(f'{b} {X.by[b][h]}' for b in X.by if X.by[b][h]),'  spellings: '+', '.join(f'{k} {n}' for k,n in c.most_common())]
             if h in X.BH: f=X.bfam[X.BH[h]]; out.append('  in the Bible: '+', '.join(f['f']+['('+x+')' for x in f.get('fo',[])])+'; linked: '+', '.join(X.bfam[i]['h'] for i in f.get('r',[])))
             out.append('  linked here: '+', '.join(X.rel.get(h,[])))
             o=[x for x in X.num if x!=h and x.split(' (')[0].lower()==h.split(' (')[0].lower()]
@@ -637,7 +679,7 @@ def main(a):
         out.insert(0,f'{id}: {m} spellings with several senses, not yet confirmed. "?" = the neighbours speak for another sense')
     elif cmd=='sample':
         n=opt['n'] or 400; P=[(id,i,j) for i,F in enumerate(X.fam[id]) for j in range(len(F))]; m=0
-        for name,L,k in(('counted',[p for p in P if X.fam[id][p[1]][p[2]]],n),('not counted',[p for p in P if not X.fam[id][p[1]][p[2]]],n//4)):
+        for name,L,k in(('lexical',[p for p in P if X.sense(X.fam[id][p[1]][p[2]])],n),('grammar',[p for p in P if X.fam[id][p[1]][p[2]] in X.grammar],n//4),('other',[p for p in P if not X.fam[id][p[1]][p[2]]],n//4)):
             out.append(f'## {name}: {min(k,len(L))} of {len(L)}')
             for b,i,j in spread(L,k,opt['s']): m+=1; out.append(f'{m} {place(X,b,i)} [{X.fam[b][i][j] or "-"}] {line(X,b,i,j,max(opt["w"],12))}')
     elif cmd=='snap': json.dump({b:X.fam[b] for b in X.fam},open(a[1],'w',encoding='utf8'),ensure_ascii=False); out.append(f'written: {a[1]}')

@@ -417,8 +417,10 @@ def main(B):
     fam=W['fam']; form={}
     for i,f in enumerate(fam):
         for x in f['f']: form[x]=i
+    sys.path.insert(0,HERE)
+    import grammar
     def look(raw):
-        s=re.sub('’s$','',raw)
+        s=grammar.stem(raw)
         for c in(s,s.lower(),s[0].upper()+s[1:].lower()):
             if c in form: return form[c]
         return -1

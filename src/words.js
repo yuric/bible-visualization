@@ -17,7 +17,8 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
   const sp = [], spK = [], spL = [], own = [], form = new Map(), spell = (k, s) => { own[k].push(sp.length); spK.push(k); const l = spaced(s); spL.push(l); if (under) enlist(l, k); return sp.push(s) - 1; };
   fam.forEach((f, k) => { own.push([]); f.f.forEach(s => form.set(s, spell(k, s))); f.fo?.forEach(s => spell(k, s)); }); const nSp = sp.length;
   /* the spelling that one word of a text is counted under, or -1 */
-  const token = (raw, forms) => { const s = raw.replace(/’s$/i, ''); return forms.get(s) ?? forms.get(s.toLowerCase()) ?? forms.get(title(s)) ?? -1; };
+  const stem = raw => /^(it|there|their)’s$/i.test(raw) ? raw : raw.replace(/’s$/i, '');
+  const token = (raw, forms) => { const s = stem(raw); return forms.get(s) ?? forms.get(s.toLowerCase()) ?? forms.get(title(s)) ?? -1; };
   /* Reads texts word by word, by the one rule for all of them. `over` lists single exceptions in reading order: text, word, family; `at` = where in that list to begin.
      emit(family, start, end) for each counted word. met: each word as written -> { id, k, n = times counted there, skip = times not counted } */
   function reader(forms, over, emit, at = 0) {
@@ -34,11 +35,11 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     return { read, met, odd };
   }
   /* How often each spelling of each family stands in a text (65,535 at most). n(m) = how often an entry was counted. A spelling that belongs to a family only in single places is found among its own, or, with `add`, joins them */
-  const seenIn = (met, odd, n, add) => { const L = []; met.forEach(m => { if (m.id >= 0 && n(m)) L.push([m.id, n(m)]); }); for (const [x, c] of odd) { const at = x.indexOf(' '), k = +x.slice(0, at), s = x.slice(at + 1).replace(/’s$/i, ''), low = spaced(s); const id = own[k].find(i => spL[i] === low) ?? (add ? spell(k, fam[k].p ? s : s.toLowerCase()) : -1); if (id >= 0) L.push([id, c]); } const S = new Uint16Array(sp.length); for (const [i, c] of L) S[i] = Math.min(65535, S[i] + c); return S; };
+  const seenIn = (met, odd, n, add) => { const L = []; met.forEach(m => { if (m.id >= 0 && n(m)) L.push([m.id, n(m)]); }); for (const [x, c] of odd) { const at = x.indexOf(' '), k = +x.slice(0, at), s = stem(x.slice(at + 1)), low = spaced(s); const id = own[k].find(i => spL[i] === low) ?? (add ? spell(k, fam[k].p ? s : s.toLowerCase()) : -1); if (id >= 0) L.push([id, c]); } const S = new Uint16Array(sp.length); for (const [i, c] of L) S[i] = Math.min(65535, S[i] + c); return S; };
   /* the words that are not counted, and how often each stands in the text */
   const smallIn = (met, n) => { const P = new Map(); met.forEach(m => { const c = n(m); if (c) { const s = fold(m.raw.toLowerCase()); P.set(s, (P.get(s) || 0) + c); } }); return P; };
   // ---------- one pass over the Bible: where each counted word stands
-  let cap = 420000, tF = new Uint16Array(cap), tS = new Uint16Array(cap), tE = new Uint16Array(cap), tV = new Uint32Array(cap), n = 0, v = 0;
+  let cap = orig.length || 420000, tF = new Uint16Array(cap), tS = new Uint16Array(cap), tE = new Uint16Array(cap), tV = new Uint32Array(cap), n = 0, v = 0;
   const vOff = new Uint32Array(N + 1), sum = new Uint32Array(nFam), inV = new Uint32Array(nFam), last = new Int32Array(nFam).fill(-1), T = []; // sum, inV: uses and verses of each family; T = the same for each Testament
   const grow = a => { const b = new a.constructor(cap); b.set(a); return b; };
   const bib = reader(form, W.over, (k, s, e) => { if (n === cap) { cap *= 2; tF = grow(tF); tS = grow(tS); tE = grow(tE); tV = grow(tV); }
@@ -139,8 +140,22 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
   /* the spellings a word counts; one that mostly belongs to another word says how many of its uses are meant here */
   const counted = k => (now().LOW[k]?.ids || []).map(i => { const m = spelt(k, spL[i]), all = now().sense(spL[i]).reduce((a, j) => a + spelt(j, spL[i]), 0); return vols.length && m && all > 2 * m ? `${sp[i]} (${fmt(m)} of ${fmt(all)} uses)` : sp[i]; });
   /* counted words of one verse or paragraph: [start, end, family] */
-  const tokens = v => { const L = [], o = volOf(v); if (v < N) for (let i = vOff[v]; i < vOff[v + 1]; i++) L.push([tS[i], tE[i], tF[i]]);
-    if (o) { const p = v - o.from, over = o.vol.over || []; let a = 0, b = over.length / 3; while (a < b) { const m = a + b >> 1; if (over[m * 3] < p) a = m + 1; else b = m; } reader(forms, over, (k, s, e) => L.push([s, e, k]), a * 3).read(o.texts[p], p); } return L; };
+  const tokens = (v, reading = false) => { const L = [], o = volOf(v); if (v < N) for (let i = vOff[v]; i < vOff[v + 1]; i++) L.push([tS[i], tE[i], tF[i]]);
+    if (o) { const p = v - o.from, over = o.vol.over || []; let a = 0, b = over.length / 3; while (a < b) { const m = a + b >> 1; if (over[m * 3] < p) a = m + 1; else b = m; } reader(forms, over, (k, s, e) => L.push([s, e, k]), a * 3).read(o.texts[p], p); }
+    // Link every part of a name in the reader, retaining a single position for counts.
+    const links = reading && o?.vol.joins?.[v - o.from];
+    if (!links) return L;
+    const anchor = new Map(links.map(([s, , a]) => [s, a])), family = new Map(L.map(([s, , k]) => [s, k]));
+    for (const [s, e, a] of links) if (family.has(a)) L.push([s, e, family.get(a)]);
+    const spans = []; let last;
+    for (const piece of L.sort((a, b) => a[0] - b[0])) {
+      const a = anchor.get(piece[0]) ?? piece[0];
+      if (a === last) spans[spans.length - 1][1] = piece[1];
+      else spans.push(piece);
+      last = a;
+    }
+    return spans;
+  };
   const name = k => { const h = fam[k].h; return h[0].toUpperCase() + h.slice(1); };
   /* typed with a capital, a person comes before the ordinary word: Mark, Lot, Ram */
   const person = i => fam[i].h.endsWith(' (person)'), sensesOf = (s, typed) => { const L = now().sense(s); return /^[A-Z][a-z]/.test(typed) ? [...L.filter(person), ...L.filter(i => !person(i))] : L; };
@@ -163,7 +178,13 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     const want = new Array(ids.size + 1).fill(''), wanted = new Uint8Array(ids.size + 1), found = new Map(); for (const key of keys.map(exact)) { want[ids.get(key)] = key; wanted[ids.get(key)] = 1; found.set(key, new Map()); }
     const add = (key, L, text, c) => { const M = found.get(key), id = L.join('+'), o = M.get(id) || M.set(id, { L, c: 0, as: new Map() }).get(id); o.c += c; if (text) o.as.set(text, (o.as.get(text) || 0) + 1); };
     for (let i = 0; i < n; i++) { if (!wanted[tK[i]]) continue; const key = want[tK[i]], L = [tF[i]], from = i, v = tV[i], t = TXT[v];
-      while (i + 1 < n && tV[i + 1] === v && tK[i + 1] === tK[i] && !L.includes(tF[i + 1]) && /^[a-z ’-]*$/i.test(t.slice(tE[i], tS[i + 1])) && t.slice(tE[i], tS[i + 1]).split(' ').length < 4) L.push(tF[++i]);
+      // A mapped connector can sit inside one translation, as in “put to death”.
+      for (let j = i + 1; j < n && tV[j] === v; j++) {
+        if (fam[tF[j]].grammar) continue;
+        const gap = t.slice(tE[i], tS[j]);
+        if (tK[j] !== tK[i] || L.includes(tF[j]) || !/^[a-z ’-]*$/i.test(gap) || gap.split(' ').length >= 4) break;
+        L.push(tF[j]); i = j;
+      }
       add(key, L, L.length > 1 ? t.slice(tS[from], tE[i]) : '', 1); }
     for (const [f, no, c] of groups) if (found.has(no)) add(no, [f], '', c);
     return keysOfRow => { const M = new Map(); for (const key of new Set(keysOfRow.map(exact))) for (const [id, o] of found.get(key)) { const p = M.get(id) || M.set(id, { L: o.L, c: 0, as: new Map() }).get(id); p.c += o.c; o.as.forEach((c, t) => p.as.set(t, (p.as.get(t) || 0) + c)); }
@@ -215,7 +236,7 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
   const cut = s => s.length > 600 ? `${s.trim().slice(0, 600).replace(/\s\S*$/, '')}…` : s;
   const tidy = q => curl(q).replace(/(\d),(?=\d)/g, '$1\n').replace(/[^A-Za-z0-9’\n-]+/g, ' ').replace(/\n/g, ',').split(' ').map(x => x.replace(/^[’-]+|-+$/g, '').replace(/([^s])’+$/i, '$1')).filter(Boolean).join(' ').replace(/’+$/, '');
   /* family of a word as a reader types it: “Moses’”, “love.”, “lie (untruth)”, “son in law”. Of several senses, the most used. */
-  const look = raw => { const q = cut(raw), h = q.includes('(') ? byHead.get(q.trim().toLowerCase()) : undefined, t = tidy(q); return total[h] ? h : sensesOf(spaced(t).replace(/’s$/, ''), t)[0] ?? -1; };
+  const look = raw => { const q = cut(raw), h = q.includes('(') ? byHead.get(q.trim().toLowerCase()) : undefined, t = tidy(q); return total[h] ? h : sensesOf(stem(spaced(t)), t)[0] ?? -1; };
   /* Several words in a row, as written. A hyphen is as good as a space, and 7000 as 7,000. Commas, opening quotes and brackets between the words do not matter;
      the end of a sentence or of a quotation ends the phrase. `open`: the last word may be unfinished. */
   const between = '(?:’?[,;:)]*[ —][“‘(]*|-)', digits = w => /^[\d,]+$/.test(w), inNumber = (t, i) => i > 1 && /\d,\d/.test(t.slice(i - 2, i + 1));
@@ -348,7 +369,16 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
   function inBible(w, perV, first) {
     if (!ot && !nt) return ''; if (!w.verses) { if (!w.lw) return ''; const part = `The ${ot ? 'Old' : 'New'} Testament`; if (!w.phrase && w.k >= nFam) {
       if (low.some((f, j) => j < nFam && dfB[j] && f.base === low[w.k].base)) return `${whole ? 'The Bible' : part} has this word only in another sense.`;
-      inText ||= new Set([...bib.met.keys()].flatMap(x => [x.toLowerCase(), ...(/^[A-Z].*-/.test(x) ? x.split('-').filter(y => /^[A-Z]/.test(y)) : [])])); if (spelledNow(w.k).some(s => inText.has(s.toLowerCase()) || w.p && inText.has(s))) return 'In the Bible it is not counted as a word of its own.'; }
+      if (!inText) {
+        // Count printed spellings here. A split prefix like co- in co-heirs is
+        // unrelated to the abbreviation Co. used in a county name.
+        inText = new Set();
+        for (const t of TXT) for (const raw of t.match(/[A-Za-z]+(?:[’-][A-Za-z]+)*/g) || []) {
+          inText.add(raw.toLowerCase()); inText.add(stem(raw).toLowerCase());
+          if (/^[A-Z].*-/.test(raw)) for (const part of stem(raw).split('-')) if (/^[A-Z]/.test(part)) inText.add(part);
+        }
+      }
+      if (spelledNow(w.k).some(s => inText.has(s.toLowerCase()) || w.p && inText.has(s))) return 'In the Bible it is not counted as a word of its own.'; }
       return whole ? 'It is not in this translation of the Bible.' : `It is not in t${part.slice(1)}.`; }
     return whole && !w.phrase && SAY[w.head]?.(w) || facts(w, perV, first, !whole ? `the ${ot ? 'Old' : 'New'} Testament` : w.lw ? 'the Bible' : '');
   }
@@ -357,7 +387,7 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     const it = w.p && SAY[w.head] ? 'the name' : 'it', U = vols.filter(o => w.per[o.b]).sort((a, b) => w.per[b.b] - w.per[a.b]), most = w.per[U[0].b], top = U.filter(o => w.per[o.b] === most); quoted = w.lw < 10 ? '' : ' The verses she quotes are counted too.'; if (U.length === 1) return `Ellen White has ${it} ${times(w.lw)} in ${U[0].name}.${quoted}`;
     return `Ellen White has ${it} ${times(w.lw)} in ${fmt(U.length)} books${top.length === U.length ? `, ${times(most)} in each` : top.length < 4 ? `, most in ${bookNames(top.map(o => o.s))}` : ''}.${quoted}`;
   }
-  /* a word of the Bible that is not counted in her books: she may have it in another sense, under another headword, or as a word too common to count */
+  /* a word of the Bible that is not counted in her books: she may have it in another sense, under another headword, or as part of a name */
   function notHers(w, where) {
     const no = `Ellen White does not use it in ${where}.`; if (w.phrase) return no; const { base, f } = low[w.k], S = low.map((x, j) => j).filter(j => j !== w.k && her[j] && low[j].base === base).sort((a, b) => her[b] - her[a]);
     if (S.length) return `In ${where}, Ellen White has this word only in ${S.length === 1 ? 'another sense' : 'other senses'}: ${list(S.slice(0, 4).map(j => `${fam[j].h} ${times(her[j])}`))}.`;
@@ -514,7 +544,7 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     /* a place in the Testament that is off */
     let shut = null; if (!whole && !R0) { anyBook = true; const F = reference(raw); anyBook = false; if (F && !F.weak && (F.whole || F.msg || F.out[0].type !== 'book')) { const o = F.out[0], b = o.type === 'verse' ? D.bookOf[o.v] : o.b; shut = { out: [], msg: glue(`${D.books[b].n} is in the ${SRC[b < 39 ? 0 : 1].n}, which is not turned on.`), off: [b < 39 ? 0 : 1] }; if (!F.whole) return shut; } }
     const { LOW, plain } = now();
-    const full = raw.trim().toLowerCase().replace(/\s+/g, ' '), label = full.includes(' (') && fam.some((f, k) => total[k] && f.h.toLowerCase().startsWith(full)), l = label ? spaced(full) : spaced(q).replace(/’s$/, ''), one = label || !/[ \d]/.test(l), exact = label ? [] : sensesOf(l, q), L = [];
+    const full = raw.trim().toLowerCase().replace(/\s+/g, ' '), label = full.includes(' (') && fam.some((f, k) => total[k] && f.h.toLowerCase().startsWith(full)), l = label ? spaced(full) : stem(spaced(q)), one = label || !/[ \d]/.test(l), exact = label ? [] : sensesOf(l, q), L = [];
     /* a spelling of this very word, in any sense; then words whose headword begins so, or that have a spelling that begins so */
     if (!/\d/.test(l)) LOW.forEach((f, i) => { if (f && !exact.includes(i) && (f.h.startsWith(l) || f.f.some(x => x.startsWith(l)))) L.push(i); }); L.sort((a, b) => total[b] - total[a]);
     const row = (i, very) => { const j = LOW[i].h.startsWith(l) ? -1 : LOW[i].f.findIndex(x => x.startsWith(l)); return { type: 'word', k: i, n: total[i], via: j < 0 ? '' : sp[LOW[i].ids[j]], top: (very || LOW[i].h === l) && !(fam[i].p && q === l && plain.get(l) > total[i]), ...(vols.length && { her: her[i] }) }; }; // “on” is the little word, “On” the city
@@ -526,11 +556,12 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
     /* The full name of a book means the book (Romans, Job); only “mark” in small letters is the ordinary word first. The word stays right below. */
     const lead = one || hyphen ? top : [], out = R?.whole && q !== 'mark' ? [...full3, ...B, ...full2, ...starts, ...top] : full2.length && B.length ? [...full3, ...B, ...full2, ...lead, ...starts] : [...full3, ...full2, ...lead, ...B, ...starts]; out.push(...ps, ...later); if (!(R?.whole || one || hyphen)) out.push(...top);
     const some = out.length + rest.length > 0, found = top.length || done || titles[0]?.[0] === 0; // found: a word, a phrase or a title is typed in full. Then chapters stand above the words that only begin so; else (“solom”) below them
-    const exactSmall = plain.has(l), small = exactSmall ? l : !some && [...plain.keys()].find(s => l.length > 2 && s.startsWith(l));
-    if (small && !top.length && !R?.whole && one && (some || titles[0]?.[0] !== 0)) {
-      // A prefix of an omitted word is only a hint. Prefer an exact match in books that are off.
-      if (!exactSmall && !some) { const off = elsewhere(q, l); if (off.length) return { out: [], msg: glue(`Not in the books you have turned on.${itIsIn(off)}`), off }; }
-      const T = some ? titles.filter(x => x[0] < 2).map(x => x[1]) : small === l ? CH : chaptersBy(small).map(x => x[1]); return { out: [...out, ...rest, ...T], msg: `Small linking words such as “${small === l ? said : small}” are not mapped.${some ? ' These begin the same way:' : T.length > 1 ? ' These chapters have it in the title:' : T.length ? ' This chapter has it in the title:' : ' Try a word such as love, sin or mercy.'}` }; }
+    // An indexed connector such as “whether” can be a prefix suggestion for a
+    // different word. Keep the exact match in disabled books discoverable.
+    if (one && !found && !CH.length && !out.length && rest.length && allUnder(l).length) {
+      const off = elsewhere(q, l);
+      if (off.length) return { out: rest, msg: glue(`Not in the books you have turned on.${itIsIn(off)}`), off };
+    }
     if (some) {
       // A newly indexed closed spelling must not hide the established
       // hyphenated reading in the selected books.

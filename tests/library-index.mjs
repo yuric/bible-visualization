@@ -1,6 +1,6 @@
 /* Checks how src/words.js answers when Ellen G. White's books stand beside the Bible: search, places, phrases, citations in both directions, lines, sentences, and that a book which is off shows nowhere.
    Every expected number is counted here from the text, by simpler and slower means.   node tests/library-index.mjs [SOURCE_DIR DATA_DIR] */
-import fs from 'node:fs'; import { ok, same, finish, makeFrom, INFO, LIB, MORE, VOLS, WORDS, FAM, nBible, N, D, S, ALL, HERS, make, place, textOf, FOUND, TOKENS, LOOSE, SPELT, uses, stars, sum, plainHead, fmt, flat, random, names, naming, partsOf, drawn } from './library-data.mjs';
+import fs from 'node:fs'; import { root1, ok, same, finish, makeFrom, INFO, LIB, MORE, VOLS, WORDS, FAM, nBible, N, D, S, ALL, HERS, make, place, textOf, FOUND, TOKENS, LOOSE, SPELT, uses, stars, sum, plainHead, fmt, flat, random, names, naming, partsOf, drawn } from './library-data.mjs';
 const IX = make(), rnd = random(11), any = L => L[Math.floor(rnd() * L.length)], K = FAM.length, head = h => FAM.findIndex(f => f.h === h), idOf = s => LIB.vols[s - 2].id, called = s => S[s].n, first = HERS[0], last = HERS[HERS.length - 1];
 const line = o => o.type === 'word' ? `${FAM[o.k].h} ${o.n}` : o.type === 'phrase' ? `“${o.q}” ${o.n}` : o.type === 'verse' ? o.v : o.type === 'chap' ? `${o.b}/${o.c}` : `book ${o.b}`, ask = q => { const r = IX.suggest(q); return { ...r, msg: flat(r.msg), L: r.out.map(line) }; }, bookOf = s => S[s].books[0], times = c => c === 1 ? 'once' : c === 2 ? 'twice' : `${fmt(c)} times`;
 const cap = s => s[0].toUpperCase() + s.slice(1), chapters = b => D.books[b].c, titled = (L, how) => naming(L.map(s => LIB.vols[s - 2]), how);
@@ -179,7 +179,7 @@ const inBible = new Set(flatText.slice(0, 2).flatMap(L => L.flatMap(t => (t.matc
 const TWINS = new Map(); FAM.slice(0, nBible).forEach((f, j) => { const h = plainHead(f.h).toLowerCase(); (TWINS.get(h) || TWINS.set(h, []).get(h)).push(j); });
 /* what is to be said of a word she does not have under this headword, found out from the texts: another sense of it, its spelling under another headword, a word too common to count, or nothing */
 const HEADS = new Map(); FAM.forEach((f, j) => { const h = plainHead(f.h).toLowerCase(); (HEADS.get(h) || HEADS.set(h, []).get(h)).push(j); }); const under = new Map(); // under: source -> spelling -> family -> times
-for (const s of HERS) { const M = new Map(); for (let v = S[s].from; v < S[s].to; v++) for (const [, , k, raw] of TOKENS(v)) if (k >= 0) { const x = raw.replace(/’s$/i, '').toLowerCase(), f = M.get(x) || M.set(x, new Map()).get(x); f.set(k, (f.get(k) || 0) + 1); } under.set(s, M); }
+for (const s of HERS) { const M = new Map(); for (let v = S[s].from; v < S[s].to; v++) for (const [, , k, raw] of TOKENS(v)) if (k >= 0) { const x = root1(raw).toLowerCase(), f = M.get(x) || M.set(x, new Map()).get(x); f.set(k, (f.get(k) || 0) + 1); } under.set(s, M); }
 function absent(k, vols) {
   const where = vols.length === 1 ? called(vols[0]) : `the ${vols.length} books you have turned on`, h = plainHead(FAM[k].h).toLowerCase(), twins = HEADS.get(h).filter(j => j !== k && uses(j, vols)).sort((a, b) => uses(b, vols) - uses(a, vols)); if (twins.length) return `In ${where}, Ellen White has this word only in ${twins.length === 1 ? 'another sense' : 'other senses'}: ${names(twins.slice(0, 4).map(j => `${FAM[j].h} ${times(uses(j, vols))}`))}.`;
   const all = []; for (const x of new Set([h, ...(FAM[k].p ? [] : FAM[k].f.map(x => x.toLowerCase()))])) { const M = new Map(); for (const s of vols) under.get(s).get(x)?.forEach((c, j) => M.set(j, (M.get(j) || 0) + c)); M.forEach((c, j) => { if (j !== k && plainHead(FAM[j].h).toLowerCase() !== x) all.push([c, x, j]); }); } const best = Math.max(0, ...all.map(x => x[0])), may = all.filter(x => x[0] === best).map(([c, x, j]) => `In ${where}, “${x}” is counted with “${FAM[j].h}”, ${times(c)}.`);
@@ -202,11 +202,40 @@ for (const on of [...sets, [0], [1], [0, first], [first], [0, 1]]) { IX.use(on);
 IX.use(ALL); for (const k of mine) checkSay(k, ALL); // every word that only she has
 const rndStep = random(77); for (const on of [ALL, [0, 1, first], [0, last]]) { IX.use(on); const vols = on.filter(s => s > 1); let n = 0; for (let k = 0; k < nBible; k += on === ALL ? 1 : 1 + Math.floor(rndStep() * 20)) if (uses(k, on) && !uses(k, vols)) { n++; checkSay(k, on); } ok('words of the Bible that she has not', n > 100, n); } // “does not use it” only where that is true
 /* “Not counted here”: every other sense of the word, whole, and every other word that a spelling of it is counted under */
-{ const spell = new Map(); for (const s of ALL) for (let v = S[s].from; v < S[s].to; v++) for (const [, , k, raw] of TOKENS(v)) if (k >= 0) { const x = raw.replace(/’s$/i, '').toLowerCase().replace(/-/g, ' '), f = spell.get(x) || spell.set(x, new Map()).get(x); f.set(k, (f.get(k) || 0) + 1); }
+{ const spell = new Map(); for (const s of ALL) for (let v = S[s].from; v < S[s].to; v++) for (const [, , k, raw] of TOKENS(v)) if (k >= 0) { const x = root1(raw).toLowerCase().replace(/-/g, ' '), f = spell.get(x) || spell.set(x, new Map()).get(x); f.set(k, (f.get(k) || 0) + 1); }
   IX.use(ALL); let wrong = 0, some = 0; const SPELLED = new Map(); spell.forEach((M, x) => M.forEach((_, k) => (SPELLED.get(k) || SPELLED.set(k, []).get(k)).push(x))); FAM.forEach((f, k) => { if (!uses(k, ALL)) return; const h = plainHead(f.h).toLowerCase().replace(/-/g, ' '), M = new Map(), mineToo = new Set([h]); SPELLED.get(k)?.forEach(x => mineToo.add(x)); if (k < nBible) FAM[k].f.forEach(x => mineToo.add(x.toLowerCase().replace(/-/g, ' ')));
     for (const x of mineToo) spell.get(x)?.forEach((c, j) => { if (j !== k && plainHead(FAM[j].h).toLowerCase().replace(/-/g, ' ') !== h) M.set(j, (M.get(j) || 0) + c); }); HEADS.get(plainHead(f.h).toLowerCase()).forEach(j => { if (j !== k && uses(j, ALL)) M.set(j, uses(j, ALL)); });
     const want = [...M]; if (want.length) some++; else if (k % 20) return; const got = IX.word(k).apart; if (JSON.stringify([...got].sort((a, b) => b[1] - a[1] || a[0] - b[0])) !== JSON.stringify(want.sort((a, b) => b[1] - a[1] || a[0] - b[0]))) { if (++wrong < 6) same(`${f.h}: not counted here`, got.map(([j, c]) => `${FAM[j].h} ${c}`), want.map(([j, c]) => `${FAM[j].h} ${c}`)); } }); ok('“not counted here” for every word', !wrong, wrong); ok('words with something to tell apart', some > 500, some); }
 for (const s of ALL) if (S[s].kind === 2) ok(`${called(s)} has a title without a dash`, !/—/.test(called(s)));
+
+/* Search and concordance for words that used to be omitted, checked against the prose. */
+{
+  const authors = ['FE', 'T2'].map(id => HERS.find(s => idOf(s) === id));
+  const selected = [0, 1, ...authors];
+  for (const spelling of ['the', 'and', 'not', 'whether']) {
+    const k = head(spelling), rx = new RegExp(`\\b${spelling}\\b`, 'gi');
+    const bySource = selected.map(s => {
+      let total = 0, verses = 0;
+      for (let v = S[s].from; v < S[s].to; v++) {
+        const n = (textOf(v).match(rx) || []).length;
+        total += n;
+        verses += Number(n > 0);
+      }
+      return { s, total, verses };
+    });
+    ok(`${spelling} occurs in both Testaments and both volumes`, bySource.every(x => x.total > 0));
+    for (const on of [selected, [0, 1], authors]) {
+      IX.use(on);
+      const label = `${spelling} in ${on.map(called).join(', ')}`;
+      const expected = bySource.filter(x => on.includes(x.s)), total = sum(expected.map(x => x.total));
+      const r = IX.suggest(spelling), w = k < 0 ? null : IX.word(k);
+      ok(`${label}: exact word suggestion and selected count`, r.out.some(o => o.type === 'word' && o.top && o.k === k && o.n === total));
+      same(`${label}: no search message`, r.msg, undefined);
+      same(`${label}: concordance total`, w?.total, total);
+      same(`${label}: occurrences and passages by source`, w?.bySource, expected);
+    }
+  }
+}
 
 {
   const k = head('whet'), holders = HERS.filter(s => k >= 0 && uses(k, [s]));
@@ -215,8 +244,8 @@ for (const s of ALL) if (S[s].kind === 2) ok(`${called(s)} has a title without a
     const off = ask('whet');
     same('whet identifies its exact, loaded but unselected books', off.off, holders);
     ok('whet is not misidentified as whether', /^Not in the books you have turned on/.test(off.msg));
-    ok('an exact omitted linking word still gets its own message', /^Small linking words such as “whether”/.test(ask('whether').msg));
-    ok('an unrelated prefix still gets a linking-word hint', /^Small linking words/.test(ask('wheth').msg));
+    const whether = head('whether'), prefix = ask('wheth');
+    ok('the Bible offers whether when its prefix is typed', prefix.L.includes(`whether ${uses(whether, [0, 1])}`) && !prefix.msg);
     IX.use([0, 1, ...holders]);
     ok('a real hit in selected books still appears normally', ask('whet').L.includes(`whet ${uses(k, holders)}`) && !ask('whet').msg);
   }

@@ -32,9 +32,9 @@ The groupings, dictionary forms, transliterations and meanings were written with
 
 ## Counting rules
 
-- A word is a run of letters, with inner hyphens and apostrophes: `/[A-Za-z]+(?:[’\-][A-Za-z]+)*/`. A hyphenated word that is not in the index counts as its parts. A final "’s" is dropped.
+- A word is a run of letters, with inner hyphens and apostrophes: `/[A-Za-z]+(?:[’\-][A-Za-z]+)*/`. A hyphenated word that is not in the index counts as its parts. Possessive “’s” is dropped. Contractions such as “it’s” keep their final letters.
 - Inflected spellings are one word (sin, sins, sinned, sinning). Other derivations are their own word and are linked as related (sinner, sinful).
-- Function words are not counted: articles, pronouns, prepositions, conjunctions, auxiliaries, negations.
+- `grammar.py` adds articles, pronouns, prepositions, conjunctions, auxiliaries and negations after the lexical rules. The new families carry `grammar: true`. Existing family numbers and their original-language matches stay fixed. Each newly mapped position gets the unaligned byte 255.
 - Names stay apart from ordinary words that look the same (Job and job), and so do words with two unrelated senses (well, and a well of water).
 - An original word is shown only where the tables give one. Words the translators added, printed there in brackets, have none.
 
@@ -46,6 +46,6 @@ The groupings, dictionary forms, transliterations and meanings were written with
 - `words.gz`: JSON `{ fam, lex, over }`.
   - `fam`, most frequent first: `h` headword, `f` spellings, `fo` spellings that belong to it only in places listed in `over`, `p` 1 for names, `g` the original words behind it as `[key, uses]`, `r` related words, `note`.
   - `lex`: `{ key: [transliteration, language, description] }`. Keys are Strong's numbers, or a name for a few hand-made groups. Those groups have a fourth part, the dictionary words inside: `[[number, transliteration, uses], …]`.
-  - `over`: `verse, word, family` for single places that differ from the spelling table. Family -1 means not counted.
+  - `over`: `verse, word, family` for single places that differ from the spelling table. The primary pass uses -1 to defer a position. Every English position has a family after the grammar pass.
 - `orig.gz`: one byte for each counted word in reading order, its place in `g`, or 255 for none.
 - `heb.gz`, `grk.gz`, little endian: `u32` length and JSON, `u32` length and text, each padded to 4 bytes, then a `u16` for every word: its place in `lex` plus 1, or 0 for no number. In the JSON, `lex` is `[number, word, transliteration, meaning, kind, English words, English phrases]`, `join` marks words that continue a name, `aram` the Aramaic passages, `part` verses that change language, `open` the word that a hand-made group opens. A number with a letter (`G2112b`) is ours, for a word that shares its Strong's number with another.

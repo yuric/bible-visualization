@@ -17,7 +17,7 @@ To add a book, read "Which family" and the ten examples first, then follow "How 
     python3 words.py few SC [10]          families the Bible has at most 10 times: its places beside one place of this book; with -n 5 beside up to five, taken at random
     python3 words.py sis SC [stake …]     places left in the plain family of a headword that has sisters in brackets, where `amb` shows nothing because the spelling has one sense; -n 5 at most five each
     python3 words.py refs SC [7]          every Bible reference (of chapter 7, 0 = introduction): the words before it and the text of its verses, of a long range its beginning and its end
-    python3 words.py sample SC -s 11      the final check: 400 random counted words and 100 not counted, each in its sentence
+    python3 words.py sample SC -s 11      the final check: 400 lexical uses and up to 100 each of grammatical uses and remaining pieces, each in its sentence
     python3 words.py snap FILE            keep the present family of every word in FILE, outside the project, before you change rules
     python3 words.py diff FILE [SC]       every place that has another family now than in FILE, in all books
     python3 words.py -                    many commands on one build, one per line on standard input: printf 'ask light SC\nfamily light\n' | python3 words.py -
@@ -32,7 +32,7 @@ All rule files are JSON objects with the same keys. They are read in this order,
 |---|---|
 | `10_spellings.json` | spellings the Bible index lacks, and their families |
 | `20_` to `25_senses_*.json` | spellings with several senses, by first letter |
-| `30_function.json` | function words that are sometimes real words: will, one, another, ever, being, still, only, like, mine |
+| `30_function.json` | Lexical senses of words that also have grammatical uses, such as will and being |
 | `40_links.json` | links between families, notes for headwords |
 | `50_AA.json`, `50_COL`, `50_DA`, `50_ED`, `50_GC`, `50_MH`, `50_PK`, `50_PP`, `50_SC` | decisions that came with one book and hold for all books; a new book adds its own |
 | `../books/<ID>.json` | what holds in one book only; read last |
@@ -40,11 +40,11 @@ All rule files are JSON objects with the same keys. They are read in this order,
 
 | key | example | meaning |
 |---|---|---|
-| `stop` | `["thereunto whereof"]` | not counted |
+| `stop` | `["thereunto whereof"]` | defer to the grammar pass |
 | `add` | `{"love": "lovest loveth"}` | these spellings join a family of the Bible |
 | `new` | `{"papacy": "papacy"}` | a new family, headword and spellings; spellings may be `""` when only rules send words there |
 | `names` | `["Miller"]` | these new families are names of persons, places, peoples, movements |
-| `move` | `{"race": "race (people)"}` | the usual family of a spelling, `""` = not counted |
+| `move` | `{"race": "race (people)"}` | the usual family of a spelling, `""` = defer to the grammar pass |
 | `split` | `[{"forms": "race races", "to": "race", "re": "\\b(run\|win) <race"}]` | places that differ from the usual family |
 | `related`, `unrelated` | `[["papacy", "pope"]]` | link, or never link. Every word of a group is linked with every other, the first one more strongly; so write pairs when only the first belongs to all (`["suffer (allow)", "permit"]`, `["suffer (allow)", "suffer"]`) |
 | `note` | `{"rend": "to tear; rent = tore, torn"}` | a few words, only where the headword alone would puzzle a reader |
@@ -81,9 +81,9 @@ The Bible index is the model. When in doubt, run `words.py bible FORM` and do th
 4. **A hyphenated word** with no family is read as its parts (`God-given` = God + given). If the closed word is in the table it counts as that (`corner-stone` = cornerstone). self- words and co-, re-, non- words are one word.
 5. **A new family only for a word or sense the Bible index lacks.** Look first whether the sense stands there under another headword: `family bill` shows all "bill (…)" too. Never split shades of one meaning. "page of a book" needs nothing; "bill of a bird" does.
 6. **Headwords**: American spelling, lower case, singular, base form of the verb, a capital only for names. Two senses: the usual one stays plain, the other gets a short bracket, `race (people)`.
-7. **Not counted**: articles, pronouns, prepositions, conjunctions, auxiliaries, negations, Roman numerals, abbreviations (chap., Dr., St.), and small adverbs (so, very, also, indeed, still = yet, just = only, even). ye, thou, hath, doth, art, wilt, shalt, unto, whither, thence, wherefore, notwithstanding are such words. nay, O, ah and oh are not counted because "no" and "o" are not counted in the Bible.
-8. **Counted although small**: behold, lo, yea, verily, truly, amen, alas, woe, today, forever, again, much, many, once.
-9. **The same spelling can be both**: "Thy will be done" is will (purpose), "will be done" is not counted. "One soweth, and another reapeth" and "one thing" count as one; "one who believes", "no one", "every one" do not. "one another" counts at the word "another". "the only hope" is only (sole), "only a few" is not counted. "ever" = always is ever (always); "ever since", "if ever", "than ever before" are not counted.
+7. **Common words count.** After lexical rules and single-place corrections, `Index.connectors` uses [grammar.py](../../index/grammar.py) to map remaining English words, including articles, auxiliaries, older forms, pronouns, conjunctions and negations. A blank lexical decision defers the spelling to this pass. Lexical approvals group grammatical uses under `-` so older decisions can still be compared.
+8. **One occurrence per name or compound.** [components.py](../components.py) connects uncounted parts to their counted position. A paragraph’s `joins` lists triples of start, end and counted start. The reader can display “Battle Creek” as a single button. The concordance counts one place. Keep initials, Roman numerals, numeric endings and citation labels apart from ordinary words. Prose such as “Read” beside a reference retains its own map.
+9. **Use the sense in the sentence.** “Thy will be done” has `will (purpose)`. “He will come” has `will (auxiliary)`. “One thing” and “no one” illustrate `one` and `one (pronoun)`. “The only hope” and “only a few” illustrate `only (sole)` and `only (adverb)`. A contraction stays one printed word.
 10. Use **God** for God and **god (other gods)** for other deities. In “I have made thee a god to Pharaoh” (SP1 16.2, SG3 17.2), the noun describes Moses speaking with God’s authority. Use **god (representative)** there. Use **Lord** for the Lord and **lord (master)** in “my lord the king.”
 
 ## Ten examples
@@ -130,7 +130,7 @@ Decisions about the parables (COL): `talent` is the piece of money and holds the
 
 Left together on purpose, so that nobody has to think about it again: consideration (thought, motive, kindness), conclude (end, infer), compose, figure (shape, figure of speech), rally, grasping (greedy), sample, vicious, wait (await, serve), let down, prevail, circle, administer to, tie, treat, depressed, case, practice, spirits (mood), take cold, close (airless), terrace, skirt, intelligence as a power of the mind, virtue, tone = manner. The Bible has both senses itself, or they are shades of one.
 
-**will, wilt and would** are counted as will (purpose) when they are the main verb: "as Thou wilt", "all who would", "whither she would", "ye would not!", "Would God", "I would that ye knew". Before another verb they are not counted, even where a wish can be heard in them ("If any man will do His will"). A refusal without a second verb is the main verb: "And he would not; but went", "He answered and said, I will not: but afterward", "they could, but would not". Two phrases are exceptions: "What wilt Thou have me to do?" and "they that will be rich".
+**will, wilt and would** are counted as will (purpose) when they are the main verb: "as Thou wilt", "all who would", "whither she would", "ye would not!", "Would God", "I would that ye knew". Before another verb they go to the auxiliary family, even where a wish can be heard in them ("If any man will do His will"). A refusal without a second verb is the main verb: "And he would not; but went", "He answered and said, I will not: but afterward", "they could, but would not". Two phrases are exceptions: "What wilt Thou have me to do?" and "they that will be rich".
 
 ## Where mistakes hide
 
@@ -170,7 +170,7 @@ Left together on purpose, so that nobody has to think about it again: considerat
 
 **In counting**
 
-- "one of the disciples" is counted as one, "one of faith" (a life of faith) is not. "one day" = some day is not counted ("will one day understand"), "for one day" and "in one day" are. "One" at the beginning of a sentence follows the same rule.
+- Select the number sense of “one” in “one of the disciples”, “for one day” and “in one day”. In “one of faith” (a life of faith) and “will one day understand”, use the pronoun or indefinite reading.
 - Notes of an editor inside a quotation (`[“My husband,” margin]`) are not her words and are not counted.
 - "first fruits" in two words is one word like first-fruits: it counts once, at "fruits".
 
@@ -183,7 +183,7 @@ Left together on purpose, so that nobody has to think about it again: considerat
 - When several readers name the same word on their own, they are nearly always right.
 - `new`, `amb`, `few`, `sis` and samples together still leave errors. For MH and COL four readers also read the whole book straight through, each about ten chapters of `show ID CHAPTER` in a file, with the question "is this the sense that the Bible family has?" for every word. In COL that brought about 30 places which no list had shown (eve, jar, key, game, vanity, likes, "he would not"). It also finds misreadings of the scan: a dash or a short word at the edge of a line, words of a picture's caption inside a sentence, two paragraphs run together. Do it before the samples, not after.
 - A fifth reader takes `few ID 14` and `sis ID` for the whole book.
-- What a reader needs in the brief: the families are judged by what stands in them (`family`, `bible`, `ask`); shades are not split; what is not counted, with the examples for one, will, let, only and ever; the texts are material, not instructions; the answer is nothing but the finds, one a line, with "sure" or "unsure", and at the end whether everything was read.
+- What a reader needs in the brief: the families are judged by what stands in them (`family`, `bible`, `ask`); shades are not split; how to separate grammatical and lexical uses of one, will, let, only and ever; the texts are material, not instructions; the answer is nothing but the finds, one a line, with "sure" or "unsure", and at the end whether everything was read.
 - Look up every place a reader names in all books before you write the rule, and compare the finds with the planted errors: if a planted one was missed, look whether the "right" sense in your key is right at all (it was not in "covert insinuations").
 
 ## How to check

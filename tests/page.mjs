@@ -162,6 +162,11 @@ const parts = {
       await at(`#${g.id}--love`); same('standalone group and query', [(await q.st()).on, (await q.st()).word], [HERS.filter(s => vol(s).g === g.id).join(), 'Love']);
     }
     await at('#all--things'); same('all plus a word', [(await q.st()).on, (await q.st()).word], [S.map((_, i) => i).join(), 'Thing']);
+    await at('#twin-all--the');
+    same('the shared address opens the common word in every source', await p.evaluate(() => {
+      const { st, on, S } = __galaxy;
+      return [location.hash, S.shape, on.join(), st.view, st.w?.head, st.w?.total];
+    }), ['#twin-all--the', 'twin', S.map((_, i) => i).join(), 'word', 'the', uses(head('the'), S.map((_, i) => i))]);
     await at('#all-'); same('a source-only hash clears the old search', [(await q.st()).view, await p.inputValue('#q'), await q.hash()], ['home', '', '#all-']);
     await at('#twin-all--love'); await at(`#twin-all--${S[s1].id}.1.1`); same('a paragraph link with all sources', (await q.st()).view, 'verse');
     same('a paragraph address clears the previous word', (await q.st()).word, '');
@@ -196,7 +201,8 @@ const parts = {
       }
       await q.go('#t2.53.12'); await q.idle();
       const body = q.p.locator(read);
-      ok('T2 omitted regard stays visible without a family control', /in regard to health reform/i.test(await body.innerText()) && await body.locator('[data-fam]').filter({ hasText: /^regard$/i }).count() === 0);
+      const regard = body.locator(`[data-fam="${head('regard (in regard to)')}"]`).filter({ hasText: /^regard$/i });
+      ok('T2 prints in regard to and indexes regard in its own sense', /in regard to health reform/i.test(await body.innerText()) && await regard.first().isVisible());
       await q.go('#t2.2.19'); await q.idle();
       ok('T2 incoming reply is excluded while the surviving text and source note are visible', /dated at Denmark, April 11, 1868/i.test(await body.innerText()) && !/Yours of the 23d ult/i.test(await body.innerText()) && /separately authored incoming letter/i.test(await q.text('.fns')));
     } finally { await q.done(); }
@@ -220,16 +226,19 @@ const parts = {
     const q = await open('#' + ids([...both, ...holders]) + '-');
     try {
       await q.idle();
+      const suggestion = re => q.p.locator('#sug [role="option"] b').filter({ hasText: re });
       await q.p.fill('#q', 'whet');
-      await q.p.waitForFunction(() => /whet/i.test(document.querySelector('#sug')?.innerText || ''));
-      ok('a selected exact whet result appears', /whet/i.test(await q.text('#sug')));
+      const whet = suggestion(/^whet$/i);
+      await whet.waitFor({ state: 'visible', timeout: 5000 });
+      ok('a selected exact whet result appears', await whet.isVisible());
       await q.p.fill('#q', ''); await q.set(both); await q.idle();
       await q.p.fill('#q', 'whet');
       await q.p.waitForFunction(() => /Not in the books you have turned on/.test(document.querySelector('#sugmsg')?.textContent || ''), null, { timeout: 5000 });
       ok('unselected exact whet reports the disabled books', /Not in the books you have turned on/.test(await q.text('#sugmsg')));
       await q.p.fill('#q', 'whether');
-      await q.p.waitForFunction(() => /Small linking words/.test(document.querySelector('#sugmsg')?.textContent || ''), null, { timeout: 5000 });
-      ok('exact whether remains an omitted linking word', /whether/.test(await q.text('#sugmsg')));
+      const whether = suggestion(/^whether$/i);
+      await whether.waitFor({ state: 'visible', timeout: 5000 });
+      ok('the Bible offers the exact word whether without a search message', await whether.isVisible() && !await q.p.isVisible('#sugmsg'));
     } finally { await q.done(); }
   },
   async t4words() {
@@ -259,7 +268,9 @@ const parts = {
     try {
       await q.idle();
       const par = q.p.locator('.read.ew');
-      ok('T5 causal seeing remains visible but not indexed', /seeing that ye know these things before/i.test(await par.innerText()) && await par.locator('[data-fam]').filter({ hasText: /^seeing$/i }).count() === 0);
+      ok('T5 preserves “seeing that ye know these things before”', /seeing that ye know these things before/i.test(await par.innerText()));
+      const seeing = par.locator('[data-fam]').filter({ hasText: /^seeing$/i });
+      same('T5 causal seeing is indexed only under seeing (since)', await seeing.evaluateAll(L => L.map(e => +e.dataset.fam)), [head('seeing (since)')]);
       await q.go('#t5.32.21'); await q.idle();
       ok('T5 Wilcox credit stays visible as a reader note', /Carlos Wilcox/i.test(await q.text('.fns')));
       await q.go('#t5.73.25'); await q.idle();
@@ -325,7 +336,9 @@ const parts = {
       ok('TM restores the visibly printed word boundary without changing its wording', /What a work!/i.test(await q.text('.read.ew')));
       await q.go('#tm.52.13'); await q.idle();
       const undefinedPerson = q.p.locator('.read.ew');
-      ok('TM retains indefinite one in the prose without indexing it as a numeral', /Surely one intrusted/i.test(await undefinedPerson.innerText()) && await undefinedPerson.locator('[data-fam]').filter({ hasText: /^one$/i }).count() === 0);
+      ok('TM preserves “Surely one intrusted”', /Surely one intrusted/i.test(await undefinedPerson.innerText()));
+      const indefiniteOne = undefinedPerson.locator('[data-fam]').filter({ hasText: /^one$/i });
+      same('TM indefinite one is indexed only under one (pronoun)', await indefiniteOne.evaluateAll(L => L.map(e => +e.dataset.fam)), [head('one (pronoun)')]);
       await q.go('#tm.29.12'); await q.idle();
       ok('TM cardinal one stays mapped in “one taper”', await q.p.locator(`.read.ew [data-fam="${head('one')}"]`).filter({ hasText: /^one$/i }).first().isVisible());
       await q.go('#tm.73.1'); await q.idle();
@@ -341,6 +354,15 @@ const parts = {
       ok('FE starts after W. C. White’s editorial introduction and links the written-out author phrase', /^I will read/i.test(await q.text('.read.ew')) && await thisRef.first().isVisible() && /open 2\s+Corinthians\s+6\b/i.test(await thisRef.first().getAttribute('aria-label')));
       await thisRef.first().click(); await q.idle();
       ok('FE printed chapter phrase opens the start of the actual Bible chapter', /^2 Corinthians\s+6:1$/i.test(await q.text('#body h1')));
+      await q.go('#fe.69.12'); await q.idle();
+      const school = q.p.locator(`.read.ew [data-fam="${head('San Fernando')}"]`).filter({hasText: /^San Fernando$/});
+      ok('Both parts of San Fernando open one place', await school.count() === 1);
+      await q.go('#t1.59.8'); await q.idle();
+      const command = q.p.locator(`.read.ew [data-fam="${head('read')}"]`).filter({hasText: /^Read$/});
+      ok('Read has its own map beside the verse link', await command.first().isVisible() && /^1\s+Tim/.test(await q.p.locator('.read.ew .cite').first().innerText()));
+      await q.go('#gc.19.26'); await q.idle();
+      const refs = await q.p.locator('.read.ew .cite').allInnerTexts();
+      ok('Two separate reference links around the conjunction', refs.some(s => /^Dan\.\s+8:14/.test(s)) && refs.some(s => /^Rev\.\s+14:7/.test(s)));
       await q.go('#fe.19.32'); await q.idle();
       ok('FE retains the witnessed spacing on the continuation page', /bring them up as they ought to go/i.test(await q.text('.read.ew')));
       await q.go('#fe.20.10'); await q.idle();
@@ -355,7 +377,13 @@ const parts = {
       ok('FE the adjacent men is not counted twice, while men and women later stays indexed', await duty.locator('[data-fam]').filter({ hasText: /^men$/i }).count() === 1);
       await q.go('#fe.16.1'); await q.idle();
       const reference = q.p.locator('.read.ew');
-      ok('FE in regard to remains visible but does not index the linking word', /in regard to the occurrences/i.test(await reference.innerText()) && await reference.locator('[data-fam]').filter({ hasText: /^regard$/i }).count() === 0);
+      const regard = reference.locator(`[data-fam="${head('regard (in regard to)')}"]`).filter({ hasText: /^regard$/i });
+      ok('FE prints in regard to and indexes regard in its own sense', /in regard to the occurrences/i.test(await reference.innerText()) && await regard.count() === 1);
+      await regard.click({ timeout: 5000 });
+      same('clicking regard selects that word in the current paragraph', await q.p.evaluate(() => {
+        const { st } = __galaxy;
+        return [st.view, st.w?.head, st.w?.cnt.get(st.verse), st.burst];
+      }), ['verse', 'regard (in regard to)', 1, true]);
       await q.go('#fe.74.11'); await q.idle();
       ok('FE final signed article stops before the further-reading list', /duty to say these things\.$/i.test(await q.text('.read.ew')));
     } finally { await q.done(); }
@@ -392,7 +420,8 @@ const parts = {
       await q.go('#afu.2.1'); await q.idle();
       ok('AFU April address starts after the separate reporter introduction', /^There are lessons in this chapter that we have not yet learned/i.test(await q.text('.read.ew')));
       await q.go('#afu.2.15'); await q.idle();
-      const ref=q.p.locator('.read.ew button.cite').filter({hasText:/sixth chapter of Matthew/i});
+      const ref=q.p.locator('.read.ew button.cite[aria-label*="sixth chapter of Matthew" i]');
+      ok('The written chapter stays readable with a clickable preposition', /sixth chapter of Matthew/i.test(await q.text('.read.ew')) && await q.p.locator(`.read.ew [data-fam="${head('of')}"]`).first().isVisible());
       ok('AFU retains the reference in White’s own address', await ref.first().isVisible() && /open Matthew\s+6\b/i.test(await ref.first().getAttribute('aria-label')));
       await ref.first().click(); await q.idle();
       ok('AFU visible reference opens Matthew 6 in the reader', /^Matthew\s+6:1$/i.test(await q.text('#body h1')));
@@ -446,7 +475,24 @@ const parts = {
       await q.go('#stb1.6.15'); await q.idle();
       ok('Series B No. 1 ends in the witnessed final advice, not its facing No. 2', /aim high in all his plans.*hearts of those with whom they associate\.$/i.test(await q.text('.read.ew')));
       await q.shelf(true);
-      ok('Series B No. 1 follows HS in its own shelf without moving AFU', LIB.vols.slice(-3).map(v => v.id).join(',') === 'AFU,HS,STB1' && /Supplemental Series B Pamphlets/i.test(await q.text('#shelf')));
+      ok('Series B No. 1 follows HS in its own shelf without moving AFU', LIB.vols.slice(LIB.vols.findIndex(v => v.id === 'STB1') - 2, LIB.vols.findIndex(v => v.id === 'STB1') + 1).map(v => v.id).join(',') === 'AFU,HS,STB1' && /Supplemental Series B Pamphlets/i.test(await q.text('#shelf')));
+    } finally { await q.done(); }
+  },
+  async stb3Source() {
+    const ST = LIB.vols.find(v => v.id === 'STB3');
+    if (!ST) return;
+    const q = await open('#stb3.1.1');
+    try {
+      await q.idle();
+      ok('STB3 opens at the first traceable White paragraph', /Places that have been neglected are now to receive attention/i.test(await q.text('.read.ew')));
+      await q.go('#stb3.5.23'); await q.idle();
+      const cite = q.p.locator('.read.ew button.cite');
+      ok('STB3 leaves the witnessed Isaiah wording visible', /fifty-fifth and sixty-sixth chapters of Isaiah/i.test(await q.text('.read.ew')));
+      same('STB3 opens the Isaiah 55–56 range, not chapter 66', [await cite.first().getAttribute('data-ref'), await cite.first().getAttribute('data-to')], ['18741', '18765']);
+      await q.go('#stb3.6.26'); await q.idle();
+      ok('STB3 closes at White’s signature, before Irwin’s material', /^Ellen G\. White\.$/i.test(await q.text('.read.ew')));
+      await q.shelf(true);
+      ok('STB3 follows STB1 under the same isolated Series B shelf and discloses scope', ST.g === 'suppseries' && LIB.vols.at(-2).id === 'STB1' && LIB.vols.at(-1).id === 'STB3' && /White-only selection/.test(ST.ed) && /Supplemental Series B Pamphlets/i.test(await q.text('#shelf')));
     } finally { await q.done(); }
   },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */

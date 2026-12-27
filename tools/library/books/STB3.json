@@ -1,0 +1,398 @@
+{
+ "about": "Lexical index for White’s selection from enlarged Series B No. 3 (1905); spellings and citation labels in body preserved.",
+ "new": {
+  "Abbott": "",
+  "advisability": "",
+  "alfalfa": "",
+  "Ballenger": "",
+  "bathroom": "",
+  "dam": "",
+  "San Diego": "",
+  "digger": "",
+  "Escondido": "",
+  "feeder": "",
+  "Gotzian": "",
+  "Leadsworth": "",
+  "Owen": "",
+  "San Pasqual": "",
+  "philanthropist": "",
+  "Potts": "",
+  "prettily": "",
+  "roomy": "",
+  "Santee": "",
+  "Simpson": "",
+  "stockman": "",
+  "toilet": "",
+  "veranda": "",
+  "Whitelock": "",
+  "Abbie Winegar-Simpson": "",
+  "San Diego County": "",
+  "Los Angeles County": "",
+  "Burden": "",
+  "Riverside": "",
+  "National City": "",
+  "Paradise Valley": "",
+  "Southern Pacific Railway": "",
+  "General Conference": "",
+  "brake": "",
+  "repaint": "",
+  "range (stove)": "",
+  "plant (equipment)": "",
+  "cold (illness)": ""
+ },
+ "names": [
+  "Abbie Winegar-Simpson",
+  "Abbott",
+  "Ballenger",
+  "Escondido",
+  "Glendale",
+  "Gotzian",
+  "Leadsworth",
+  "Owen",
+  "Potts",
+  "Redlands",
+  "San Diego",
+  "San Jose",
+  "San Pasqual",
+  "Santee",
+  "Simpson",
+  "Takoma Park",
+  "Whitelock",
+  "San Diego County",
+  "Los Angeles County",
+  "Burden",
+  "Riverside",
+  "National City",
+  "Paradise Valley",
+  "Southern Pacific Railway",
+  "General Conference"
+ ],
+ "note": {
+  "San Diego": "the city of San Diego, California",
+  "San Pasqual": "historic San Diego County locality",
+  "bathroom": "room furnished for bathing",
+  "feeder": "a small institution sending patients or support to a larger one",
+  "toilet": "a lavatory or toilet facility adjoining the bath",
+  "dam": "a barrier holding back river or reservoir water",
+  "stockman": "a person who raises or deals in livestock",
+  "San Diego County": "county in Southern California, distinct from the city of San Diego",
+  "Los Angeles County": "county in Southern California, distinct from the city of Los Angeles",
+  "Burden": "surname of Elder J. A. Burden and Sister Burden",
+  "Riverside": "the city in Southern California",
+  "National City": "the city near San Diego, California",
+  "Paradise Valley": "the location named in Paradise Valley Sanitarium",
+  "Southern Pacific Railway": "the railway passing Loma Linda",
+  "General Conference": "the church gathering from which White returned",
+  "brake": "a device for slowing a wheel, used figuratively of hindering progress",
+  "range (stove)": "a stove for cooking",
+  "plant (equipment)": "machinery installed to provide heat",
+  "cold (illness)": "a cold from which the writer was recovering"
+ },
+ "move": {
+  "Abbott": "Abbott",
+  "admirably": "admirably",
+  "advisability": "advisability",
+  "alfalfa": "alfalfa",
+  "Ballenger": "Ballenger",
+  "bathrooms": "bathroom",
+  "bookkeeper": "bookkeeper",
+  "cash": "cash",
+  "conveniently": "conveniently",
+  "cooperate": "cooperate",
+  "dams": "dam",
+  "Diego": "San Diego",
+  "diggers": "digger",
+  "equipping": "equip",
+  "Escondido": "Escondido",
+  "feeders": "feeder",
+  "Glendale": "Glendale",
+  "Gotzian": "Gotzian",
+  "hotels": "hotel",
+  "Jose": "San Jose",
+  "lawns": "lawn",
+  "Leadsworth": "Leadsworth",
+  "lemon": "lemon",
+  "locations": "location",
+  "lovingkindness": "lovingkindness",
+  "Owen": "Owen",
+  "Pasqual": "San Pasqual",
+  "payments": "payment",
+  "philanthropists": "philanthropist",
+  "plums": "plum",
+  "Potts": "Potts",
+  "Prettily": "prettily",
+  "Redlands": "Redlands",
+  "repainted": "repaint",
+  "roomy": "roomy",
+  "Santee": "Santee",
+  "Simpson": "Simpson",
+  "stationary": "stationary",
+  "steam": "steam",
+  "stockholders": "stockholder",
+  "stockmen": "stockman",
+  "subscribed": "subscribe",
+  "suites": "suite",
+  "Tacoma": "Takoma Park",
+  "telegraphed": "telegraph",
+  "toilet": "toilet",
+  "tourists": "tourist",
+  "veranda": "veranda",
+  "verandas": "veranda",
+  "wheeled": "wheel",
+  "Whitelock": "Whitelock",
+  "properties": "property",
+  "Burden": "Burden",
+  "Riverside": "Riverside",
+  "White": "White",
+  "Helena": "St. Helena",
+  "invest": "invest",
+  "investing": "invest",
+  "invested": "invest",
+  "quarters": "quarter (direction)",
+  "unions": "union (of workers)",
+  "strikes": "strike (of workers)",
+  "trains": "train (railway)",
+  "retired": "retired (secluded)",
+  "figure": "figure (number)",
+  "banks": "bank (for money)",
+  "patient": "patient (sick person)",
+  "plot": "plot (of land)",
+  "brake": "brake",
+  "spring": "spring (season)",
+  "story": "story (of a building)",
+  "stable": "stable (for animals)",
+  "offering": "offer",
+  "Professor": "professor (teacher)",
+  "admit": "admit (let in)",
+  "range": "range (stove)",
+  "state": "state (nation)",
+  "nurses": "nurse (of the sick)",
+  "office": "office (place of business)",
+  "offices": "office (place of business)",
+  "blocks": "block (of a street)",
+  "orange": "orange (fruit)",
+  "Please": "please (request)",
+  "thought": "thought",
+  "wants": "want",
+  "meat": "meat",
+  "plant": "plant (equipment)",
+  "plants": "plant (establishment)"
+ },
+ "split": [
+  {
+   "forms": "San Park",
+   "to": "",
+   "raw": "<San> (?:Diego|Jose|Pasqual)|Tacoma <Park>"
+  },
+  {
+   "forms": "Abbie",
+   "to": "Abbie Winegar-Simpson",
+   "raw": "<Abbie> Winegar-Simpson"
+  },
+  {
+   "forms": "Winegar Simpson",
+   "to": "",
+   "raw": "Abbie <Winegar>-Simpson|Abbie Winegar-<Simpson>"
+  },
+  {
+   "forms": "County",
+   "to": "San Diego County",
+   "raw": "San Diego <County>"
+  },
+  {
+   "forms": "County",
+   "to": "Los Angeles County",
+   "raw": "Los Angeles <County>"
+  },
+  {
+   "forms": "Diego Angeles",
+   "to": "",
+   "raw": "San <Diego> County|Los <Angeles> County"
+  },
+  {
+   "forms": "City",
+   "to": "National City",
+   "raw": "National <City> post-office"
+  },
+  {
+   "forms": "National",
+   "to": "",
+   "raw": "<National> City post-office"
+  },
+  {
+   "forms": "Valley",
+   "to": "Paradise Valley",
+   "raw": "Paradise <Valley> Sanitarium"
+  },
+  {
+   "forms": "Paradise",
+   "to": "",
+   "raw": "<Paradise> Valley Sanitarium"
+  },
+  {
+   "forms": "Railway",
+   "to": "Southern Pacific Railway",
+   "raw": "Southern Pacific <Railway>"
+  },
+  {
+   "forms": "Southern Pacific",
+   "to": "",
+   "raw": "<Southern> Pacific Railway|Southern <Pacific> Railway"
+  },
+  {
+   "forms": "Conference",
+   "to": "General Conference",
+   "raw": "General <Conference>"
+  },
+  {
+   "forms": "General",
+   "to": "",
+   "raw": "<General> Conference"
+  },
+  {
+   "forms": "Conference",
+   "to": "conference (church body)",
+   "raw": "Southern California <Conference>"
+  },
+  {
+   "forms": "means",
+   "to": "means (money)",
+   "raw": "invest their <means>|all the <means> obtainable|outlay of <means>|<means> lying in banks|<means> which should have been invested|<means> to spare"
+  },
+  {
+   "forms": "means",
+   "to": "means (money)",
+   "raw": "necessary <means>|save <means>|want of <means>|best use we can of the <means>|<means> with which to meet the payments|who have <means> to awake"
+  },
+  {
+   "forms": "means",
+   "to": "mean",
+   "raw": "<means> much to every one"
+  },
+  {
+   "forms": "interest",
+   "to": "interest (on a loan)",
+   "raw": "paying <interest> on"
+  },
+  {
+   "forms": "building",
+   "to": "building",
+   "raw": "(?:beautiful|[Ss]anitarium|three-story|main|original|recreation) <building>"
+  },
+  {
+   "forms": "meeting",
+   "to": "meet",
+   "raw": "Spirit <meeting> these people"
+  },
+  {
+   "forms": "line lines",
+   "to": "line (kind of work)",
+   "raw": "in some <lines>|<line> of work|<lines> of medical missionary work"
+  },
+  {
+   "forms": "round",
+   "to": "round (of a ladder)",
+   "raw": "<round> by round"
+  },
+  {
+   "forms": "class",
+   "to": "class (at school)",
+   "raw": "<class> rooms"
+  },
+  {
+   "forms": "ever",
+   "to": "ever (always)",
+   "raw": "Saviour <ever> sought"
+  },
+  {
+   "forms": "will",
+   "to": "",
+   "raw": "Stronger and stronger <will> be his efforts"
+  },
+  {
+   "forms": "prove",
+   "to": "prove (test)",
+   "raw": "ye may <prove> what is that good"
+  },
+  {
+   "forms": "lower",
+   "to": "lower",
+   "raw": "<lower> the standard of righteousness"
+  },
+  {
+   "forms": "cold",
+   "to": "cold (illness)",
+   "raw": "the <cold> that I caught"
+  }
+ ],
+ "related": [
+  [
+   "cold (illness)",
+   "illness"
+  ],
+  [
+   "cold (illness)",
+   "cold"
+  ],
+  [
+   "San Diego County",
+   "San Diego"
+  ],
+  [
+   "Los Angeles County",
+   "Los Angeles"
+  ],
+  [
+   "Southern Pacific Railway",
+   "railway"
+  ],
+  [
+   "General Conference",
+   "conference"
+  ],
+  [
+   "General Conference",
+   "conference (church body)"
+  ],
+  [
+   "brake",
+   "stop"
+  ],
+  [
+   "range (stove)",
+   "stove"
+  ],
+  [
+   "plant (equipment)",
+   "machinery"
+  ],
+  [
+   "repaint",
+   "paint"
+  ],
+  [
+   "bathroom",
+   "bath"
+  ],
+  [
+   "bathroom",
+   "room"
+  ],
+  [
+   "dam",
+   "reservoir"
+  ],
+  [
+   "stockman",
+   "livestock"
+  ],
+  [
+   "veranda",
+   "porch"
+  ],
+  [
+   "alfalfa",
+   "hay"
+  ]
+ ]
+}

@@ -91,6 +91,18 @@ for (const code of process.env.ONLY ? [process.env.ONLY] : ['heb', 'grk']) { // 
   for (const [q, k] of Object.entries(Q)) is(q, k);
   ok(x.suggest('John 3:16').out[0]?.type === 'verse' && D.ref(x.suggest('John 3:16').out[0].v ?? x.suggest('John 3:16').out[0].i ?? 26136) === 'John 3:16', 'reference'); ok(/Greek|Hebrew/.test(x.suggest(g ? 'H157' : 'G26').msg) && !x.suggest(g ? 'H157' : 'G26').out.length, 'number of the other language'); ok(x.suggest('').out.length === 0 && /is not in the/.test(x.suggest('xqzzyx').msg), 'nothing found');
   if (g) ok(['G25', 'G26', 'G5368'].every(k => list('love').includes(k)), 'love lists', list('love')); else ok(['H157', 'H2617', 'H160'].every(k => list('love').includes(k)), 'love lists', list('love'));
+  // Grammar families can share a spelling with a lexical family that has original-language alignments.
+  const alignedSearches = g ? {
+    another: 'G243 G240 G4831', used: 'G5530 G2710 G671 G1838', provided: 'G4160 G4306 G5524',
+  } : {
+    another: 'H7453 H7468 H4237 H6151 H3907', used: 'H1961 H6213 H5656 H8334 H3947 H5130 H5647 H4100', provided: 'H3557',
+  };
+  for (const [q, keys] of Object.entries(alignedSearches)) {
+    const { out, msg } = x.suggest(q), found = out.filter(o => o.type === 'word' && o.how === 'english').map(o => x.fam[o.k].key);
+    ok(!msg && keys.split(' ').every(k => found.includes(k)), 'originals of', q, found, msg);
+  }
+  for (const q of ["it's", 'it’s']) is(q, g ? 'G846' : 'H1931');
+  if (!g) ok(/^No single Hebrew word/.test(x.suggest('and').msg), 'grammar word without a single original');
   // every word is found by its own spelling, its transliteration and its number; an English word or a meaning spelled the same goes first
   const flatTr = s => s.normalize('NFD').toLowerCase().replace(/[^a-z]/g, ''); // typed without its marks, one transliteration can stand for several words
   let lost = []; x.fam.forEach((f, k) => { if (PART && PART !== k % 3 + 1) return; if (x.look(f.key) !== k) lost.push(f.key); const a = x.look(f.h), t = x.look(f.tr); if (a < 0 || letters(x.fam[a].h) !== letters(f.h)) lost.push(f.key + ' ' + f.h); if (t < 0 || (/^[ -~]+$/.test(f.tr) ? flatTr(x.fam[t].tr) !== flatTr(f.tr) : x.fam[t].tr.toLowerCase() !== f.tr.toLowerCase()) && !['english', 'meaning'].includes(x.suggest(f.tr).out.find(o => o.type === 'word').how)) lost.push(f.key + ' ' + f.tr); }); ok(!lost.length, 'not found by its own name:', lost.length, lost.slice(0, 8));

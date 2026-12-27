@@ -153,7 +153,6 @@
   {"forms": "thought", "to": "thought", "re": "(?i)(devotional|horrifying|enrapturing) <thought>"},
   {"forms": "unaffected", "to": "unaffected", "re": "(?i)<unaffected> by any influence"},
   {"forms": "well", "to": "well", "re": "(?i)quite as <well> when we"},
-  {"forms": "well", "to": "", "re": "(?i)<well> if they want"},
   {"forms": "struck", "to": "strike (take down)", "re": "(?i)tents being <struck>"},
   {"forms": "boarding", "to": "board (a ship)", "re": "(?i)<boarding> the train"},
   {"forms": "backs", "to": "back (rear side)", "re": "(?i)seats with high <backs>"},

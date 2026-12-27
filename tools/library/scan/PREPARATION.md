@@ -313,3 +313,16 @@ python3 -I -B scan/verify_stb1_source.py
 ```
 
 The verifier authenticates the saved inputs and exact accepted text; it does not run OCR. Do not include the source scan in the data pack.
+
+## Accepting STB3
+
+Use the [enlarged 1905 Mountain View printing](https://archive.org/details/EllenG.WhiteSpecialTestimoniesSeriesb/page/n62/mode/1up) of Series B No. 3, not the 24-page setting. The photographed title is on one-based spread 63; prepared inputs use spreads 64–85. The author-only material spans 40 printed folios (paragraphs may continue a later folio without beginning there). Retain the four attributable p. 2 paragraphs but not the unassigned lead sentence; keep White’s pp. 3–22 material, pp. 25–33 through “knock,” pp. 35–39 replies, and pp. 39–44 through White’s signature. Exclude the title epigraph, pp. 12 and 16 editorial notes, Ballenger pp. 23–24, Burden’s incoming letter from p. 33 to his p. 35 signature, and Irwin from his p. 44 heading to the pamphlet’s end. The short edition was a comparison only for clipped or stained pp. 4–5; it supplied no replacement passage.
+
+Use [the reviewed scanner settings](../scans/STB3.json) and [pinned sources](stb3-source.json) with the prepared cache. The guard on p. 36 checks the exact printed label, including “sixty-sixth,” before repointing to Isaiah 55–56 as confirmed by the adjacent quotations. The entire prepared snapshot and accepted output differ only in that target range. The six documented typesetting repairs are company, established, and enjoyed, important, sympathetic, and similitude; the p. 35 unclosed quotation and photographed punctuation are retained.
+
+```sh
+python3 -I -B scan/accept.py STB3
+python3 -I -B scan/verify_stb3_source.py
+```
+
+The existing prepared-cache verifier runs offline and does not rerun OCR.

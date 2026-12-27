@@ -7,7 +7,7 @@ const book = D.books.flatMap((b, i) => Array(b.c.reduce((a, x) => a + x, 0)).fil
 const fail = (...m) => { bad++; if (bad < 40) console.log('FAILED', ...m); };
 W.fam.forEach((f, i) => f.f.forEach(x => { if (forms.has(x)) fail('spelling in two families', x); forms.set(x, i); }));
 for (let i = 0; i < W.over.length; i += 3) over.set(`${W.over[i]}:${W.over[i + 1]}`, W.over[i + 2]);
-const find = raw => { const s = raw.replace(/’s$/, ''); for (const x of [s, s.toLowerCase(), s[0].toUpperCase() + s.slice(1).toLowerCase()]) if (forms.has(x)) return forms.get(x); return -1; };
+const find = raw => { const s = raw.toLowerCase() === 'it’s' ? raw : raw.replace(/’s$/, ''); for (const x of [s, s.toLowerCase(), s[0].toUpperCase() + s.slice(1).toLowerCase()]) if (forms.has(x)) return forms.get(x); return -1; };
 const seen = W.fam.map(() => ({ n: 0, verses: new Set(), books: new Set(), ot: 0, g: {} }));
 text.forEach((t, v) => { let k = 0;
   for (const [w] of t.matchAll(/[A-Za-z]+(?:[’\-][A-Za-z]+)*/g)) for (const x of w.includes('-') && find(w) < 0 ? w.split('-') : [w]) {

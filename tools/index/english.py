@@ -31,7 +31,7 @@ from guess import guess
 from verses import verses
 
 # ====================================================================== curated tables
-# ---- function words: never counted
+# ---- handle these after the content-word disambiguation pass
 STOP=set('''
 a an the o oh ah aha ha
 i me my mine myself we us our ours ourselves you your yours yourself yourselves he him his himself she her hers herself it its itself
@@ -1138,8 +1138,11 @@ def main():
     os.makedirs(OUT,exist_ok=True)
     J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).encode()
     for o in fam: o['h']=SHOWN.get(o['h'],o['h'])
-    open(OUT+'/words.gz','wb').write(gzip.compress(J(dict(fam=fam,lex=lex,over=over)),9,mtime=0))
-    open(OUT+'/orig.gz','wb').write(gzip.compress(bytes(orig),9,mtime=0))
+    import grammar
+    index, aligned = grammar.bible(dict(fam=list(fam),lex=lex,over=over),orig,V,STOP)
+    open(OUT+'/words.gz','wb').write(gzip.compress(J(index),9,mtime=0))
+    open(OUT+'/orig.gz','wb').write(gzip.compress(aligned,9,mtime=0))
+    print('All English words:',len(aligned),'uses in',len(index['fam']),'families')
     pickle.dump(dict(T=T,order=order,byfam=byfam,ff={k:dict(v) for k,v in ff.items()},fo={k:dict(v) for k,v in fo.items()},rel=rel,stop=stop,fam=fam,links=LINKS,better=better,moved=dict(moved)),open(NOTEDIR+'/last.pkl','wb'),protocol=4)
     report(T,order,byfam,over,fam,lex,stop,rows,occ,use,orig)
     print('phrase-row rule:',len(better),'tokens moved to the name\'s own number, in',len({h for h,*_ in moved}),'families; most frequent:',', '.join(f'{h} {a}>{b} {n}' for (h,a,b),n in moved.most_common(12)))
