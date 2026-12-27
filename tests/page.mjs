@@ -312,6 +312,26 @@ const parts = {
 
     } finally { await q.done(); }
   },
+  async tmSource() {
+    if (!LIB.vols.some(v => v.id === 'TM')) return;
+    const q = await open('#tm.22.4');
+    try {
+      await q.idle();
+      ok('TM keeps the original author prose at the contributor boundary', /Let the language of the soul be/i.test(await q.text('.read.ew')));
+      ok('TM preserves the Wesley attribution as a reader note', /Charles Wesley/i.test(await q.text('.fns')));
+      await q.go('#tm.23.1'); await q.idle();
+      ok('TM keeps the following independent author article', /Idleness/i.test(await q.text('#body')));
+      await q.go('#tm.55.6'); await q.idle();
+      ok('TM restores the visibly printed word boundary without changing its wording', /What a work!/i.test(await q.text('.read.ew')));
+      await q.go('#tm.52.13'); await q.idle();
+      const undefinedPerson = q.p.locator('.read.ew');
+      ok('TM retains indefinite one in the prose without indexing it as a numeral', /Surely one intrusted/i.test(await undefinedPerson.innerText()) && await undefinedPerson.locator('[data-fam]').filter({ hasText: /^one$/i }).count() === 0);
+      await q.go('#tm.29.12'); await q.idle();
+      ok('TM cardinal one stays mapped in “one taper”', await q.p.locator(`.read.ew [data-fam="${head('one')}"]`).filter({ hasText: /^one$/i }).first().isVisible());
+      await q.go('#tm.73.1'); await q.idle();
+      ok('TM final author article remains reachable', /The Victorious Life/i.test(await q.text('#body')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

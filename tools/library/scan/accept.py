@@ -19,6 +19,14 @@ def book(id):
         pos=p['t'].index(before)
         assert not p.get('n') and all(a+n<=pos or a>=pos+len(before) for a,n,*_ in p['c']),(id,chapter,k,'review reading offsets')
         p['t']=p['t'].replace(before,after)
+    # Correct spacing witnessed on the physical page without changing any
+    # letters. Unequal width is safe only in a paragraph with no anchors.
+    for chapter,k,before,after in S.get('witness_spacing',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        assert 0<k<=len(ch['paras']) and before!=after and before.replace(' ','')==after.replace(' ',''),(id,chapter,k,'review spacing')
+        p=ch['paras'][k-1]
+        assert not p.get('n') and not p['c'] and p['t'].count(before)==1,(id,chapter,k,before,'review spacing or anchor shifted')
+        p['t']=p['t'].replace(before,after)
     # A misprinted reference can occur correctly elsewhere, even on the same page.
     for chapter,k,j,printed,target in S.get('citation_fixes',[]):
         ch,=[c for c in b['chapters'] if c['no']==chapter]

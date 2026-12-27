@@ -217,6 +217,26 @@ class Decisions(Case):
         label='2 Corinthians, the sixth chapter'
         s.assertIsNone(pack.slip(label,common.parse('2 Corinthians 6')[0]))
         s.assertEqual(pack.slip(label,common.parse('2 Corinthians 7')[0]),'2 Corinthians 7:1–16')
+    def test_witness_spacing_changes_only_unanchored_spaces(s):
+        cfg=s.t+'/scans/X.json'
+        src=s.t+'/cache_scan/X.json'
+        old='There it is, aword in print.'
+        new='There it is, a word in print.'
+        for text, replacement, anchors, valid in [
+            (old, new, {}, True),
+            (old+old, new, {}, False),
+            ('no match', new, {}, False),
+            (old, new.replace('word','words'), {}, False),
+            (old, new, {'c': [[0,0,'Jude 9.',[[1,1]]]]}, False),
+            (old, new, {'n': [[1,'A note']]}, False),
+        ]:
+            para=dict(t=text,c=[]) | anchors
+            put(src,dict(id='X',chapters=[dict(no='1',paras=[para])]))
+            put(cfg,dict(id='X',witness_spacing=[['1',1,old,replacement]]))
+            if valid:
+                s.assertEqual(accept.book('X')['chapters'][0]['paras'][0]['t'],new)
+            else:
+                s.assertRaises(AssertionError,accept.book,'X')
     def test_prose_links(s):
         cfg=s.t+'/scans/X.json'
         p=dict(t='Read the seventh chapter.',c=[])

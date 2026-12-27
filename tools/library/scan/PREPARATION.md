@@ -131,3 +131,36 @@ second Jude 9 links to Revelation 12:10 (“accuser”), printed Revelation
 12:10 links to Jude 9 (rebuke). The accepted cache SHA-256 is
 `dd06b67a1ee4390792402cc814acfdbc9cb49a52ad396ff13de7fe3422136bb8`:
 6 chapters, 401 paragraphs, 40,350 printed words, 267 reference records.
+
+## Accepting TM
+
+Use the Pacific Press collected 1923 edition in an undated printing
+(not a verified first impression). Primary item `testimoniestomin0000elle`,
+local PDF SHA-256 `1e3a85334a99e3eea6e53719a18a056738a7dfbeef8cf427af6f557997fd1b1c`.
+The collection was selected after White’s death from tracts and other sources.
+The selection is printed pp. 15–520 (PDF leaves 19–524); exclude the
+publishers’ preface, source matter, indexes, editorial lists and later additions.
+Retain White’s prose and embedded quotations. The p. 494 transition has
+an early parallel but not independently established authorship. The first-person
+wording on p. 327 and other documented witness variants are retained.
+
+At TM 22.5–6 (p. 183), exclude only the two separately set Charles Wesley
+hymn excerpts, with a reader attribution anchored at the end of 22.4.
+The following independent article, “Idleness,” remains. This is one physical
+witness and an early parallel is not a second exact printing. Worn minor
+marks on pp. 24 and 498 remain interpretive.
+
+From `tools/library`, use reviewed raw SHA-256
+`4b7b73ab6a5e6d1065ec57f123d927a3acaaa108159a23d0a853876c94b4f624`:
+
+```sh
+python3 -I -B scan/accept.py TM
+python3 -I -B scan/verify_tm_source.py
+```
+
+The source verifier permits only the two guarded exclusions and one reader
+note, plus one guarded spacing repair at TM 55.6, p. 393. PDF leaf 397
+shows “What a work!” with a visible gap omitted by OCR. No letters,
+notes or citations change. Accepted SHA-256
+`eef46e6407cf78c61ce473c0fcc99993dac2e986073af5932fd033fdd772961b`:
+73 chapters, 1,287 paragraphs, 151,127 printed words, 39 citation records.

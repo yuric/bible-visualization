@@ -353,5 +353,13 @@
       "bytes": 3614817,
       "sha256": "18de786b4eb62fce3de1433f345c616b11e0d30186b89ef62f802ff74f4b18a1"
     }
+  },
+  "TM": {
+    "testimoniestomin0000elle": {
+      "pdf": "https://archive.org/download/testimoniestomin0000elle/testimoniestomin0000elle.pdf",
+      "xml": "https://archive.org/download/testimoniestomin0000elle/testimoniestomin0000elle_djvu.xml",
+      "bytes": 13833419,
+      "sha256": "9a85ad7e984c38ef5b420c4f132a76e53763af9a09c088076cda1988c4ed0678"
+    }
   }
 }

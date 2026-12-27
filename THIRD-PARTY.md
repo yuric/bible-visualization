@@ -109,6 +109,8 @@ This project is not made by, approved by or tied to the Ellen G. White Estate or
 
 *Thoughts from the Mount of Blessing* first appeared in 1896; this edition uses the Pacific Press 1928 printed witness, not the first printing. The unsigned preface, separate verse, plates and their captions are outside the index. Brief verse lines introduced by White’s prose remain quotations, including the two Whittier lines on p. 157; they are not attributed to White. Print labels are preserved alongside corrected links for John 17:40 and the misplaced Jude 9/Revelation 12:10 references.
 
+*Testimonies to Ministers and Gospel Workers* follows pp. 15–520 of the posthumous Pacific Press 1923 edition, from an undated printing. The committee preface, headings added by the publisher, source lists and index are outside the index. Two separately set passages adapted from Charles Wesley’s hymn “Jesus, Lover of My Soul” on p. 183 are omitted and identified by a reader note. Brief quotations within the author’s prose are retained. The retained transition on p. 494 also appears in an early source; that does not independently establish personal authorship. The print on p. 393 separates “a work”; a guarded spacing repair restores the gap lost in OCR. This is a collected selection, not a transcription of a single authored manuscript or a verified first impression.
+
 ## License of Three.js
 
 The MIT License
