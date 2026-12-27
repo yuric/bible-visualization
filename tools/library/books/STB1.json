@@ -1,0 +1,66 @@
+{
+ "about": "Contextual spelling decisions in the six 1903 Series B No. 1 letters. The accepted text is unchanged.",
+ "new": {
+  "Balaclava": "",
+  "Brisbane": "",
+  "compute": "",
+  "desultory": "",
+  "Queensland": "",
+  "regenerator": "",
+  "Sunnyside": "",
+  "Victoria": "",
+  "wrestler": ""
+ },
+ "names": [
+  "Balaclava",
+  "Brisbane",
+  "Queensland",
+  "Sunnyside",
+  "Victoria"
+ ],
+ "note": {
+  "Balaclava": "the locality in Victoria, Australia, in the dateline",
+  "Victoria": "the Australian state in the Balaclava dateline",
+  "Sunnyside": "the Cooranbong residence named in the dateline",
+  "desultory": "disconnected or lacking steady purpose",
+  "regenerator": "one who brings spiritual renewal"
+ },
+ "move": {
+  "Balaclava": "Balaclava",
+  "Brisbane": "Brisbane",
+  "compute": "compute",
+  "desultory": "desultory",
+  "embarrass": "embarrass",
+  "lingereth": "linger",
+  "prosecuting": "prosecute (carry on)",
+  "Queensland": "Queensland",
+  "regenerator": "regenerator",
+  "slumbereth": "slumber",
+  "submerge": "submerge",
+  "Sunnyside": "Sunnyside",
+  "Victoria": "Victoria",
+  "wrestlers": "wrestler"
+ },
+ "split": [
+  {
+   "forms": "taxing",
+   "to": "tax (strain)",
+   "raw": "employing them in <taxing>, useful labor"
+  },
+  {
+   "forms": "regard",
+   "to": "",
+   "raw": "thought in <regard> to your becoming a physician|plan in <regard> to Adam"
+  },
+  {
+   "forms": "tax",
+   "to": "tax (strain)",
+   "raw": "putting to the <tax> your physical, mental, and spiritual powers"
+  },
+  {
+   "forms": "taxation",
+   "to": "taxation (exertion)",
+   "raw": "The <taxation> that they undergo to obtain an extended knowledge"
+  }
+ ]
+}

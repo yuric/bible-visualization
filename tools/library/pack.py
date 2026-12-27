@@ -3,7 +3,7 @@ import glob,hashlib
 from common import *
 GROUPS=[('coa','Conflict of the Ages','PP PK DA AA GC'),('life','Life With Christ','SC MB COL BS'),('health','Health and Education','MH CTBH ED CT FE MYP'),('church','Testimonies and Ministry','T1 T2 T3 T4 T5 T9 TM GW WES BCC'),
         ('story','Her Life and Visions','EW LS CET SG2'),('early','Earlier Tellings','SG1 SG3 SG4 SP1 SP2 SP3 SP4 LP'),
-        ('supp','Supplemental Pamphlets','AFU'),('suppear','Supplemental Early Selections','HS')] # the shelf: id, name, volumes in their order
+        ('supp','Supplemental Pamphlets','AFU'),('suppear','Supplemental Early Selections','HS'),('suppseries','Supplemental Series B Pamphlets','STB1')] # the shelf: id, name, volumes in their order
 RX=re.compile(r'[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[’\-][A-Za-zÀ-ÖØ-öø-ɏ]+)*'); OUT=DATA+'/library'
 def put(name,obj):
     """the name of the file holds a sum of its content: an old page never gets a newer text, and a file once fetched may be kept for good"""

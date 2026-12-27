@@ -431,7 +431,22 @@ const parts = {
       await q.go('#hs.26.21'); await q.idle();
       ok('HS stops at White’s final witnessed prose', /the faith of martyrs\.$/i.test(await q.text('.read.ew')));
       await q.shelf(true);
-      ok('HS sits on separate supplemental shelf after AFU', LIB.vols.at(-1).id === 'HS' && LIB.vols.at(-2).id === 'AFU' && /Supplemental Early Selections/i.test(await q.text('#shelf')));
+      ok('HS sits on separate supplemental shelf after AFU', LIB.vols[LIB.vols.findIndex(v => v.id === 'HS') - 1]?.id === 'AFU' && /Supplemental Early Selections/i.test(await q.text('#shelf')));
+    } finally { await q.done(); }
+  },
+  async stb1Source() {
+    if (!LIB.vols.some(v => v.id === 'STB1')) return;
+    const q = await open('#stb1.1.1');
+    try {
+      await q.idle();
+      ok('Series B No. 1 opens at its own 1903 author dateline', /St. Helena, Cal., June 25, 1903/.test(await q.text('.read.ew')));
+      await q.go('#stb1.4.16'); await q.idle();
+      const cite = q.p.locator('.read.ew button.cite[data-was="printed as Rev. 14:16"]');
+      ok('Series B discloses the printed 14:16 label and opens Revelation 14:6', await cite.first().isVisible() && /open Revelation\s+14:6\b/i.test(await cite.first().getAttribute('aria-label')));
+      await q.go('#stb1.6.15'); await q.idle();
+      ok('Series B No. 1 ends in the witnessed final advice, not its facing No. 2', /aim high in all his plans.*hearts of those with whom they associate\.$/i.test(await q.text('.read.ew')));
+      await q.shelf(true);
+      ok('Series B No. 1 follows HS in its own shelf without moving AFU', LIB.vols.slice(-3).map(v => v.id).join(',') === 'AFU,HS,STB1' && /Supplemental Series B Pamphlets/i.test(await q.text('#shelf')));
     } finally { await q.done(); }
   },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */

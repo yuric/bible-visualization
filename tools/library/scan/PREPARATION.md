@@ -300,3 +300,16 @@ coordinates before altering text. Expected final SHA-256
 26 chapters, 625 paragraphs, 79,854 printed words, 35 headings, 12 source
 and author notes, 13 Scripture anchors encompassing 14 ranges, and no
 page warnings.
+
+## Accepting STB1
+
+Use the [1903 bound archive witness](https://archive.org/details/EllenG.WhiteSpecialTestimoniesSeriesb/page/n3/mode/1up), only one-based spreads 5–20, pp. 3–32. The preceding cover establishes the issue and imprint. Its six printed communications and three author tailpieces are complete; exclude the facing advertisement, cover mottoes, running heads, folios, rules, readers’ marks and No. 2. The first three letters overlap later Testimonies 8 excerpts (pp. 195–200, 163–165 and 177–179). Other parallels include CT p. 14, No. 8 p. 31 and LS p. 87. The p. 12 tailpiece is not in the T8 parallel. Preserve the exact 1903 wording.
+
+Use the [STB1 scanner settings](../scans/STB1.json) with the pinned archive inputs and reviewed prepared output in [stb1-source.json](stb1-source.json). Keep the lexical hyphen at the p. 5 line break in Law-giver as an editorial reading. Repair the printed singular “human being” in the plural sentence on p. 19 and remove the isolated dot after “save”; repair the two misprinted identification forms on p. 26 and the p. 30 “At all time” to “At all times,” supported by the photographed 1915 parallel. Keep the printed Revelation 14:16 label linked to 14:6. In tools/library, replay offline acceptance from the already prepared cache with:
+
+```sh
+python3 -I -B scan/accept.py STB1
+python3 -I -B scan/verify_stb1_source.py
+```
+
+The verifier authenticates the saved inputs and exact accepted text; it does not run OCR. Do not include the source scan in the data pack.
