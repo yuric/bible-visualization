@@ -530,7 +530,15 @@ function createIndex(D, TXT, X, W, orig, foretold, LIBW) {
       // A prefix of an omitted word is only a hint. Prefer an exact match in books that are off.
       if (!exactSmall && !some) { const off = elsewhere(q, l); if (off.length) return { out: [], msg: glue(`Not in the books you have turned on.${itIsIn(off)}`), off }; }
       const T = some ? titles.filter(x => x[0] < 2).map(x => x[1]) : small === l ? CH : chaptersBy(small).map(x => x[1]); return { out: [...out, ...rest, ...T], msg: `Small linking words such as “${small === l ? said : small}” are not mapped.${some ? ' These begin the same way:' : T.length > 1 ? ' These chapters have it in the title:' : T.length ? ' This chapter has it in the title:' : ' Try a word such as love, sin or mercy.'}` }; }
-    if (some) return { out: found ? [...out, ...CH, ...rest] : [...out, ...rest, ...CH] }; if (R0) return { out: [...R0.out, ...CH] }; if (H?.place && !(H.msg && CH.length)) return H.msg ? { out: H.out, msg: glue(H.msg) } : { out: [...H.out, ...CH] }; if (shut && !CH.length) return shut;
+    if (some) {
+      // A newly indexed closed spelling must not hide the established
+      // hyphenated reading in the selected books.
+      if (l === 'lovingkindness' && top.length && vols.length) {
+        const old = ELSE[0][3], O = begun(old)[0];
+        if (O?.[0] === old) out.push({ type: 'phrase', q: O[0], n: O[1], her: O[2], shown: O[3] });
+      }
+      return { out: found ? [...out, ...CH, ...rest] : [...out, ...rest, ...CH] };
+    } if (R0) return { out: [...R0.out, ...CH] }; if (H?.place && !(H.msg && CH.length)) return H.msg ? { out: H.out, msg: glue(H.msg) } : { out: [...H.out, ...CH] }; if (shut && !CH.length) return shut;
     const old = ELSE.find(e => l.length > 6 && e[0].startsWith(l)); if (old) { const k = byHead.get(old[1]), P = old[2] && begun(old[2])[0], O = vols.length && old[3] && begun(old[3])[0]; if (O) out.push({ type: 'phrase', q: O[0], n: O[1], her: O[2], shown: O[3] }); if (total[k]) out.push({ type: 'word', k, n: total[k], via: '', ...(vols.length && { her: her[k] }) }); if (P) out.push({ type: 'phrase', q: old[2], n: P[1], ...(vols.length && { her: P[2] }), shown: P[3] }); }
     const off = elsewhere(q, l), known = off.length > 0 && one && spL.flatMap((x, i) => x === l && total[spK[i]] ? [spK[i]] : []); // known: the word is in a book that is off, and other spellings of it are here (loveth, love)
     if (!out.length && one && l.length > 3 && (bible || !off.length)) { const max = l.length > 6 ? 2 : 1, C = [], have = kinds(l); LOW.forEach((f, i) => { if (!f) return; let d = 9; for (const j of f.ids) if (Math.abs(spL[j].length - l.length) <= max) d = Math.min(d, near(l, spL[j], max, have, kindsOf[j] ??= kinds(spL[j]))); if (d <= max) C.push([d, i]); }); C.sort((a, b) => a[0] - b[0] || total[b[1]] - total[a[1]]); for (const [, i] of C.slice(0, 4)) out.push({ type: 'word', k: i, n: total[i], via: '', ...(vols.length && { her: her[i] }) }); }

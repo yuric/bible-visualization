@@ -211,6 +211,19 @@ for (const on of [ALL, [1, first]]) { IX.use(on); for (const k of [...mine.slice
 /* what this translation says instead */
 for (const [q, there] of [['holy ghost', 'Holy Spirit'], ['loving kindness', 'loving devotion']]) for (const on of [ALL, [1, ...HERS], [0, ...HERS], HERS, [0, 1]]) { IX.use(on); const w = IX.phrase(q), own = on.filter(s => s < 2), n = sum(count(there, own).map(x => x[1])), here = sum(count(q, own).map(x => x[1])); if (w) same(`${q} with ${on}: in this translation`, w.bible, n && !here ? { q: there, n, phrase: true } : undefined); }
 IX.use(ALL); ok('only for such words', [...TEN, ...HUNDRED].every(k => !IX.word(k).bible)); { const w = IX.phrase('loving-kindness'); if (w) ok('lovingkindness in one word finds her spelling', IX.suggest('lovingkindness').out.some(o => o.type === 'phrase' && o.q === 'loving-kindness' && o.n === w.total)); }
+const feKindness = HERS.find(s => idOf(s) === 'FE');
+if (feKindness !== undefined) {
+  const hasAlias = rows => rows.some(o => o.type === 'phrase' && o.q === 'loving-kindness');
+  IX.use([feKindness]);
+  const printed = IX.suggest('lovingkindness').out;
+  ok('FE exact closed spelling comes first and does not hide the selected hyphenated spelling', printed[0]?.type === 'word' && printed[0]?.k === head('lovingkindness') && printed[0]?.n === 2 && hasAlias(printed));
+  const seenAlias = printed.find(o => o.type === 'phrase' && o.q === 'loving-kindness');
+  ok('FE hyphenated result is counted only in selected sources', seenAlias?.n === IX.phrase('loving-kindness')?.total);
+  IX.use([0, 1]);
+  ok('an off author volume does not supply a hyphenated alias or exact author word', !hasAlias(IX.suggest('lovingkindness').out) && !IX.suggest('lovingkindness').out.some(o => o.type === 'word' && o.k === head('lovingkindness')));
+  IX.use(ALL);
+}
+
 IX.use([0, 1]); for (const s of HERS) same(`${called(s)}, typed with only the Bible on`, IX.suggest(called(s)).msg ? IX.suggest(called(s)).off?.includes(s) : true, true);
 
 // ---------- 9. companions: verses measured against verses, paragraphs against paragraphs

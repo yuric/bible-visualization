@@ -164,3 +164,38 @@ shows “What a work!” with a visible gap omitted by OCR. No letters,
 notes or citations change. Accepted SHA-256
 `eef46e6407cf78c61ce473c0fcc99993dac2e986073af5932fd033fdd772961b`:
 73 chapters, 1,287 paragraphs, 151,127 printed words, 39 citation records.
+
+## Accepting FE
+
+*Fundamentals of Christian Education* follows the 1923 Southern Publishing
+Association setting, not a verified first impression. Both physical copies
+are undated; period announcements, the committee preface, chapter order,
+pagination and signed final article establish the 1923 setting. Primary
+item `fundamentalsofch0000elle_y4u2`, PDF SHA-256
+`b5aec68a67b27bba50cbaa8889ca9691ac487437ec8eb9d716982b6513a1df23`;
+comparison `fundamentalsofch0000elle_m3x7`. This is not a line-by-line
+collation with a separately dated copy.
+
+Keep 74 articles on pp. 15–549, including the two manuscript selections
+the preface identifies. Exclude the preface, W. C. White's signed
+introduction on p. 533, uncertain bracketed date on p. 521, italic source
+credits, bibliographies, and indexes. The short p. 166 and p. 389 prose
+continuations belong to the preceding paragraphs. Persist the attested
+“Son of Righteousness” p. 472 rather than copying the early periodical's
+“Sun.” The documented scan preparation corrected clear print slips on
+pp. 57, 331, 332, 388, 395, 410 and 468, and supplied missing marks.
+The only newly restored witness detail is the visible space in “up as”
+on p. 161 (primary PDF leaf 165, paragraph starts p. 160). The guarded
+spacing change has no overlapping notes or reference anchors.
+
+From `tools/library`, with reviewed raw `cache_scan/FE.json` SHA-256
+`eb3cfd47c5437d9ace80b52485f0f282dde7ccdf92bf6f4397c9a150f3e63868`:
+
+```sh
+python3 -I -B scan/accept.py FE
+python3 -I -B scan/verify_fe_source.py
+```
+
+Six exact already-present reference phrases gain links, and one printed space is restored. The accepted
+cache SHA-256 is `3e7a81555f1317fb0e53327c2fed45e79f16f03f0555bc2c618b1e859935fc75`:
+74 chapters, 1,205 paragraphs, 174,400 words, 28 references, zero page warnings.

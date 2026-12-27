@@ -361,5 +361,19 @@
       "bytes": 13833419,
       "sha256": "9a85ad7e984c38ef5b420c4f132a76e53763af9a09c088076cda1988c4ed0678"
     }
+  },
+  "FE": {
+    "fundamentalsofch0000elle_y4u2": {
+      "pdf": "https://archive.org/download/fundamentalsofch0000elle_y4u2/fundamentalsofch0000elle_y4u2.pdf",
+      "xml": "https://archive.org/download/fundamentalsofch0000elle_y4u2/fundamentalsofch0000elle_y4u2_djvu.xml",
+      "bytes": 14814101,
+      "sha256": "5245bf9849a5090b49b68c8ffd38cac502910dd0e948dea4698d8fc826864117"
+    },
+    "fundamentalsofch0000elle_m3x7": {
+      "pdf": "https://archive.org/download/fundamentalsofch0000elle_m3x7/fundamentalsofch0000elle_m3x7.pdf",
+      "xml": "https://archive.org/download/fundamentalsofch0000elle_m3x7/fundamentalsofch0000elle_m3x7_djvu.xml",
+      "bytes": 14862506,
+      "sha256": "9ca1ebd902c5df624df804163d653196885ac01753f40123d5b33a7e98c7ea6f"
+    }
   }
 }

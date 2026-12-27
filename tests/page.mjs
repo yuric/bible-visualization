@@ -332,6 +332,34 @@ const parts = {
       ok('TM final author article remains reachable', /The Victorious Life/i.test(await q.text('#body')));
     } finally { await q.done(); }
   },
+  async feSource() {
+    if (!LIB.vols.some(v => v.id === 'FE')) return;
+    const q = await open('#fe.72.1');
+    try {
+      await q.idle();
+      const thisRef = q.p.locator('.read.ew button.cite');
+      ok('FE starts after W. C. White’s editorial introduction and links the written-out author phrase', /^I will read/i.test(await q.text('.read.ew')) && await thisRef.first().isVisible() && /open 2\s+Corinthians\s+6\b/i.test(await thisRef.first().getAttribute('aria-label')));
+      await thisRef.first().click(); await q.idle();
+      ok('FE printed chapter phrase opens the start of the actual Bible chapter', /^2 Corinthians\s+6:1$/i.test(await q.text('#body h1')));
+      await q.go('#fe.19.32'); await q.idle();
+      ok('FE retains the witnessed spacing on the continuation page', /bring them up as they ought to go/i.test(await q.text('.read.ew')));
+      await q.go('#fe.20.10'); await q.idle();
+      ok('FE retains the short page 166 continuation', /with the Scriptures\.$/i.test(await q.text('.read.ew')));
+      await q.go('#fe.47.18'); await q.idle();
+      ok('FE retains the short page 389 continuation', /received in our schools\.$/i.test(await q.text('.read.ew')));
+      await q.go('#fe.60.16'); await q.idle();
+      ok('FE retains Son rather than importing the early periodical’s Sun', /Son of Righteousness/i.test(await q.text('.read.ew')));
+      await q.go('#fe.3.7'); await q.idle();
+      const duty = q.p.locator('.read.ew');
+      ok('FE prints minute men with its original space and indexes the one compound', /minute men, faithful sentinels/i.test(await duty.innerText()) && await duty.locator(`[data-fam="${head('minuteman')}"]`).count() === 1);
+      ok('FE the adjacent men is not counted twice, while men and women later stays indexed', await duty.locator('[data-fam]').filter({ hasText: /^men$/i }).count() === 1);
+      await q.go('#fe.16.1'); await q.idle();
+      const reference = q.p.locator('.read.ew');
+      ok('FE in regard to remains visible but does not index the linking word', /in regard to the occurrences/i.test(await reference.innerText()) && await reference.locator('[data-fam]').filter({ hasText: /^regard$/i }).count() === 0);
+      await q.go('#fe.74.11'); await q.idle();
+      ok('FE final signed article stops before the further-reading list', /duty to say these things\.$/i.test(await q.text('.read.ew')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

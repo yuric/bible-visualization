@@ -294,3 +294,5 @@ T9 uses No. 37 (1909 copyright; likely 1911 printing), keeping 37 articles on pp
 MB follows the 1928 Pacific Press witness, pp. 11–159. [Source acceptance and limits](PREPARATION.md#accepting-mb), [scan settings](../scans/MB.json).
 
 TM follows the 1923 Pacific Press edition, undated printing, pp. 15–520. [Source acceptance and limits](PREPARATION.md#accepting-tm), [scan settings](../scans/TM.json).
+
+FE follows the 1923 Southern Publishing Association setting from two undated impressions, pp. 15–549. [Source acceptance and limits](PREPARATION.md#accepting-fe), [scan settings](../scans/FE.json).
