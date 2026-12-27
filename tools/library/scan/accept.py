@@ -9,6 +9,16 @@ def book(id):
     with open(f'{HERE}/../cache_scan/{id}.json',encoding='utf8') as f: b=json.load(f)
     assert b.get('id')==id,f'cache_scan/{id}.json has the id {b.get("id")}'
     with open(f'{HERE}/../scans/{id}.json',encoding='utf8') as f: S=json.load(f)
+    # Replace an exact damaged-print transcription with an equal-width,
+    # source-reviewed reading, keeping citation and note offsets intact.
+    for chapter,k,before,after in S.get('witness_readings',[]):
+        ch,=[c for c in b['chapters'] if c['no']==chapter]
+        assert 0<k<=len(ch['paras']) and before!=after and len(before)==len(after),(id,chapter,k,'review reading')
+        p=ch['paras'][k-1]
+        assert p['t'].count(before)==1,(id,chapter,k,before,'review reading shifted')
+        pos=p['t'].index(before)
+        assert not p.get('n') and all(a+n<=pos or a>=pos+len(before) for a,n,*_ in p['c']),(id,chapter,k,'review reading offsets')
+        p['t']=p['t'].replace(before,after)
     # A misprinted reference can occur correctly elsewhere, even on the same page.
     for chapter,k,j,printed,target in S.get('citation_fixes',[]):
         ch,=[c for c in b['chapters'] if c['no']==chapter]

@@ -268,6 +268,24 @@ const parts = {
       ok('T5 Your Reasonable Service remains a public paragraph route', /Your Reasonable Service/i.test(await q.text()));
     } finally { await q.done(); }
   },
+  async t9source() {
+    if (!LIB.vols.some(v => v.id === 'T9')) return;
+    const q = await open('#t9.33.13');
+    try {
+      await q.idle();
+      const cite = q.p.locator('.read.ew button.cite[data-was="printed as Matt. 11:20-30"]');
+      ok('T9 retains the witnessed Matthew label while the reader identifies the actual opening verse', await cite.first().isVisible() && /open Matthew\s+11:28/i.test(await cite.first().getAttribute('aria-label')));
+      await cite.first().click(); await q.idle();
+      ok('T9 printed Matthew label opens verse 28, not verse 20', /^Matthew\s+11:28$/i.test(await q.text('#body h1')));
+      await q.go('#t9.11.4'); await q.idle();
+      ok('T9 damaged line-end reading is restored only in context', /felt the burden, but in comparison/i.test(await q.text('.read.ew')));
+      await q.go('#t9.26.2'); await q.idle();
+      const issue = q.p.locator(`.read.ew [data-fam="${head('number (issue)')}"]`).filter({ hasText: /^number$/i });
+      ok('T9 a recent number in a periodical uses the issue sense', await issue.first().isVisible());
+      await q.go('#t9.37.8'); await q.idle();
+      ok('T9 final reader chapter remains accessible', /The Reward of Earnest Effort/i.test(await q.text()));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

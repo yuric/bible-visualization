@@ -331,5 +331,13 @@
       "bytes": 8195194,
       "sha256": "d840b0226437f11e5b77cc8262cb5597b5e3f0901f195875ced94cacca324144"
     }
+  },
+  "T9": {
+    "testimoniesforch0009elle": {
+      "pdf": "https://archive.org/download/testimoniesforch0009elle/testimoniesforch0009elle.pdf",
+      "xml": "https://archive.org/download/testimoniesforch0009elle/testimoniesforch0009elle_djvu.xml",
+      "bytes": 7311757,
+      "sha256": "fd2e3775870d7deb8fa5d4acfac6eabd434eacbbed810df1f7b2ab4ed86e1aa5"
+    }
   }
 }

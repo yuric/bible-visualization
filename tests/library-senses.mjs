@@ -21,6 +21,17 @@ const slip = (t, two) => { const L = [...t.matchAll(/[a-z]/g)].map(m => m.index)
 const titles = HERS.flatMap(s => { const v = LIB.vols[s - 2], b = S[s].books[0]; return [...Array(12).fill([v.t, s, { type: 'book', b }]), ...Array(6).fill([v.s, s, { type: 'book', b }]), ...v.ct.map((x, c) => [x[1], s, { type: 'chap', b, c: c + 1 }])]; }), letters = t => key(t).replace(/^(?:the|an?) /, '').replace(/[^a-z]/g, '').length; let tried = 0; // from five letters on, a leading “the” not among them
 for (const on of [ALL, [0, 1, first]]) { IX.use(on); for (const [t, s, want] of titles) { if (letters(t) < 5 || on !== ALL && rnd() > .3) continue; const q = slip(t.toLowerCase(), letters(t) > 12); if (letters(q) < 5) continue; const r = IX.suggest(q), has = r.out.some(o => JSON.stringify(o) === JSON.stringify(want)); if (!on.includes(s)) { ok(`${q}: not from a book that is off`, !has); continue; } if (!r.msg && !has) continue; /* the slip is a word or phrase of its own */ tried++; ok(`${q}: ${t}`, has || r.out.length >= 4, JSON.stringify(r)); if (r.msg) ok(`${q}: asks`, /Did you mean:$|begin the same way:$|in the title:$/.test(r.msg), r.msg); } }
 ok('enough slips tried', tried > 200, tried); IX.use(ALL); for (const s of HERS) { const v = LIB.vols[s - 2], b = S[s].books[0]; if (v.t.length < 12) continue; const q = v.s.toLowerCase().replace(/[aeiou](?=[^aeiou]*$)/, 'y'), no = v.ct.some(x => x[0] === '2') ? '2' : v.ct.find(x => /^\d+$/.test(x[0]))[0], c = v.ct.findIndex(x => x[0] === no), r = IX.suggest(`${q} ${no}`); same(`${q} ${no}: the chapter`, [flat(r.msg), r.out[0]], [`“${q} ${no}” is not in the books you have turned on. Did you mean:`, { type: 'chap', b, c: c + 1 }]); }
+const dream = titles.find(([t]) => t === 'An Impressive Dream');
+if (dream) {
+  const [t, s, want] = dream, isDream = o => o.type === 'chap' && o.b === want.b && o.c === want.c;
+  IX.use([0, 1, s]);
+  const typo = IX.suggest('ann impressive dream');
+  ok('a typo in the printed article still offers the chapter', typo.out.some(isDream) && /Did you mean:$/.test(typo.msg));
+  const exact = IX.suggest('an impressive dream');
+  ok('the exact chapter title still opens without a correction hint', exact.out.some(isDream) && !exact.msg);
+  IX.use([0, 1]);
+  ok('the assisted title is not offered from a disabled volume', !IX.suggest('ann impressive dream').out.some(isDream));
+}
 IX.use([0, 1]); same('with only the Bible on as before', IX.suggest('steps to crist'), { out: [], msg: '“steps to crist” is not in this translation.' });
 
 // ---------- 3. a very long paste

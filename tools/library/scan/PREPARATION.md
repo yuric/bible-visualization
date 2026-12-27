@@ -71,3 +71,35 @@ The verifier checks the exact author selection against the three inputs
 and the accepted hash. It verifies that only three separately credited
 verse paragraphs are withheld, that two reader credits are inserted,
 and that the running chapter numbers preserve all other text and notes.
+
+## Accepting T9
+
+The approved source is No. 37, copyright 1909, likely printed in 1911
+(the title date is damaged). Use Internet Archive item
+`testimoniesforch0009elle`, local PDF SHA-256
+`6934ac21a1de60d93c476b23b6bd56a638151f206e1c3ea5bfcf50652ee154d4`.
+Four OCR readings share that physical witness. Independent periodical reports
+from September 1909 substantiate initial publication, not this copy’s date.
+
+Retain 37 author articles on printed pp. 11–288, PDF leaves 15–292.
+Exclude W. C. White’s signed preface, outside section epigraphs,
+editorial publication/source footers, indexes, advertisements and terminal
+matter. Keep the author’s letters, datelines and Scripture quotations.
+The faint initial of “treasury” (p. 55) was restored; terminal stops on
+pp. 98 and 222 were supplied. On p. 98, the damaged line-end letter in
+“but in comparison” is inferred as n; the prior OCR read “is.” Keep the printed “in these souls” (p. 134),
+“broken promises” (p. 286), and “Matt. 11:20-30.” (p. 266).
+
+From `tools/library`, with the independently reviewed `cache_scan/T9.json`
+(SHA-256 `baa90aef2575942a095ee55113140a1c67f7a74858881ef3eee976040f5ce7be`):
+
+```sh
+python3 -I -B scan/accept.py T9
+python3 -I -B scan/verify_t9_source.py
+```
+
+The verifier requires that the only changes are the resolved Matthew
+11:28–30 link target at 33.13 and the p. 98 exact equal-width OCR repair
+at 11.4. The accepted cache is
+`a0a62d365e89cbf810f0eb602bd3e5b0f862ddec7542dd1cc827f3ecfd2530b9`:
+37 chapters, 885 paragraphs, 80,880 words, and 184 citation records.

@@ -105,6 +105,8 @@ This project is not made by, approved by or tied to the Ellen G. White Estate or
 
 *Testimonies for the Church*, volume 5, joins No. 31 pp. 5–244, No. 32 pp. 5–232 and No. 33 pp. 5–282 from their identified early separate printings. Editorial notes, titles, publisher indices and advertisements do not join the word map. Three separately set verse paragraphs are omitted, with reader notes crediting Carlos Wilcox and Caroline M. Sawyer. The 58 source notes in No. 33 remain. “Your Reasonable Service” is present in No. 33 on pp. 69–70 despite its absence from the contents. Prior scanner decisions include typesetting corrections and a partly obscured reading on No. 33 p. 274; the latter is supported by context and later transcription, not a clear early-edition glyph.
 
+*Testimonies for the Church*, volume 9, follows No. 37, pp. 11–288, copyright 1909. The damaged printing date appears to end in “911”; the physical copy is probably from 1911, not a verified first printing. W. C. White’s signed preface, section epigraphs, editorial publication notes, indexes and advertisements are outside the word map. Ellen G. White’s letters, their datelines and embedded Scripture are retained. The printed “Matt. 11:20-30.” is shown alongside the corrected link to the quoted Matthew 11:28–30. The first letter of “treasury” on p. 55 was restored and two terminal stops on pp. 98 and 222 were supplied from context. The damaged line-end n in “but in comparison” on p. 98 is inferred, replacing “is” in the OCR. One physical witness underlies the four OCR readings.
+
 ## License of Three.js
 
 The MIT License
