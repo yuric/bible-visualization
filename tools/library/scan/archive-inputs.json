@@ -339,5 +339,19 @@
       "bytes": 7311757,
       "sha256": "fd2e3775870d7deb8fa5d4acfac6eabd434eacbbed810df1f7b2ab4ed86e1aa5"
     }
+  },
+  "MB": {
+    "bwb_S0-BXH-722": {
+      "pdf": "https://archive.org/download/bwb_S0-BXH-722/bwb_S0-BXH-722.pdf",
+      "xml": "https://archive.org/download/bwb_S0-BXH-722/bwb_S0-BXH-722_djvu.xml",
+      "bytes": 3619437,
+      "sha256": "f4145488c4159280841c55583cf5538d5311d7a6e308dcf668ca8a3084ce004f"
+    },
+    "thoughtsfrommoun0000egwh": {
+      "pdf": "https://archive.org/download/thoughtsfrommoun0000egwh/thoughtsfrommoun0000egwh.pdf",
+      "xml": "https://archive.org/download/thoughtsfrommoun0000egwh/thoughtsfrommoun0000egwh_djvu.xml",
+      "bytes": 3614817,
+      "sha256": "18de786b4eb62fce3de1433f345c616b11e0d30186b89ef62f802ff74f4b18a1"
+    }
   }
 }

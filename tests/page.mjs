@@ -286,6 +286,32 @@ const parts = {
       ok('T9 final reader chapter remains accessible', /The Reward of Earnest Effort/i.test(await q.text()));
     } finally { await q.done(); }
   },
+  async mbSource() {
+    if (!LIB.vols.some(v => v.id === 'MB')) return;
+    const q = await open('#mb.2.23');
+    try {
+      await q.idle();
+      const cites = label => q.p.locator(`.read.ew button.cite[data-was="printed as ${label}"]`);
+      const john = cites('John 17:40');
+      ok('MB discloses the printed John reference and opens John 17:4', await john.first().isVisible() && /open John\s+17:4\b/i.test(await john.first().getAttribute('aria-label')));
+      await john.first().click(); await q.idle();
+      ok('MB printed John 17:40 opens the actual verse in the reader', /^John\s+17:4$/i.test(await q.text('#body h1')));
+      await q.go('#mb.3.36'); await q.idle();
+      ok('MB keeps the first Jude citation and swaps only the two misplaced labels', await q.p.locator('.read.ew button.cite').count() === 3 && /open Revelation\s+12:10/i.test(await cites('Jude 9').first().getAttribute('aria-label')) && /open Jude\s+(?:1:)?9/i.test(await cites('Revelation 12:10').first().getAttribute('aria-label')));
+      await q.go('#mb.2.70'); await q.idle();
+      const prose = await q.text('.read.ew');
+      ok('MB p. 46 prose continues without the plate caption or credit', /fiery furnace for His sake/i.test(prose) && !/Gabriel Max/i.test(prose));
+      await q.go('#mb.6.69'); await q.idle();
+      ok('MB keeps the lines introduced by the author as a quotation', /With Him surviveth all/i.test(await q.text('.read.ew')));
+      const buildings = family => q.p.locator(`.read.ew [data-fam="${head(family)}"]`).filter({ hasText: /^building$/i });
+      ok('MB 6.69 indexes both structures as buildings', await buildings('building').count() === 2);
+      await q.go('#mb.6.70'); await q.idle();
+      ok('MB 6.70 the erected structure is a building', await buildings('building').count() === 1);
+      await q.go('#mb.6.65'); await q.idle();
+      ok('MB retains the actual action of building in the verb family', await buildings('build').count() === 2);
+
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

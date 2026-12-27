@@ -107,6 +107,8 @@ This project is not made by, approved by or tied to the Ellen G. White Estate or
 
 *Testimonies for the Church*, volume 9, follows No. 37, pp. 11–288, copyright 1909. The damaged printing date appears to end in “911”; the physical copy is probably from 1911, not a verified first printing. W. C. White’s signed preface, section epigraphs, editorial publication notes, indexes and advertisements are outside the word map. Ellen G. White’s letters, their datelines and embedded Scripture are retained. The printed “Matt. 11:20-30.” is shown alongside the corrected link to the quoted Matthew 11:28–30. The first letter of “treasury” on p. 55 was restored and two terminal stops on pp. 98 and 222 were supplied from context. The damaged line-end n in “but in comparison” on p. 98 is inferred, replacing “is” in the OCR. One physical witness underlies the four OCR readings.
 
+*Thoughts from the Mount of Blessing* first appeared in 1896; this edition uses the Pacific Press 1928 printed witness, not the first printing. The unsigned preface, separate verse, plates and their captions are outside the index. Brief verse lines introduced by White’s prose remain quotations, including the two Whittier lines on p. 157; they are not attributed to White. Print labels are preserved alongside corrected links for John 17:40 and the misplaced Jude 9/Revelation 12:10 references.
+
 ## License of Three.js
 
 The MIT License

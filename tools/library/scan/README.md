@@ -290,3 +290,5 @@ T4 follows the collected 1885 printing of testimony nos. 26–30. Use the [T4 pr
 Review T5A, T5B and T5C as the distinct 1882, 1885 and 1889 pamphlets. [Accept and verify the joined selection](PREPARATION.md), which retains their separate page runs and adds two credit notes for the omitted verse passages. [Join settings](../scans/T5.json), [No. 31 settings](../scans/T5A.json), [No. 32 settings](../scans/T5B.json), [No. 33 settings](../scans/T5C.json).
 
 T9 uses No. 37 (1909 copyright; likely 1911 printing), keeping 37 articles on pp. 11–288. [Source acceptance and limits](PREPARATION.md#accepting-t9), [scan settings](../scans/T9.json).
+
+MB follows the 1928 Pacific Press witness, pp. 11–159. [Source acceptance and limits](PREPARATION.md#accepting-mb), [scan settings](../scans/MB.json).

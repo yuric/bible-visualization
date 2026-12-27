@@ -103,3 +103,31 @@ The verifier requires that the only changes are the resolved Matthew
 at 11.4. The accepted cache is
 `a0a62d365e89cbf810f0eb602bd3e5b0f862ddec7542dd1cc827f3ecfd2530b9`:
 37 chapters, 885 paragraphs, 80,880 words, and 184 citation records.
+
+## Accepting MB
+
+*Thoughts from the Mount of Blessing* first appeared in 1896, but this
+selection uses the Pacific Press print witness dated 1928, Internet
+Archive item `bwb_S0-BXH-722` (PDF SHA-256
+`97cdb29d844b152389e3d862ea7624508e3589e8eddb5b5cad14c92e2bd797fb`).
+No 1896 facsimile was used and no readings were imported from the 1948
+comparison copy. Keep the 6 chapters on pp. 11–159, including the p. 46
+prose continuation without the plate caption or its Gabriel Max credit.
+Leave out the unsigned preface and separately printed editorial verse,
+illustrations and captions. The two Whittier lines introduced by her
+prose on p. 157 remain quoted, not original author words.
+
+From `tools/library`, use reviewed `cache_scan/MB.json` SHA-256
+`6c11d70288995866698114cc6301da01f28fec6007eb0234f7eae6a5aeac62ae`:
+
+```sh
+python3 -I -B scan/accept.py MB
+python3 -I -B scan/verify_mb_source.py
+```
+
+The source retains “John 17:40” (link to John 17:4). The verifier
+permits only the two correction targets in MB 3.36: first Jude 9 remains,
+second Jude 9 links to Revelation 12:10 (“accuser”), printed Revelation
+12:10 links to Jude 9 (rebuke). The accepted cache SHA-256 is
+`dd06b67a1ee4390792402cc814acfdbc9cb49a52ad396ff13de7fe3422136bb8`:
+6 chapters, 401 paragraphs, 40,350 printed words, 267 reference records.

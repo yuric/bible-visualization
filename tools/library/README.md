@@ -39,9 +39,10 @@
 | T4 | Testimonies for the Church, Volume 4 | 237,765 | 12 |
 | T5 | Testimonies for the Church, Volume 5 | 263,480 | 1 |
 | T9 | Testimonies for the Church, Volume 9 | 80,880 | 184 |
-| Total | | 4,109,781 | 7,426 |
+| MB | Thoughts from the Mount of Blessing | 40,350 | 267 |
+| Total | | 4,150,131 | 7,693 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 1,657 chapters and 35,785 paragraphs. The word mapper splits some hyphenated words. Of the 4,115,998 tokens it identifies, 1,746,637 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 1,663 chapters and 36,186 paragraphs. The word mapper splits some hyphenated words. Of the 4,156,376 tokens it identifies, 1,763,294 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
@@ -165,3 +166,5 @@ T4 retains 93 chapters and 1,893 paragraphs, with five reader notes outside the 
 T5 joins the 1882, 1885 and 1889 pamphlets, with 90 chapters and 2,066 paragraphs. See the [T5 preparation and verification recipe](scan/PREPARATION.md) for the separate source page sequences and guarded contributor exclusions.
 
 T9 retains the 37 author articles from No. 37, copyright 1909, in a likely 1911 printing. See the [T9 source recipe](scan/PREPARATION.md) for limits and the verified Scripture-target correction.
+
+MB uses the 1928 Pacific Press print witness, distinguished from the first publication (1896). See the [MB source recipe](scan/PREPARATION.md#accepting-mb).
