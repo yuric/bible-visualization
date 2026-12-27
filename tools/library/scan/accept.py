@@ -129,6 +129,9 @@ def book(id):
             parts.append([i,label])
         assert len(parts)>1 and 'parts' not in b,id
         b['parts']=parts
+    if id=='HS':
+        from hs_sections import select_sections
+        return select_sections(b,S['hs_sections'])
     if id=='SG4B':
         from sg4_restore import restore_sg4b
         return restore_sg4b(b)

@@ -300,3 +300,5 @@ FE follows the 1923 Southern Publishing Association setting from two undated imp
 MYP follows the 1930 Southern Publishing Association edition, undated printing, pp. 15–466. [Source acceptance and limits](PREPARATION.md#accepting-myp), [scan settings](../scans/MYP.json).
 
 AFU is a separate 1912 supplemental title with two addresses. [Source acceptance and overlap limits](PREPARATION.md#accepting-afu), [scan settings](../scans/AFU.json).
+
+HS is a separate 1886 supplemental author-only selection. [Source acceptance and witness boundaries](PREPARATION.md#accepting-hs), [scan settings](../scans/HS.json).

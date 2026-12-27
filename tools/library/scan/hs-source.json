@@ -1,0 +1,25 @@
+{
+  "book": "HS",
+  "publisher": "Imprimerie Polyglotte, Basle",
+  "year": 1886,
+  "pdf_url": "https://documents.adventistarchives.org/books/hsfm1886.pdf",
+  "pdf_bytes": 10665243,
+  "pdf_sha256": "2d9ca016c672d89af0440d241702d7355e48171115449f918fdd355f34ca7011",
+  "reviewed_raw_sha256": "7ae99f6347e9f93a6b15faf52fd7787c3af787b667e93e699f4c33571d640bbd",
+  "accepted_sha256": "f5307aadf84f5a39cc236101317e0e22faa262e4ccf5b907605095aab56f56ce",
+  "prepared_selection_pages": [
+    [
+      119,
+      249
+    ],
+    [
+      280,
+      294
+    ]
+  ],
+  "plates_excluded": [
+    203,
+    229,
+    246
+  ]
+}

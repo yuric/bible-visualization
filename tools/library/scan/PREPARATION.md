@@ -264,3 +264,39 @@ python3 -I -B scan/verify_afu_source.py
 Raw and accepted cache must be byte-identical, SHA-256
 `ad63b70e4cef66eedd6d0e51c7f2de64c804d05793513230ad7c4db951364f18`:
 2 chapters, 35 paragraphs, 3,978 printed words, one citation, no page warnings.
+
+## Accepting HS
+
+Use White’s attributed sections of the collective 1886 Imprimerie
+Polyglotte, Basle edition of *Historical Sketches*. See
+[hs-source.json](hs-source.json) for the single accepted publication witness
+and reviewed source pins. Keep Practical Addresses, Notes of Travel, and
+Appeals for Our Missions on pp. 119–249 and 280–294. The printed leaves
+203, 229 and 246 contain illustrations only; caption, publisher, other
+contributor matter, and handwriting on the closing page are outside the
+word map. The physically verified prose on pp. 170 and 177 continues the
+paragraphs that begin respectively on pp. 169 and 176.
+
+The eleven separable third-party extracts, including the lighthouse story,
+Luther letter and historical extracts, externally reported testimony and
+the quoted histories, are excluded while White’s introductions and
+resumption remain. The eleven notes outside the word map disclose those
+cuts without inferring unidentified authors. The separate p. 235 author
+footnote remains visible after “both French and English.” The slash
+removed at p. 231 was an OCR artefact, not a printed character. Embedded
+quotations integrated with White’s own prose remain attributed as
+quotations, not as her original words.
+
+From `tools/library`, use the pinned reviewed offline raw:
+
+```sh
+python3 -I -B scan/accept.py HS
+python3 -I -B scan/verify_hs_source.py
+```
+
+The strict helper validates the accepted source’s raw and omission
+coordinates before altering text. Expected final SHA-256
+`f5307aadf84f5a39cc236101317e0e22faa262e4ccf5b907605095aab56f56ce`,
+26 chapters, 625 paragraphs, 79,854 printed words, 35 headings, 12 source
+and author notes, 13 Scripture anchors encompassing 14 ranges, and no
+page warnings.

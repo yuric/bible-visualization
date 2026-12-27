@@ -117,6 +117,8 @@ This project is not made by, approved by or tied to the Ellen G. White Estate or
 
 *Appeals for Unity* is a separate supplemental title, not one of the original thirty-seven volumes. It follows the 1912 College Press pamphlet and preserves Ellen G. White’s two Loma Linda addresses on March 28 and April 16, printed pp. 3–16. The title matter, separate meeting notes and reporter’s third-person lead-ins are outside the index. The short March 28 extract in the business-meeting pamphlet is a distinct witness with different wording and does not replace or supply this text.
 
+*Historical Sketches of the Foreign Missions of the Seventh-day Adventists* is a separate supplemental selection, not the complete collective book. It follows the 1886 Imprimerie Polyglotte, Basle edition, retaining White’s Practical Addresses, Notes of Travel, and Appeals for Our Missions on pp. 119–249 and 280–294. Conradi’s and W. C. White’s contributions, publisher matter, plates, captions and handwritten additions are excluded. Eleven separate third-party extracts are omitted and disclosed beside the author’s text. White’s footnote on p. 235 remains visible and uncounted; an OCR slash not present on p. 231 was removed.
+
 ## License of Three.js
 
 The MIT License

@@ -45,9 +45,10 @@
 | MYP | Messages to Young People | 103,046 | 21 |
 | Original catalogue | 37 volumes | 4,578,704 | 7,781 |
 | AFU | Appeals for Unity (separate supplement) | 3,978 | 1 |
-| Total with supplement | 38 titles | 4,582,682 | 7,782 |
+| HS | Historical Sketches: White’s attributed selections (separate supplement) | 79,854 | 13 |
+| Total with supplements | 39 titles | 4,662,536 | 7,795 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 1,984 chapter addresses (including section entries) and 39,886 paragraphs. The word mapper splits some hyphenated words. Of the 4,589,601 tokens it identifies, 1,946,131 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 2,010 chapter addresses (including section entries) and 40,511 paragraphs. The word mapper splits some hyphenated words. Of the 4,669,708 tokens it identifies, 1,979,888 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
@@ -181,3 +182,5 @@ FE uses the 1923 Southern Publishing Association text setting from two undated p
 MYP uses the 1930 Southern Publishing Association edition in an undated primary printing, with 272 source credits as reader notes. See the [MYP source recipe](scan/PREPARATION.md#accepting-myp).
 
 AFU is a supplemental 1912 pamphlet with two addresses. See the [AFU source recipe and overlap caveat](scan/PREPARATION.md#accepting-afu).
+
+HS is an author-only selection from the 1886 collective book on a separate supplemental shelf. See the [HS source recipe and attribution](scan/PREPARATION.md#accepting-hs).

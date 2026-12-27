@@ -416,6 +416,24 @@ const parts = {
       }
     } finally { await q.done(); }
   },
+  async hsSource() {
+    if (!LIB.vols.some(v => v.id === 'HS')) return;
+    const q = await open('#hs.1.1');
+    try {
+      await q.idle();
+      ok('HS opens the attributed Practical Addresses, not the earlier collective matter', /^Dear brethren and sisters/i.test(await q.text('.read.ew')));
+      await q.go('#hs.9.15'); await q.idle();
+      ok('HS draws a distinction between White’s lighthouse framing and the omitted quoted story', /Christians may learn a lesson/i.test(await q.text('.read.ew')) && /quoted lighthouse story.*omitted/i.test(await q.text('.fns')));
+      await q.go('#hs.15.7'); await q.idle();
+      ok('HS within-paragraph Luther cut carries a separate reader note', /Luther’s letter to Spalatin.*omitted/i.test(await q.text('.fns')));
+      await q.go('#hs.22.34'); await q.idle();
+      ok('HS White author note is visible but not added to her main text', /both French and English/i.test(await q.text('.read.ew')) && /misstatements of my position/i.test(await q.text('.fns')) && !/Notwithstanding the fact that his misstatements/i.test(await q.text('.read.ew')));
+      await q.go('#hs.26.21'); await q.idle();
+      ok('HS stops at White’s final witnessed prose', /the faith of martyrs\.$/i.test(await q.text('.read.ew')));
+      await q.shelf(true);
+      ok('HS sits on separate supplemental shelf after AFU', LIB.vols.at(-1).id === 'HS' && LIB.vols.at(-2).id === 'AFU' && /Supplemental Early Selections/i.test(await q.text('#shelf')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;
