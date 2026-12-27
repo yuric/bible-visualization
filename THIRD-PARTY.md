@@ -113,6 +113,8 @@ This project is not made by, approved by or tied to the Ellen G. White Estate or
 
 *Fundamentals of Christian Education* follows pp. 15–549 of the 1923 Southern Publishing Association setting, checked in two undated physical printings; neither copy is established as the first impression. The Education Department’s preface, W. C. White’s signed introduction on p. 533, publication credits, editorial further-reading lists and indexes are excluded. The two manuscript selections named by the committee are retained as published, and the compilation’s “Son of Righteousness” on p. 472 is not replaced by the earlier periodical’s “Sun.” The source preparation corrects clear print slips and supplies damaged or missing punctuation as documented. Six written-out Scripture references are linked without changing the visible phrase. On p. 161 the print visibly separates “up as”; acceptance restores that space lost in OCR.
 
+*Messages to Young People* follows the Southern Publishing Association 1930 underlying edition from an undated primary printing, not a verified first impression. The later comparison printing supplies no substitute text. The selection keeps White’s attributed essays and section introductions on pp. 15–466. The Missionary Volunteer Department’s headings do not count as prose; M. E. Kern’s signed preface, the compiler’s separate footnotes, and indexes are excluded. The 272 printed source credits remain readable beside the relevant text, outside the word map.
+
 ## License of Three.js
 
 The MIT License

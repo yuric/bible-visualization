@@ -296,3 +296,5 @@ MB follows the 1928 Pacific Press witness, pp. 11–159. [Source acceptance and 
 TM follows the 1923 Pacific Press edition, undated printing, pp. 15–520. [Source acceptance and limits](PREPARATION.md#accepting-tm), [scan settings](../scans/TM.json).
 
 FE follows the 1923 Southern Publishing Association setting from two undated impressions, pp. 15–549. [Source acceptance and limits](PREPARATION.md#accepting-fe), [scan settings](../scans/FE.json).
+
+MYP follows the 1930 Southern Publishing Association edition, undated printing, pp. 15–466. [Source acceptance and limits](PREPARATION.md#accepting-myp), [scan settings](../scans/MYP.json).

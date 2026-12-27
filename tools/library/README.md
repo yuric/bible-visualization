@@ -42,9 +42,10 @@
 | MB | Thoughts from the Mount of Blessing | 40,350 | 267 |
 | TM | Testimonies to Ministers and Gospel Workers | 151,127 | 39 |
 | FE | Fundamentals of Christian Education | 174,400 | 28 |
-| Total | | 4,475,658 | 7,760 |
+| MYP | Messages to Young People | 103,046 | 21 |
+| Total | | 4,578,704 | 7,781 |
 
-These are the catalogue’s word totals before common words are left out of the search index. There are 1,810 chapters and 38,678 paragraphs. The word mapper splits some hyphenated words. Of the 4,482,381 tokens it identifies, 1,900,019 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
+These are the catalogue’s word totals before common words are left out of the search index. There are 1,982 chapter addresses (including section entries) and 39,851 paragraphs. The word mapper splits some hyphenated words. Of the 4,585,619 tokens it identifies, 1,944,627 belong to searchable word families. A reference record can point to several Bible verses, and several records can point to the same verse. It is not a count of distinct cited verses.
 
 Christian Temperance retains White’s 19 chapters on pp. 7–162. The printed short citation labels remain as printed; three destinations extend through the next quoted verse.
 
@@ -174,3 +175,5 @@ MB uses the 1928 Pacific Press print witness, distinguished from the first publi
 TM uses the undated printing of the 1923 Pacific Press collected edition. See the [TM source recipe and attribution](scan/PREPARATION.md#accepting-tm).
 
 FE uses the 1923 Southern Publishing Association text setting from two undated physical impressions. See the [FE source recipe and limits](scan/PREPARATION.md#accepting-fe).
+
+MYP uses the 1930 Southern Publishing Association edition in an undated primary printing, with 272 source credits as reader notes. See the [MYP source recipe](scan/PREPARATION.md#accepting-myp).

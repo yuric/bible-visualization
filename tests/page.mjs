@@ -360,6 +360,27 @@ const parts = {
       ok('FE final signed article stops before the further-reading list', /duty to say these things\.$/i.test(await q.text('.read.ew')));
     } finally { await q.done(); }
   },
+  async mypSource() {
+    if (!LIB.vols.some(v => v.id === 'MYP')) return;
+    const q = await open('#myp.1.8');
+    try {
+      await q.idle();
+      ok('MYP printed contribution credit remains readable, outside the paragraph word map', /Youth’s Instructor, November 21, 1911/i.test(await q.text('.fns')) && !/November 21, 1911/i.test(await q.text('.read.ew')));
+      await q.go('#myp.i.1'); await q.idle();
+      ok('MYP Roman section address opens its author-attributed selection with credit', /God’s Purpose for the Youth/i.test(await q.text('#body')) && /Gospel Workers/i.test(await q.text('.fns')));
+      for (const [loc, omitted] of [['93.4',/last message for our young people/i],['114.3',/Addressed to two young men/i],['149.3',/From a personal testimony/i]]) {
+        await q.go(`#myp.${loc}`); await q.idle();
+        ok(`MYP ${loc} retains the author text without its separate compiler footer`, (await q.text('.read.ew')).length > 50 && !omitted.test(await q.text('#body')));
+      }
+      for (const [loc, spelling, family] of [['98.3', 'invest', 'invest'], ['123.2', 'means', 'means (money)']]) {
+        await q.go(`#myp.${loc}`); await q.idle();
+        const word = q.p.locator(`.read.ew [data-fam="${head(family)}"]`).filter({ hasText: new RegExp(`^${spelling}$`, 'i') });
+        ok(`MYP ${loc}: printed ${spelling} links to financial family ${family}`, await word.first().isVisible());
+      }
+      await q.go('#myp.157.8'); await q.idle();
+      ok('MYP final printed author text and its separate source credit both remain', /will be only its beginning/i.test(await q.text('.read.ew')) && /Patriarchs and Prophets/i.test(await q.text('.fns')));
+    } finally { await q.done(); }
+  },
   /* An incoming paragraph link can be superseded by the reader before either book has loaded. */
   async pending() {
     const wanted = HERS.find(s => S[s].id === 'mh') ?? s1, other = HERS.find(s => S[s].id === 'ct') ?? s2;

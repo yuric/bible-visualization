@@ -199,3 +199,37 @@ python3 -I -B scan/verify_fe_source.py
 Six exact already-present reference phrases gain links, and one printed space is restored. The accepted
 cache SHA-256 is `3e7a81555f1317fb0e53327c2fed45e79f16f03f0555bc2c618b1e859935fc75`:
 74 chapters, 1,205 paragraphs, 174,400 words, 28 references, zero page warnings.
+
+## Accepting MYP
+
+Use *Messages to Young People*, Southern Publishing Association, underlying
+1930 publication, not a verified 1930 impression. The primary undated
+printing is `messagestoyoungp00whit`, PDF SHA-256
+`be0755ab60043e12c15528cd6c0b559fc921ecdfeaefbd51bdb88979ca8abf09`.
+The later comparison copy identifies Nashville postal zone 8; no text
+was taken from it. The 1930 copyright leaf and contemporary title notice
+identify the edition and configuration, not the physical printing date.
+
+Retain the author's attributed selections on pp. 15–466, including the 15
+Roman section-introduction addresses, not the compiler headings as prose.
+Exclude M. E. Kern’s signed preface, compiler footnotes on pp. 287, 339 and
+437, index beginning p. 467 and later matter (including the supplementary
+reference index). Preserve the source credit at the end of the final article
+as a reader note. Separate source research supports attribution of the two
+selections credited to the multi-author *A Solemn Appeal* rather than
+assuming the shared title establishes authorship.
+
+From `tools/library`, with reviewed raw `cache_scan/MYP.json` SHA-256
+`4cab842831110862e8473d9da50e36ec718bf8912fa2be5a6a4509188f672f5f`:
+
+```sh
+python3 -I -B scan/accept.py MYP
+python3 -I -B scan/verify_myp_source.py
+```
+
+The only differences are 272 source credits moved from suffixes to
+anchored reader notes; the verifier reverses those moves and compares
+the entire object. Accepted SHA-256
+`8e8ba998136581cf260999af9b3e26f8cf353829f070fe81825f79ca1dbb517b`:
+157 numbered articles plus 15 Roman section entries, 1,173 paragraphs,
+103,046 printed words and 21 references, zero page warnings.

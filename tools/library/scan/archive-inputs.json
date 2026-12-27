@@ -375,5 +375,19 @@
       "bytes": 14862506,
       "sha256": "9ca1ebd902c5df624df804163d653196885ac01753f40123d5b33a7e98c7ea6f"
     }
+  },
+  "MYP": {
+    "messagestoyoungp00whit": {
+      "pdf": "https://archive.org/download/messagestoyoungp00whit/messagestoyoungp00whit.pdf",
+      "xml": "https://archive.org/download/messagestoyoungp00whit/messagestoyoungp00whit_djvu.xml",
+      "bytes": 10108091,
+      "sha256": "4d7fa23dc835273bd1cd5578c4ceb4594830cd364ef67b32b7b315260c9744a1"
+    },
+    "messagestoyoungp0000unse": {
+      "pdf": "https://archive.org/download/messagestoyoungp0000unse/messagestoyoungp0000unse.pdf",
+      "xml": "https://archive.org/download/messagestoyoungp0000unse/messagestoyoungp0000unse_djvu.xml",
+      "bytes": 9945603,
+      "sha256": "089e8a981c9a159c40db458b230028a748cefab0445fd084a7062f2708b8279d"
+    }
   }
 }
